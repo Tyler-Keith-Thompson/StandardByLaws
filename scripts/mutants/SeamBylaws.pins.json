@@ -232,5 +232,81 @@
     "//Tests/SeamBylawsTests:SeamBylawsTests": [
       "NoSharedSingletonsTests/nested()"
     ]
+  },
+  "otherclockid": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedClocksTests/description()"
+    ]
+  },
+  "shortclockhint": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedClocksTests/description()"
+    ]
+  },
+  "generictaskmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedClocksTests/reported(statement:)"
+    ]
+  },
+  "clockargumentignored": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedClocksPropertyTests/anyStatements()",
+      "InjectedClocksTests/leftAlone(statement:)"
+    ]
+  },
+  "newclockargument": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedClocksTests/reported(statement:)"
+    ]
+  },
+  "continuousargument": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedClocksTests/reported(statement:)"
+    ]
+  },
+  "suspendingargument": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedClocksTests/reported(statement:)"
+    ]
+  },
+  "variablestoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedClocksPropertyTests/anyStatements()",
+      "InjectedClocksTests/leftAlone(statement:)"
+    ]
+  },
+  "anyconstant": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedClocksTests/leftAlone(statement:)",
+      "InjectedClocksTests/reported(statement:)"
+    ]
+  },
+  "instantstoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedClocksTests/reported(statement:)"
+    ]
+  },
+  "measuretoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedClocksPropertyTests/anyStatements()",
+      "InjectedClocksTests/leftAlone(statement:)"
+    ]
+  },
+  "nowmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedClocksPropertyTests/anyStatements()",
+      "InjectedClocksTests/reported(statement:)"
+    ]
+  },
+  "newclockusemissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedClocksPropertyTests/anyStatements()",
+      "InjectedClocksTests/reported(statement:)"
+    ]
+  },
+  "clockinitmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedClocksTests/reported(statement:)"
+    ]
   }
 }

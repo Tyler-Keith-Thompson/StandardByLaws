@@ -31,6 +31,9 @@ struct ArchitectureTests {
 Pass `root: .automatic()` yourself, as here. It searches upward from the file it's written in, so it
 finds your package. The import brings in swift-bylaws too, where `Codebase` and `Rule` come from.
 
+swift-bylaws reads the Swift language mode from `Package.swift`. If yours computes its targets and a rule
+says it can't determine the mode, pass `swiftLanguageMode: .v6` to `Codebase` as well.
+
 Each bylaw has a page with the code it reports and the code it leaves alone, such as
 <doc:/SeamBylaws/NoSharedSingletons>. The page and the bylaw's tests come from one definition.
 <doc:/BylawDefinitions/WritingABylaw> shows how to write one.

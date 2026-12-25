@@ -15,6 +15,7 @@ TESTS = ["SeamBylawsTests"]
 
 B = "NoSharedSingletons.swift"
 S = "SharedInstances.swift"
+C = "InjectedClocks.swift"
 
 # A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
 # mutants of a whole expression come before those of its parts.
@@ -60,4 +61,19 @@ MUTANTS = [
     Mutant("implicitinittoo", S, "!written.isEmpty", "true"),
     Mutant("selfmissed", S, 'written == ["Self"]', "false"),
     Mutant("qualifiedmissed", S, "declared.suffix(written.count)", "declared.suffix(1)"),
+    # Injected clocks.
+    Mutant("otherclockid", C, '"injected-clocks"', '"clocks"'),
+    Mutant("shortclockhint", C, '"take a clock as a dependency, such as `any Clock<Duration>`, and wait or tell the time with it"', '"inject it"'),
+    Mutant("generictaskmissed", C, r"/Task(?:<.*>)?\.sleep/", r"/Task\.sleep/"),
+    Mutant("clockargumentignored", C, '$0.label == "clock"', "false"),
+    Mutant("newclockargument", C, 'clock.isNewClock || [".continuous", ".suspending"].contains(clock)', 'clock.hasPrefix(".")'),
+    Mutant("continuousargument", C, '".continuous"', '"continuous"'),
+    Mutant("suspendingargument", C, '".suspending"', '"suspending"'),
+    Mutant("variablestoo", C, "!$0.isMutable", "true"),
+    Mutant("anyconstant", C, "$0.initialValue?.text.isNewClock == true", "true"),
+    Mutant("instantstoo", C, r"/(?:Continuous|Suspending)Clock(?:\(\)\.(?!measure\b)\w+|\.now)/", r"/(?:Continuous|Suspending)Clock(?:\(\)\.(?!measure\b)\w+|\.\w+)/"),
+    Mutant("measuretoo", C, r"/(?:Continuous|Suspending)Clock(?:\(\)\.(?!measure\b)\w+|\.now)/", r"/(?:Continuous|Suspending)Clock(?:\(\)\.\w+|\.now)/"),
+    Mutant("nowmissed", C, r"/(?:Continuous|Suspending)Clock(?:\(\)\.(?!measure\b)\w+|\.now)/", r"/(?:Continuous|Suspending)Clock(?:\(\)\.(?!measure\b)\w+)/"),
+    Mutant("newclockusemissed", C, r"/(?:Continuous|Suspending)Clock(?:\(\)\.(?!measure\b)\w+|\.now)/", r"/(?:Continuous|Suspending)Clock(?:\.now)/"),
+    Mutant("clockinitmissed", C, r"/(?:Continuous|Suspending)Clock(?:\.init)?\(\)/", r"/(?:Continuous|Suspending)Clock\(\)/"),
 ]
