@@ -8,14 +8,11 @@ ProjectTemplate and in libraries like [Afluent](https://github.com/Tyler-Keith-T
 Most bylaws are generic and work in any Swift project. Those that can only prove something by looking
 for a particular library's symbols are in separate modules you opt in to.
 
-The bylaws themselves are still to come: the package is a skeleton so far.
-
 [Documentation](https://tyler-keith-thompson.github.io/StandardByLaws/documentation/)
 
 ## Installation
 
-StandardByLaws requires Swift 6.4 and supports macOS 15, iOS 18, tvOS 18, watchOS 11 and visionOS 2
-or later.
+StandardByLaws requires Swift 6.4 and supports macOS 15 and iOS 18 or later.
 
 ```swift
 dependencies: [
@@ -23,32 +20,46 @@ dependencies: [
 ],
 ```
 
-Then add a product to your target, either the umbrella or individual modules:
+Then add a product to a test target, either the umbrella or individual modules:
 
 ```swift
-.target(name: "MyApp", dependencies: [
+.testTarget(name: "ArchitectureTests", dependencies: [
     .product(name: "StandardByLaws", package: "StandardByLaws"),
     // or, for example:
-    // .product(name: "Greetings", package: "StandardByLaws"),
+    // .product(name: "SeamBylaws", package: "StandardByLaws"),
 ]),
 ```
 
 ## Usage
 
-Every example here is a test in `Tests/StandardByLawsTests`, so it cannot drift from the code.
+This suite checks everything under your package's `Sources`. Each bylaw is a test case, and each
+violation is a test failure at the line that broke it.
 
 ```swift
 import StandardByLaws
+import Testing
 
-let greeting = try Greeting(name: "Ada").formal().punctuated(with: "!")
-print(greeting.text)  // Good day, Ada!
+@Suite("Architecture")
+struct ArchitectureTests {
+    static let codebase = Codebase(root: .automatic(), including: ["Sources/**"])
+
+    @Test("The sources follow the bylaws", arguments: seamBylaws(for: codebase))
+    func followsBylaw(_ bylaw: Rule) async throws {
+        try await bylaw.report()
+    }
+}
 ```
+
+Pass `root: .automatic()` yourself, as here. It searches upward from the file it's written in, so it
+finds your package.
+
+The example is also a test in `Tests/StandardByLawsTests`, where it checks this package.
 
 ## Modules
 
 | Module | Holds |
 |---|---|
-| `Greetings` | `Greeting`: a greeting composed from a name and modifiers, a placeholder until the first bylaws |
+| `SeamBylaws` | `seamBylaws(for:)`: bylaws for the seams between a type and what it depends on, starting with "Dependencies are injected, not reached through a shared instance" |
 | `DependencyInjectionBylaws` | Opt-in, not part of `import StandardByLaws`: bylaws for code that uses [DependencyInjection](https://github.com/Tyler-Keith-Thompson/DependencyInjection), starting with the names of its injection macros |
 
 ## Development

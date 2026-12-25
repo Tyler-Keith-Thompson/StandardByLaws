@@ -135,6 +135,13 @@ How to add each kind of target or package to `scripts/modules.py`. After any cha
   target passes the variable on, and the child inherits the mutant's switch, so `just mutate`
   reaches the code it runs.
   `check()` refuses a name that isn't a test target or an executable, and a simulator-only target.
+- Let a test read this repository's own sources (one that runs the bylaws over the package itself):
+  the test target's name in `SOURCE_READING_TESTS`, then `just modules`. Its `swift_test` gets
+  `Package.swift` and every module's Swift files in its runfiles (`data`), at their paths from the
+  root, and Bazel runs a test from the runfiles' root. Bazel's `#filePath` is relative to that root
+  too, so `Codebase(root: .automatic())` finds the staged `Package.swift`. SwiftPM needs nothing: its
+  `#filePath` is absolute and leads to the checkout. `check()` refuses a name that isn't a test
+  target, one that runs in a simulator and one in `PERFORMANCE_TESTS`.
 - Add an example module (a demo app's views, a sample server's routes): a row in `MODULES` and its
   name in `EXAMPLE_MODULES`, then `just modules`. It builds and tests like any module, but has no
   library product, umbrella import or DocC archive, so neither it nor its dependencies ship. Only
@@ -149,12 +156,19 @@ How to add each kind of target or package to `scripts/modules.py`. After any cha
   `NON_UMBRELLA_MODULES` too, then `just modules`. Bazel finds Testing only on the developer search
   paths, which rules_swift gives testonly targets alone; the generator gives them to its
   `swift_library` and its docs' symbol graph. A module that depends on it must be listed too, and no
-  executable may (`check()` enforces both).
+  executable may (`check()` enforces both). The exception to `NON_UMBRELLA_MODULES` is a package
+  whose umbrella is itself for test targets, as this one's is: list the umbrella (`PROJECT`) in
+  `TESTING_MODULES`, and it can import the listed modules. A new module of generic bylaws depends on
+  `swift-bylaws/Bylaws`, which imports Testing, so it goes in `TESTING_MODULES`.
 
 ## Packages
 
 - Add an external package: a row in `PACKAGES`, its `swiftpkg_<identity>` repository in
   `MODULE.bazel`'s `use_repo`, then `just modules` and `just resolve`.
+- Choose a package's traits: its identity and the traits to turn on in `PACKAGE_TRAITS`
+  (`{"swift-bylaws": []}`), then `just modules` and `just resolve`. Both manifests get
+  `traits: [...]`, which replaces the package's default traits, so an empty list turns them all off.
+  A package not listed keeps its defaults. `check()` refuses an identity that isn't in `PACKAGES`.
 - Generate mocks: uncomment the Mockable row in `PACKAGES`, add `mockable/Mockable` to the
   module that declares the protocol and to its test target, add `swiftpkg_mockable` to
   `use_repo`, then `just modules` and `just resolve`. The generator defines `MOCKING` for that

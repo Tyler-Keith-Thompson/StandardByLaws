@@ -25,6 +25,12 @@ swift_library(
 # `bazel test` / `just test`: a standalone executable, fast to start and run in Bazel's sandbox.
 swift_test(
     name = "StandardByLawsTests",
+    data = [
+        "//:Package.swift",
+        "//Sources/SeamBylaws:srcs",
+        "//Sources/DependencyInjectionBylaws:srcs",
+        "//Sources/StandardByLaws:srcs",
+    ],
     size = "small",
     tags = ["debug-only"],
     deps = [":StandardByLawsTestsLibrary"],

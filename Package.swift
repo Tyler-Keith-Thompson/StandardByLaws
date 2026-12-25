@@ -13,28 +13,29 @@ let bazelFiles = ["BUILD.bazel"]
 // the type checker.
 let products: [Product] = [
     .library(name: "StandardByLaws", targets: ["StandardByLaws"]),
-    .library(name: "Greetings", targets: ["Greetings"]),
+    .library(name: "SeamBylaws", targets: ["SeamBylaws"]),
     .library(name: "DependencyInjectionBylaws", targets: ["DependencyInjectionBylaws"]),
 ]
 
 let dependencies: [Package.Dependency] = [
+    .package(url: "https://github.com/theblixguy/swift-bylaws", .upToNextMinor(from: "0.7.0"), traits: []),
     .package(url: "https://github.com/x-sheep/swift-property-based", from: "2.0.1"),
     .package(url: "https://github.com/Tyler-Keith-Thompson/SwiftPRNG", .upToNextMinor(from: "0.0.1")),
 ]
 
 let targets: [Target] = [
-    // Example
-    .target(name: "Greetings", exclude: bazelFiles),
+    // Generic
+    .target(name: "SeamBylaws", dependencies: [.product(name: "Bylaws", package: "swift-bylaws")], exclude: bazelFiles),
     // Opt-in
     .target(name: "DependencyInjectionBylaws", exclude: bazelFiles),
 
     // Umbrella: `import StandardByLaws` imports every module.
-    .target(name: "StandardByLaws", dependencies: ["Greetings"], exclude: bazelFiles),
+    .target(name: "StandardByLaws", dependencies: ["SeamBylaws"], exclude: bazelFiles),
 
     // Shared fixtures (data only) for every test target.
     .target(name: "StandardByLawsTestSupport", path: "Tests/StandardByLawsTestSupport", exclude: bazelFiles),
 
-    .testTarget(name: "GreetingsTests", dependencies: ["Greetings", "StandardByLawsTestSupport", .product(name: "PropertyBased", package: "swift-property-based"), .product(name: "Generators", package: "swiftprng"), .product(name: "Sampling", package: "swiftprng")], exclude: bazelFiles),
+    .testTarget(name: "SeamBylawsTests", dependencies: ["SeamBylaws", "StandardByLawsTestSupport", .product(name: "PropertyBased", package: "swift-property-based"), .product(name: "Generators", package: "swiftprng"), .product(name: "Sampling", package: "swiftprng")], exclude: bazelFiles),
     .testTarget(name: "DependencyInjectionBylawsTests", dependencies: ["DependencyInjectionBylaws"], exclude: bazelFiles),
     .testTarget(name: "StandardByLawsTests", dependencies: ["StandardByLaws"], exclude: bazelFiles),
 ]
@@ -42,7 +43,7 @@ let targets: [Target] = [
 let package = Package(
     name: "StandardByLaws",
     // Keep in step with .bazelrc's --macos_minimum_os.
-    platforms: [.macOS(.v15), .iOS(.v18), .tvOS(.v18), .watchOS(.v11), .visionOS(.v2)],
+    platforms: [.macOS(.v15), .iOS(.v18)],
     products: products,
     dependencies: dependencies,
     targets: targets

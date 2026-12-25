@@ -31,6 +31,8 @@ bylaws: ones that hold in any Swift project, whatever libraries it uses.
 ## Rules a request must fit
 - A new bylaw names its precedent: the ProjectTemplate rule, or the file in Afluent or similar work
   that shows the pattern.
+- A house rule's wording isn't enough by itself: run the check over Afluent and DependencyInjection
+  before settling it. A bylaw that reports code the owner would defend there is wrong.
 - A new bylaw says what source it reports and what it leaves alone, with an example of each.
 - A request for a library-specific bylaw says why no generic check can prove the same thing.
 - The package keeps to its own bylaws: its API is declarative and composable, and follows AGENTS.md's
@@ -61,7 +63,9 @@ D1 to D3 were made when the project was set up, from the owner's words; the owne
 - D2. Opt-in groups are modules left out of the umbrella (`NON_UMBRELLA_MODULES` in
   `scripts/modules.py`), so using one takes an import of its own. `DependencyInjectionBylaws` is the
   first. Rejected: a flag on the generic group.
-- D3. The template's `Greetings` example goes once the first real bylaws land.
+- D3. The first bylaw is `no-shared-singletons` in `SeamBylaws`, which replaced the template's
+  `Greetings` example. Rejected by the owner: reporting public classes ("Public types are value
+  types"), since a public reference type is right when you want reference semantics.
 
 ## Open questions
 - Which libraries besides DependencyInjection should get an opt-in group (Afluent, Mockable, others)?

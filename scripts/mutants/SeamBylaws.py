@@ -1,0 +1,59 @@
+# Planted bugs for SeamBylaws; run with `just mutate SeamBylaws`. See scripts/mutate.py.
+#
+# Each mutant is Mutant(name, file, old, new), where `old` occurs once in Sources/SeamBylaws/<file>
+# (or `nth=` picks one), and mode="stmt" replaces whole statements rather than an expression.
+# Every mutant must be caught; one that survives needs a test, or a note here saying why it is
+# equivalent to the original.
+#
+# Known equivalent mutants (they survive by design): none.
+#
+# SeamBylaws.pins.json beside this file names the tests that caught each mutant; `just mutate` writes
+# it, and it is committed. LIMIT, when set, is how many seconds a bundle may run under a mutant
+# before it counts as caught (120 by default).
+
+TESTS = ["SeamBylawsTests"]
+
+B = "SeamBylaws.swift"
+S = "SharedInstances.swift"
+
+# A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
+# mutants of a whole expression come before those of its parts.
+MUTANTS = [
+    # The rule and its matcher.
+    Mutant("otherid", B, '"no-shared-singletons"', '"no-singletons"'),
+    Mutant("othername", B, '"Dependencies are injected, not reached through a shared instance"', '"Dependencies are injected"'),
+    Mutant("shorthint", B, '"take the value as a dependency, behind a protocol, instead of sharing an instance"', '"inject it"'),
+    Mutant("instancestoo", B, "property.isStatic", "true"),
+    Mutant("privatetoo", B, "property.visibility > .fileprivate", "true"),
+    Mutant("fileprivatetoo", B, "property.visibility > .fileprivate", "property.visibility > .private"),
+    Mutant("publiconly", B, "property.visibility > .fileprivate", "property.visibility >= .public"),
+    Mutant("tasklocaltoo", B, '!property.hasAttribute("TaskLocal")', "true"),
+    # Which types count.
+    Mutant("anynamesake", S, "nearby.isEmpty ? named : nearby", "named"),
+    Mutant("undeclaredtoo", S, "!candidates.isEmpty", "true"),
+    Mutant("valuetypestoo", S, "(type.isClass || type.isActor)", "true"),
+    Mutant("classesmissed", S, "type.isClass", "false"),
+    Mutant("actorsmissed", S, "type.isActor", "false"),
+    Mutant("privatetypestoo", S, "type.visibility > .fileprivate", "true"),
+    Mutant("globalactorstoo", S, '!type.hasAttribute("globalActor")', "true"),
+    Mutant("mainactorexempt", S, '"globalActor"', '"MainActor"'),
+    # Which properties are stored.
+    Mutant("computedtoo", S, "initialValues[property.location] != nil || (try? property.bodySource) == nil", "true"),
+    Mutant("observedmissed", S, "initialValues[property.location] != nil", "false"),
+    Mutant("uninitializedmissed", S, "(try? property.bodySource) == nil", "false"),
+    # Which types they hold.
+    Mutant("annotationignored", S, "annotation.names(declaringType)", "false"),
+    Mutant("callignored", S, "call.calledExpression.names(declaringType)", "false"),
+    Mutant("anycall", S, "call.calledExpression.names(declaringType)", "true"),
+    Mutant("innercall", S, "(try? call.source.text).map { $0 == value } == true", "true"),
+    Mutant("trymissed", S, r"/(?:(?:try[!?]?|await)\s+)*/", r"/(?:await\s+)*/"),
+    Mutant("awaitmissed", S, r"/(?:(?:try[!?]?|await)\s+)*/", r"/(?:try[!?]?\s+)*/"),
+    # How a type's name is read.
+    Mutant("genericsmissed", S, "/<.*>/", "/<>/"),
+    Mutant("optionalmissed", S, '["?", "!"]', '["!"]'),
+    Mutant("unwrappedmissed", S, '["?", "!"]', '["?"]'),
+    Mutant("initmissed", S, 'written.last == "init"', "false"),
+    Mutant("implicitinittoo", S, "!written.isEmpty", "true"),
+    Mutant("selfmissed", S, 'written == ["Self"]', "false"),
+    Mutant("qualifiedmissed", S, "declared.suffix(written.count)", "declared.suffix(1)"),
+]

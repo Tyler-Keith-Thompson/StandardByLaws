@@ -19,3 +19,10 @@ docc_archive(
     tags = ["manual"],
     visibility = ["//visibility:public"],
 )
+
+# The Swift files, which tests read as data (SOURCE_READING_TESTS in scripts/modules.py).
+filegroup(
+    name = "srcs",
+    srcs = glob(["**/*.swift"], exclude = ["*.docc/**"]),
+    visibility = ["//Tests:__subpackages__"],
+)

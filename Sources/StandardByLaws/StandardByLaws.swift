@@ -2,4 +2,4 @@
 //
 // Umbrella: `import StandardByLaws` imports every module.
 
-@_exported import Greetings
+@_exported import SeamBylaws

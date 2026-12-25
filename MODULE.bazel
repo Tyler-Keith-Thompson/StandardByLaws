@@ -19,7 +19,8 @@ bazel_dep(name = "rules_shell", version = "0.6.1")
 
 # rules_swift reads the modules of the macOS and iOS SDKs alone unless the root module names more,
 # and analysis of a tvOS, watchOS or visionOS target (a build test, an example app) fails without
-# its SDK ("doesn't match this configuration"). PLATFORMS in scripts/modules.py lists all three.
+# its SDK ("doesn't match this configuration"). PLATFORMS in scripts/modules.py lists none of the
+# three; the project template names them for every library.
 system_sdk = use_extension("@rules_swift//swift:extensions.bzl", "system_sdk")
 system_sdk.configure_sdks(names = [
     "AppleTVOS",
@@ -59,6 +60,7 @@ use_repo(
     swift_deps,
     "swift_deps_info",
     "swift_package",
+    "swiftpkg_swift_bylaws",
     "swiftpkg_swift_property_based",
     "swiftpkg_swiftprng",
 )

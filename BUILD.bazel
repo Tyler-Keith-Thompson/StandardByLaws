@@ -128,6 +128,14 @@ docc_site(
 # commit cannot carry regenerated BUILD.bazel files without the manifest (see tools/swiftpm.bzl).
 # Every library under Sources/ and every test library under Tests/, derived from the layout, but
 # the simulator-only and live tests (LIVE_TESTS in scripts/modules.py), which Package.swift leaves out.
+#
+# The tests that read the repository's own sources (SOURCE_READING_TESTS in scripts/modules.py) take
+# the manifest too: it marks the package's root.
+exports_files(
+    ["Package.swift"],
+    visibility = ["//Tests:__subpackages__"],
+)
+
 swiftpm_manifest_test(
     name = "package_swift_test",
     size = "small",

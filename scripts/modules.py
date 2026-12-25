@@ -37,6 +37,8 @@ TEST_SUPPORT = f"{PROJECT}TestSupport"
 # `just modules`, add `swiftpkg_<identity>` (hyphens as underscores) to use_repo in MODULE.bazel,
 # `just resolve`.
 PACKAGES = [
+    # The engine the bylaws are built on: queries over parsed source, rules and their reports.
+    ("swift-bylaws", "https://github.com/theblixguy/swift-bylaws", "minor:0.7.0"),
     # Tests only: property checks with shrinking, for Swift Testing.
     ("swift-property-based", "https://github.com/x-sheep/swift-property-based", "2.0.1"),
     # Tests only: seeded generators and draws that reproduce on every platform.
@@ -45,6 +47,14 @@ PACKAGES = [
     # MOCKING below.
     # ("mockable", "https://github.com/Kolos65/Mockable", "minor:0.6.4"),
 ]
+
+# The traits a package is built with, by identity: {identity: [trait, ...]}. Both manifests get
+# `traits: [...]`, which replaces the package's default traits, so an empty list turns them all off;
+# a package not listed here keeps its defaults.
+PACKAGE_TRAITS = {
+    # The defaults add its command-line tool and language server, and the packages they need.
+    "swift-bylaws": [],
+}
 
 # Packages that only Apple platforms build (Objective-C, or wrappers of Apple frameworks), by
 # identity. Package.swift declares them only on an Apple host (`#if canImport(Darwin)`), since
@@ -150,8 +160,8 @@ MOCKING = "mockable/Mockable"
 
 # (name, group, description, dependencies)
 MODULES = [
-    # Example
-    ("Greetings", "Example", "Greeting: a greeting composed from a name and modifiers. Replace with the first real module.", []),
+    # Generic: bylaws that hold in any Swift project.
+    ("SeamBylaws", "Generic", "Bylaws for the seams between a type and what it depends on.", ["swift-bylaws/Bylaws"]),
     # Opt-in: bylaws that can only be proven through one library's symbols (NON_UMBRELLA_MODULES).
     ("DependencyInjectionBylaws", "Opt-in", "Bylaws for code that uses DependencyInjection, starting with the macros that hold a dependency.", []),
 ]
@@ -188,8 +198,12 @@ NON_UMBRELLA_MODULES = ["DependencyInjectionBylaws"]
 # too (`always_include_developer_search_paths`), as does their symbol graph extraction for the docs.
 # Not `testonly`: their docs and anything shipped that depends on them would have to be as well.
 # A module that depends on one is one too, and the umbrella leaves them out (NON_UMBRELLA_MODULES),
-# so `import StandardByLaws` never needs Testing.
-TESTING_MODULES = []
+# so `import StandardByLaws` never needs Testing, unless the umbrella is listed here itself: a
+# package adopters import from test targets alone.
+#
+# The bylaws run in test targets, and swift-bylaws' `Bylaws`, which SeamBylaws re-exports,
+# imports Testing, so every generic module is listed, and so is the umbrella.
+TESTING_MODULES = [PROJECT, "SeamBylaws"]
 
 # Resources, by target name: a module from MODULES, a test target from TEST_TARGETS, or the
 # <X>PerformanceTests target of one in PERFORMANCE_TESTS. Each is a list of (rule, path), the path
@@ -262,7 +276,7 @@ EXECUTABLES = [
 # Test targets. SwiftPM rejects a target with no sources, so list a target only once its directory
 # holds tests. (name, dependencies)
 TEST_TARGETS = [
-    ("GreetingsTests", ["Greetings", TEST_SUPPORT, "swift-property-based/PropertyBased", "swiftprng/Generators", "swiftprng/Sampling"]),
+    ("SeamBylawsTests", ["SeamBylaws", TEST_SUPPORT, "swift-property-based/PropertyBased", "swiftprng/Generators", "swiftprng/Sampling"]),
     ("DependencyInjectionBylawsTests", ["DependencyInjectionBylaws"]),
     (f"{PROJECT}Tests", [PROJECT]),
 ]
@@ -275,6 +289,13 @@ TEST_TARGETS = [
 # find the variable looks there. Not for a simulator or speed-reliant target, which can't start a
 # process of the host.
 TEST_EXECUTABLES = {}
+
+# Test targets that read this repository's own sources, by name: ones that run the bylaws over the
+# package itself, as an adopter's tests do. Bazel runs a test beside its runfiles, not in the
+# checkout, so its swift_test gets Package.swift, which marks the root, and every module's Swift
+# files (`data`), at their paths from the root. SwiftPM runs the tests in the checkout, so
+# Package.swift is unchanged. Not for a simulator or speed-reliant target.
+SOURCE_READING_TESTS = [f"{PROJECT}Tests"]
 
 # The modules the test-support target depends on (fixtures are usually written against the
 # vocabulary module). Empty is fine.
@@ -319,7 +340,8 @@ SIMULATOR_TEST_TAG = "resources:simulator:1"
 SERIAL_SUITES_ENV = '"SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH": "1"'
 
 # Keep in step with .bazelrc's --macos_minimum_os.
-PLATFORMS = '[.macOS(.v15), .iOS(.v18), .tvOS(.v18), .watchOS(.v11), .visionOS(.v2)]'
+# macOS and iOS alone: the platforms swift-bylaws declares.
+PLATFORMS = '[.macOS(.v15), .iOS(.v18)]'
 MACOS_MINIMUM = "15.0"
 
 # The Swift the project builds with. SWIFT is the floor: every manifest's swift-tools-version, CI's
@@ -723,6 +745,9 @@ def check():
         assert ":" in version or not version.startswith("0."), (
             f"PACKAGES gives {name} {version!r}, a 0.x release whose minor releases may break its API: "
             f"write \"minor:{version}\" for its patch releases, or exact:/range: to say otherwise")
+    for name, traits in PACKAGE_TRAITS.items():
+        assert name in packages, f"PACKAGE_TRAITS names {name}, which PACKAGES doesn't"
+        assert len(traits) == len(set(traits)), f"PACKAGE_TRAITS lists a trait of {name} twice"
     for name, deps in [(m[0], m[3]) for m in MODULES + MACROS] + [(e[0], e[2]) for e in EXECUTABLES]:
         for d in deps:
             if "/" in d:
@@ -789,10 +814,11 @@ def check():
             for d in deps:
                 assert d not in IOS_MODULES, f"{name} depends on the iOS module {d}, so it must be in IOS_MODULES"
     for name in TESTING_MODULES:
-        assert name in names, f"TESTING_MODULES names unknown module {name}"
+        assert name in names or (name == PROJECT and umbrella()), f"TESTING_MODULES names unknown module {name}"
         assert name not in IOS_MODULES, f"{name} is an iOS module, which the app ships, so it can't import Testing"
-        assert not umbrella() or name in NON_UMBRELLA_MODULES + EXAMPLE_MODULES, \
-            f"{name} imports Testing, so the umbrella must leave it out: list it in NON_UMBRELLA_MODULES"
+        assert not umbrella() or PROJECT in TESTING_MODULES or name in NON_UMBRELLA_MODULES + EXAMPLE_MODULES, (
+            f"{name} imports Testing, so the umbrella must leave it out: list it in NON_UMBRELLA_MODULES, or list "
+            f"{PROJECT} in TESTING_MODULES when adopters import the umbrella from test targets alone")
     for name, _, _, deps in MODULES:
         if name not in TESTING_MODULES:
             for d in deps:
@@ -805,6 +831,12 @@ def check():
         assert not simulator_only(name), f"{name} runs in the simulator alone, which can't start {', '.join(launched)}"
         for e in launched:
             assert e in executables, f"TEST_EXECUTABLES gives {name} the unknown executable {e}"
+    for name in SOURCE_READING_TESTS:
+        assert name in tests, f"SOURCE_READING_TESTS names unknown test target {name}"
+        assert not simulator_test(name) and name not in simulated, \
+            f"{name} runs in a simulator, which can't read the repository's sources: leave it out of SOURCE_READING_TESTS"
+        assert name not in PERFORMANCE_TESTS, \
+            f"{name} is in PERFORMANCE_TESTS, whose speed-reliant target SOURCE_READING_TESTS doesn't support"
     check_resources(names)
     check_generated_sources(names, tests)
 
@@ -915,6 +947,15 @@ def requirement(version):
         lower, upper = version_range(version)
         return f'"{lower}"..<"{upper}"'
     return f'from: "{version}"'
+
+
+def package_declaration(package):
+    """`package`'s (a row of PACKAGES) entry among a manifest's dependencies, with its traits when
+    PACKAGE_TRAITS lists it."""
+    identity, url, version = package
+    traits = PACKAGE_TRAITS.get(identity)
+    listed = "" if traits is None else f", traits: [{', '.join(swift_string(t) for t in traits)}]"
+    return f'.package(url: "{url}", {requirement(version)}{listed})'
 
 
 def version_range(version):
@@ -1109,7 +1150,7 @@ def package_swift():
     ]
     apple_packages = [p for p in package_dependencies() if p[0] in APPLE_ONLY_PACKAGES]
     if apple_packages:
-        apple_dependencies = [f'    .package(url: "{url}", {requirement(version)}),' for _, url, version in apple_packages]
+        apple_dependencies = [f'    {package_declaration(p)},' for p in apple_packages]
         lines += [
             "// Packages only Apple platforms build (APPLE_ONLY_PACKAGES in scripts/modules.py), declared on an",
             "// Apple host alone, since SwiftPM builds every package's plugins and theirs may not build",
@@ -1144,7 +1185,7 @@ def package_swift():
     lines += ["]", ""]
     if plain_packages or not apple_packages:
         lines += ["let dependencies: [Package.Dependency] = ["]
-        lines += [f'    .package(url: "{url}", {requirement(version)}),' for _, url, version in plain_packages]
+        lines += [f'    {package_declaration(p)},' for p in plain_packages]
         lines += ["]" + added]
     else:
         lines += ["let dependencies: [Package.Dependency] = appleOnlyDependencies"]
@@ -1246,7 +1287,7 @@ def target_list():
 
 
 def dependency_manifest():
-    deps = "".join(f'        .package(url: "{url}", {requirement(version)}),\n' for _, url, version in PACKAGES)
+    deps = "".join(f"        {package_declaration(p)},\n" for p in PACKAGES)
     return (
         f"// swift-tools-version: {SWIFT}\n"
         "import PackageDescription\n\n"
@@ -1455,15 +1496,34 @@ def env_inherit_attr(name):
     return "    env_inherit = [" + ", ".join(f'"{v}"' for v in variables) + "],\n"
 
 
-def test_executables_attrs(name):
-    """The `data` and `env` lines that hand test target `name`'s swift_test the executables it runs
-    (TEST_EXECUTABLES), each found through a variable of its name, or nothing."""
-    executables = TEST_EXECUTABLES.get(name)
-    if not executables:
+def sources_bazel():
+    """A module's or executable's `srcs` filegroup in its BUILD.bazel, its Swift files for the tests that
+    read them (SOURCE_READING_TESTS), or nothing when none does. A plugin's BUILD.bazel already has
+    one (MACROS)."""
+    if not SOURCE_READING_TESTS:
         return ""
-    data = ", ".join(f'"//Sources/{e}"' for e in executables)
+    return (
+        "\n# The Swift files, which tests read as data (SOURCE_READING_TESTS in scripts/modules.py).\n"
+        "filegroup(\n"
+        '    name = "srcs",\n'
+        '    srcs = glob(["**/*.swift"], exclude = ["*.docc/**"]),\n'
+        '    visibility = ["//Tests:__subpackages__"],\n'
+        ")\n"
+    )
+
+
+def runfiles_attrs(name):
+    """The `data` and `env` lines that hand test target `name`'s swift_test the files it reads as it
+    runs: the executables it launches (TEST_EXECUTABLES), each found through a variable of its name,
+    and the repository's own sources (SOURCE_READING_TESTS). Nothing for a target that needs neither."""
+    executables = TEST_EXECUTABLES.get(name, [])
+    data = [f"//Sources/{e}" for e in executables]
+    if name in SOURCE_READING_TESTS:
+        sources = [m[0] for m in MODULES + MACROS] + [e[0] for e in EXECUTABLES] + ([PROJECT] if umbrella() else [])
+        data += ["//:Package.swift"] + [f"//Sources/{source}:srcs" for source in sources]
+    data_attr = "    data = [\n" + "".join(f'        "{label}",\n' for label in data) + "    ],\n" if data else ""
     env = "".join(f'        "{e}": "$(rootpath //Sources/{e})",\n' for e in executables)
-    return f"    data = [{data}],\n    env = {{\n{env}    }},\n"
+    return data_attr + (f"    env = {{\n{env}    }},\n" if env else "")
 
 
 def test_targets_bazel(name, deps, size, srcs, tags, simulator=False, environment=None, platforms=()):
@@ -1510,7 +1570,7 @@ def test_targets_bazel(name, deps, size, srcs, tags, simulator=False, environmen
         "swift_test(\n"
         f'    name = "{name}",\n'
         f"{env_attr}"
-        f"{test_executables_attrs(name)}"
+        f"{runfiles_attrs(name)}"
         f'    size = "{size}",\n'
         f"{test_tags_attr}"
         f"{compatible_attr}"
@@ -1848,7 +1908,7 @@ def main():
     write(os.path.join(ROOT, "tools", "swift_version.bzl"), swift_version_bzl())
     for name, _, description, deps in MODULES:
         d = os.path.join(ROOT, "Sources", name)
-        write(os.path.join(d, "BUILD.bazel"), build_bazel(name, description, deps))
+        write(os.path.join(d, "BUILD.bazel"), build_bazel(name, description, deps) + sources_bazel())
         # SwiftPM and Bazel both reject a module with no sources. Until a module has real
         # sources, it carries a file holding only its description.
         if not any(fn.endswith(".swift") for _, _, fns in os.walk(d) for fn in fns):
@@ -1864,7 +1924,7 @@ def main():
             f"{name}: Performance/ holds Swift sources exactly when the target is in PERFORMANCE_TESTS"
     for name, description, deps in EXECUTABLES:
         d = os.path.join(ROOT, "Sources", name)
-        write(os.path.join(d, "BUILD.bazel"), executable_build_bazel(name, description, deps))
+        write(os.path.join(d, "BUILD.bazel"), executable_build_bazel(name, description, deps) + sources_bazel())
     for name, _, description, deps in MACROS:
         write(os.path.join(ROOT, "Sources", name, "BUILD.bazel"), macro_build_bazel(name, description, deps))
     write(os.path.join(ROOT, "Tests", TEST_SUPPORT, "BUILD.bazel"), test_support_build_bazel())
@@ -1878,7 +1938,7 @@ def main():
         directory = os.path.join(ROOT, "Sources", PROJECT)
         write(os.path.join(directory, "BUILD.bazel"), build_bazel(PROJECT, f"Umbrella: `import {PROJECT}` imports every module.", names,
                                                              # The landing catalog may link a module left out of the umbrella.
-                                                             linked=NON_UMBRELLA_MODULES))
+                                                             linked=NON_UMBRELLA_MODULES) + sources_bazel())
         write(os.path.join(directory, f"{PROJECT}.swift"),
               f"// GENERATED by scripts/modules.py.\n//\n// Umbrella: `import {PROJECT}` imports every module.\n\n"
               + "".join(umbrella_import(n) for n in names))

@@ -7,18 +7,18 @@ load("//tools:swift_rules.bzl", "swift_library", "swift_test")
 # Tagged `debug-only`: none of these relies on speed, so
 # `--config=release` neither builds nor runs them (.bazelrc).
 swift_library(
-    name = "GreetingsTestsLibrary",
+    name = "SeamBylawsTestsLibrary",
     testonly = True,
     # Tests are found through metadata the linker would otherwise drop, since nothing
     # references them by name.
     alwayslink = True,
     srcs = glob(["**/*.swift"], exclude = ["*.docc/**"]),
-    module_name = "GreetingsTests",
+    module_name = "SeamBylawsTests",
     tags = ["debug-only"],
     # Read by //:package_swift_test, which checks Package.swift against the Bazel graph.
     visibility = ["//:__pkg__"],
     deps = [
-        "//Sources/Greetings",
+        "//Sources/SeamBylaws",
         "//Tests/StandardByLawsTestSupport",
         "@swiftpkg_swift_property_based//:PropertyBased",
         "@swiftpkg_swiftprng//:Generators",
@@ -28,10 +28,10 @@ swift_library(
 
 # `bazel test` / `just test`: a standalone executable, fast to start and run in Bazel's sandbox.
 swift_test(
-    name = "GreetingsTests",
+    name = "SeamBylawsTests",
     size = "small",
     tags = ["debug-only"],
-    deps = [":GreetingsTestsLibrary"],
+    deps = [":SeamBylawsTestsLibrary"],
 )
 
 # The generated Xcode project: a real .xctest bundle (an MH_BUNDLE), which is what Xcode's test
@@ -39,13 +39,13 @@ swift_test(
 # is only for Xcode. XCTest refuses exit tests in a sandboxed host, hence `no-sandbox`. The
 # runner leaves the result bundle as one archive, tests.xcresult.zip (tools/BUILD.bazel).
 macos_unit_test(
-    name = "GreetingsTestsBundle",
-    bundle_name = "GreetingsTests",
+    name = "SeamBylawsTestsBundle",
+    bundle_name = "SeamBylawsTests",
     runner = "//tools:macos_test_runner",
     size = "small",
     minimum_os_version = "15.0",
     tags = ["manual", "no-sandbox"],
     # Visible so `//:xcodeproj` can name it as a top-level target.
     visibility = ["//visibility:public"],
-    deps = [":GreetingsTestsLibrary"],
+    deps = [":SeamBylawsTestsLibrary"],
 )
