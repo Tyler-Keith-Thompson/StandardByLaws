@@ -1,0 +1,255 @@
+{
+  "otherid": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsPropertyTests/manyFiles(seed:)",
+      "NoSharedSingletonsPropertyTests/oneFile()",
+      "NoSharedSingletonsTests/description()",
+      "NoSharedSingletonsTests/empty(sources:)",
+      "NoSharedSingletonsTests/extensions()",
+      "NoSharedSingletonsTests/globalActor()",
+      "NoSharedSingletonsTests/kinds()",
+      "NoSharedSingletonsTests/leftAlone(property:)",
+      "NoSharedSingletonsTests/location()",
+      "NoSharedSingletonsTests/missingRoot()",
+      "NoSharedSingletonsTests/nested()",
+      "NoSharedSingletonsTests/privateNamesake(other:)",
+      "NoSharedSingletonsTests/privateType()",
+      "NoSharedSingletonsTests/publicClass()",
+      "NoSharedSingletonsTests/reported(property:)",
+      "NoSharedSingletonsTests/sameName()",
+      "NoSharedSingletonsTests/severalBindings()",
+      "NoSharedSingletonsTests/syntaxError()",
+      "NoSharedSingletonsTests/taskLocal()",
+      "NoSharedSingletonsTests/undeclaredType()",
+      "NoSharedSingletonsTests/unknownType(property:)"
+    ]
+  },
+  "othername": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/description()"
+    ]
+  },
+  "shorthint": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/description()"
+    ]
+  },
+  "instancestoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsPropertyTests/oneFile()",
+      "NoSharedSingletonsTests/leftAlone(property:)"
+    ]
+  },
+  "privatetoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsPropertyTests/oneFile()",
+      "NoSharedSingletonsTests/extensions()",
+      "NoSharedSingletonsTests/leftAlone(property:)"
+    ]
+  },
+  "fileprivatetoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsPropertyTests/oneFile()",
+      "NoSharedSingletonsTests/leftAlone(property:)"
+    ]
+  },
+  "publiconly": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsPropertyTests/manyFiles(seed:)",
+      "NoSharedSingletonsPropertyTests/oneFile()",
+      "NoSharedSingletonsTests/extensions()",
+      "NoSharedSingletonsTests/globalActor()",
+      "NoSharedSingletonsTests/kinds()",
+      "NoSharedSingletonsTests/location()",
+      "NoSharedSingletonsTests/nested()",
+      "NoSharedSingletonsTests/privateNamesake(other:)",
+      "NoSharedSingletonsTests/reported(property:)",
+      "NoSharedSingletonsTests/sameName()",
+      "NoSharedSingletonsTests/severalBindings()",
+      "NoSharedSingletonsTests/taskLocal()"
+    ]
+  },
+  "tasklocaltoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/taskLocal()"
+    ]
+  },
+  "anynamesake": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/sameName()"
+    ]
+  },
+  "privatenamesake": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/privateNamesake(other:)"
+    ]
+  },
+  "undeclaredtoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/undeclaredType()"
+    ]
+  },
+  "valuetypestoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsPropertyTests/manyFiles(seed:)",
+      "NoSharedSingletonsPropertyTests/oneFile()",
+      "NoSharedSingletonsTests/extensions()",
+      "NoSharedSingletonsTests/kinds()",
+      "NoSharedSingletonsTests/sameName()"
+    ]
+  },
+  "classesmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsPropertyTests/manyFiles(seed:)",
+      "NoSharedSingletonsPropertyTests/oneFile()",
+      "NoSharedSingletonsTests/extensions()",
+      "NoSharedSingletonsTests/globalActor()",
+      "NoSharedSingletonsTests/kinds()",
+      "NoSharedSingletonsTests/location()",
+      "NoSharedSingletonsTests/nested()",
+      "NoSharedSingletonsTests/privateNamesake(other:)",
+      "NoSharedSingletonsTests/reported(property:)",
+      "NoSharedSingletonsTests/sameName()",
+      "NoSharedSingletonsTests/severalBindings()",
+      "NoSharedSingletonsTests/taskLocal()"
+    ]
+  },
+  "actorsmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsPropertyTests/oneFile()",
+      "NoSharedSingletonsTests/kinds()"
+    ]
+  },
+  "privatetypestoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/privateType()"
+    ]
+  },
+  "globalactorstoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/globalActor()"
+    ]
+  },
+  "mainactorexempt": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/globalActor()"
+    ]
+  },
+  "computedtoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsPropertyTests/oneFile()",
+      "NoSharedSingletonsTests/leftAlone(property:)"
+    ]
+  },
+  "observedmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/reported(property:)"
+    ]
+  },
+  "didsetmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/reported(property:)"
+    ]
+  },
+  "willsetmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/reported(property:)"
+    ]
+  },
+  "unwrappedcallmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/reported(property:)"
+    ]
+  },
+  "annotationignored": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsPropertyTests/oneFile()",
+      "NoSharedSingletonsTests/extensions()",
+      "NoSharedSingletonsTests/reported(property:)"
+    ]
+  },
+  "callignored": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsPropertyTests/manyFiles(seed:)",
+      "NoSharedSingletonsPropertyTests/oneFile()",
+      "NoSharedSingletonsTests/extensions()",
+      "NoSharedSingletonsTests/globalActor()",
+      "NoSharedSingletonsTests/kinds()",
+      "NoSharedSingletonsTests/location()",
+      "NoSharedSingletonsTests/nested()",
+      "NoSharedSingletonsTests/privateNamesake(other:)",
+      "NoSharedSingletonsTests/reported(property:)",
+      "NoSharedSingletonsTests/sameName()",
+      "NoSharedSingletonsTests/severalBindings()",
+      "NoSharedSingletonsTests/taskLocal()"
+    ]
+  },
+  "anycall": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsPropertyTests/manyFiles(seed:)",
+      "NoSharedSingletonsPropertyTests/oneFile()",
+      "NoSharedSingletonsTests/leftAlone(property:)",
+      "NoSharedSingletonsTests/nested()",
+      "NoSharedSingletonsTests/unknownType(property:)"
+    ]
+  },
+  "innercall": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsPropertyTests/oneFile()",
+      "NoSharedSingletonsTests/leftAlone(property:)",
+      "NoSharedSingletonsTests/unknownType(property:)"
+    ]
+  },
+  "trymissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/reported(property:)"
+    ]
+  },
+  "awaitmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/reported(property:)"
+    ]
+  },
+  "unsafemissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/reported(property:)"
+    ]
+  },
+  "genericsmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/reported(property:)"
+    ]
+  },
+  "optionalmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/reported(property:)"
+    ]
+  },
+  "unwrappedmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/reported(property:)"
+    ]
+  },
+  "initmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsPropertyTests/oneFile()",
+      "NoSharedSingletonsTests/reported(property:)"
+    ]
+  },
+  "implicitinittoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsPropertyTests/oneFile()",
+      "NoSharedSingletonsTests/leftAlone(property:)"
+    ]
+  },
+  "selfmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/reported(property:)"
+    ]
+  },
+  "qualifiedmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoSharedSingletonsTests/nested()"
+    ]
+  }
+}
