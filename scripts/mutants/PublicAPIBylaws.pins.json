@@ -52,5 +52,140 @@
       "LabelledFlagsTests/anyFunctions()",
       "LabelledFlagsTests/leftAlone(declaration:)"
     ]
+  },
+  "othererrorid": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/description()"
+    ]
+  },
+  "othererrorname": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/description()"
+    ]
+  },
+  "shorterrorhint": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/description()"
+    ]
+  },
+  "requirederrorsmissed": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/reported(declaration:)"
+    ]
+  },
+  "internalthrowstoo": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/anyFunctions()",
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "overriddenthrowstoo": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "boundfunctionstoo": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "boundinitializerstoo": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "extensionsmissed": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "declarationsmissed": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "refinedmissed": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "anyinheritance": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/reported(declaration:)"
+    ]
+  },
+  "protocolsunfamiliar": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/reported(declaration:)"
+    ]
+  },
+  "typesunfamiliar": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/reported(declaration:)"
+    ]
+  },
+  "qualifiedextensions": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "closurefunctionstoo": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/anyFunctions()",
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "anyfunction": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/anyFunctions()",
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "internalinitsthrowtoo": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "closureinitializerstoo": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "anyinitializer": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "closuresonly": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "codersonly": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/anyFunctions()",
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "anycoder": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/reported(declaration:)"
+    ]
+  },
+  "typedtoo": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/anyFunctions()",
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "rethrowstoo": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
+  },
+  "nestedthrowstoo": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "TypedErrorsTests/leftAlone(declaration:)"
+    ]
   }
 }

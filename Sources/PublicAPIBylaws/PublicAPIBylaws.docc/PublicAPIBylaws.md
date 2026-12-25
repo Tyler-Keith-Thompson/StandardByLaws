@@ -11,3 +11,4 @@ Bylaws for how public API reads where it is called.
 ### Bylaws
 
 - <doc:LabelledFlags>
+- <doc:TypedErrors>

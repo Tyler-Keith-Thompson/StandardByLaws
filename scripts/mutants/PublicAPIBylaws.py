@@ -14,6 +14,7 @@
 TESTS = ["PublicAPIBylawsTests"]
 
 F = "LabelledFlags.swift"
+T = "TypedErrors.swift"
 
 # A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
 # mutants of a whole expression come before those of its parts.
@@ -28,4 +29,31 @@ MUTANTS = [
     Mutant("leadingflagtoo", F, 'first?.typeName != "Bool"', "true"),
     Mutant("labelledtoo", F, "$0.label == nil", "true"),
     Mutant("anytype", F, '$0.typeName == "Bool"', "true"),
+    # Typed errors.
+    Mutant("othererrorid", T, '"typed-errors"', '"errors"'),
+    Mutant("othererrorname", T, '"A public function names the type of error it throws"', '"Errors have types"'),
+    Mutant("shorterrorhint", T, '"declare the error\'s type, as in `throws(LoadError)`"', '"type it"'),
+    Mutant("requirederrorsmissed", T, "required.filter { untyped($0) }", "[]"),
+    Mutant("internalthrowstoo", T, "function.visibility >= .public", "true"),
+    Mutant("overriddenthrowstoo", T, "!function.isOverride", "true"),
+    Mutant("boundfunctionstoo", T, '!bound.contains(function.enclosingTypeName?.unqualified ?? "")', "true"),
+    Mutant("boundinitializerstoo", T, '!bound.contains(initializer.enclosingTypeName?.unqualified ?? "")', "true"),
+    Mutant("extensionsmissed", T, "(declared + refined + extended)", "(declared + refined)"),
+    Mutant("declarationsmissed", T, "(declared + refined + extended)", "(refined + extended)"),
+    Mutant("refinedmissed", T, "(declared + refined + extended)", "(declared + extended)"),
+    Mutant("anyinheritance", T, "!familiar.contains($0.unqualified)", "true"),
+    Mutant("protocolsunfamiliar", T, "known + types.map(\\.name) + protocols.map(\\.name)", "types.map(\\.name) + known"),
+    Mutant("typesunfamiliar", T, "known + types.map(\\.name)", "known"),
+    Mutant("qualifiedextensions", T, "$0.extendedTypeName.unqualified", "$0.extendedTypeName"),
+    Mutant("closurefunctionstoo", T, "!function.parameters.leaveTheErrorOpen", "true"),
+    Mutant("anyfunction", T, "function.hasABareThrows", "true"),
+    Mutant("internalinitsthrowtoo", T, "initializer.visibility >= .public", "true"),
+    Mutant("closureinitializerstoo", T, "!initializer.parameters.leaveTheErrorOpen", "true"),
+    Mutant("anyinitializer", T, "initializer.hasABareThrows", "true"),
+    Mutant("closuresonly", T, r'/\bthrows\b|(?:^|[ .])(?:Encoder|Decoder)$/', r'/\bthrows\b/'),
+    Mutant("codersonly", T, r'/\bthrows\b|(?:^|[ .])(?:Encoder|Decoder)$/', r'/(?:^|[ .])(?:Encoder|Decoder)$/'),
+    Mutant("anycoder", T, r'/\bthrows\b|(?:^|[ .])(?:Encoder|Decoder)$/', r'/\bthrows\b|(?:^|[ .])(?:Encoder|Decoder)/'),
+    Mutant("typedtoo", T, 'token.next?.text != "("', "true"),
+    Mutant("rethrowstoo", T, 'token.text == "throws"', "true"),
+    Mutant("nestedthrowstoo", T, "depth == 0", "true"),
 ]
