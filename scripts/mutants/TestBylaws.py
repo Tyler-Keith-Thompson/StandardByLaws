@@ -15,6 +15,8 @@ TESTS = ["TestBylawsTests"]
 
 X = "TestsUseSwiftTesting.swift"
 S = "TestsDoNotSleep.swift"
+F = "TestFiles.swift"
+R = "RandomTestsAreSeeded.swift"
 
 # A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
 # mutants of a whole expression come before those of its parts.
@@ -29,8 +31,8 @@ MUTANTS = [
     Mutant("othersleepname", S, r'"A test never waits in real time"', r'"No sleeping"'),
     Mutant("shortsleephint", S, r'"advance a clock the test controls, such as a `TestClock`, or await a value the code under test sends"', '"wait less"'),
     Mutant("anyfile", S, r'files.contains($0.location.filePath)', r'true'),
-    Mutant("swifttestingmissed", S, r'["Testing", "XCTest"]', r'["XCTest"]'),
-    Mutant("xctestmissed", S, r'["Testing", "XCTest"]', r'["Testing", "Nimble"]'),
+    Mutant("swifttestingmissed", F, r'["Testing", "XCTest"]', r'["XCTest"]'),
+    Mutant("xctestmissed", F, r'["Testing", "XCTest"]', r'["Testing", "Nimble"]'),
     Mutant("generictaskmissed", S, r'/Task(?:<.*>)?\.sleep/', r'/Task\.sleep/'),
     Mutant("anyclock", S, r'clock.isRealClock', r'true'),
     Mutant("anysleeper", S, r'String(function.dropLast(".sleep".count)).isRealClock', r'true'),
@@ -42,4 +44,16 @@ MUTANTS = [
     Mutant("suspendingmissed", S, r'/Thread|\.continuous|\.suspending|(?:Continuous|Suspending)Clock(?:\.init)?\(\)/', r'/Thread|\.continuous|(?:Continuous|Suspending)Clock(?:\.init)?\(\)/'),
     Mutant("suspendingclockmissed", S, r'/Thread|\.continuous|\.suspending|(?:Continuous|Suspending)Clock(?:\.init)?\(\)/', r'/Thread|\.continuous|\.suspending|(?:Continuous)Clock(?:\.init)?\(\)/'),
     Mutant("clockinitmissed", S, r'/Thread|\.continuous|\.suspending|(?:Continuous|Suspending)Clock(?:\.init)?\(\)/', r'/Thread|\.continuous|\.suspending|(?:Continuous|Suspending)Clock\(\)/'),
+    Mutant("otherrandomid", R, '"random-tests-are-seeded"', '"seeded"'),
+    Mutant("otherrandomname", R, '"A test\'s random values come from a seed"', '"Seed tests"'),
+    Mutant("shortrandomhint", R, '"draw from a generator made from a seed the test names, passed as `using:`"', '"use a seed"'),
+    Mutant("drawsanywhere", R, "files.contains($0.location.filePath)", "true"),
+    Mutant("anyrandom", R, r"/(?:^|\.)Bool\.random$|\.(?:randomElement|shuffled|shuffle)$/", r"/\.random$|\.(?:randomElement|shuffled|shuffle)$/"),
+    Mutant("anybool", R, r"/(?:^|\.)Bool\.random$|\.(?:randomElement|shuffled|shuffle)$/", r"/Bool\.random$|\.(?:randomElement|shuffled|shuffle)$/"),
+    Mutant("boolmissed", R, r"/(?:^|\.)Bool\.random$|\.(?:randomElement|shuffled|shuffle)$/", r"/\.(?:randomElement|shuffled|shuffle)$/"),
+    Mutant("elementmissed", R, r"/(?:^|\.)Bool\.random$|\.(?:randomElement|shuffled|shuffle)$/", r"/(?:^|\.)Bool\.random$|\.(?:shuffled|shuffle)$/"),
+    Mutant("shuffledmissed", R, r"/(?:^|\.)Bool\.random$|\.(?:randomElement|shuffled|shuffle)$/", r"/(?:^|\.)Bool\.random$|\.(?:randomElement|shuffle)$/"),
+    Mutant("shufflemissed", R, r"/(?:^|\.)Bool\.random$|\.(?:randomElement|shuffled|shuffle)$/", r"/(?:^|\.)Bool\.random$|\.(?:randomElement|shuffled)$/"),
+    Mutant("anylabels", R, 'labels == ["in"]', "true"),
+    Mutant("anyfunction", R, 'function.hasSuffix(".random")', "true"),
 ]

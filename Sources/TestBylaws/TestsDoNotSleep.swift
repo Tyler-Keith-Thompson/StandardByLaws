@@ -55,15 +55,11 @@ extension Bylaw {
         Fix("advance a clock the test controls, such as a `TestClock`, or await a value the code under test sends")
 
         Check { codebase in
-            let tests = Set(try await codebase.imports.filter(\.isOfATestLibrary).map(\.location.filePath))
+            let tests = try await codebase.testFiles
             // `codebase.calls` leaves out the ones in a type declared inside a function.
             Violations(matching: .sleepInRealTime(in: tests), in: try await codebase.expressions)
         }
     }
-}
-
-extension Import {
-    fileprivate var isOfATestLibrary: Bool { ["Testing", "XCTest"].contains(moduleName) }
 }
 
 extension Matcher<SourceExpression> {

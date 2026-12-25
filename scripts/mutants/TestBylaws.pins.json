@@ -122,5 +122,70 @@
     "//Tests/TestBylawsTests:TestBylawsTests": [
       "TestsDoNotSleepTests/reported(statement:)"
     ]
+  },
+  "otherrandomid": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "RandomTestsAreSeededTests/description()"
+    ]
+  },
+  "otherrandomname": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "RandomTestsAreSeededTests/description()"
+    ]
+  },
+  "shortrandomhint": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "RandomTestsAreSeededTests/description()"
+    ]
+  },
+  "drawsanywhere": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "RandomTestsAreSeededTests/outsideTheTests()"
+    ]
+  },
+  "anyrandom": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "RandomTestsAreSeededTests/anyStatements()",
+      "RandomTestsAreSeededTests/leftAlone(statement:)"
+    ]
+  },
+  "anybool": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "RandomTestsAreSeededTests/leftAlone(statement:)"
+    ]
+  },
+  "boolmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "RandomTestsAreSeededTests/anyStatements()",
+      "RandomTestsAreSeededTests/reported(statement:)"
+    ]
+  },
+  "elementmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "RandomTestsAreSeededTests/anyStatements()",
+      "RandomTestsAreSeededTests/reported(statement:)"
+    ]
+  },
+  "shuffledmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "RandomTestsAreSeededTests/anyStatements()",
+      "RandomTestsAreSeededTests/reported(statement:)"
+    ]
+  },
+  "shufflemissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "RandomTestsAreSeededTests/reported(statement:)"
+    ]
+  },
+  "anylabels": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "RandomTestsAreSeededTests/anyStatements()",
+      "RandomTestsAreSeededTests/leftAlone(statement:)"
+    ]
+  },
+  "anyfunction": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "RandomTestsAreSeededTests/leftAlone(statement:)"
+    ]
   }
 }

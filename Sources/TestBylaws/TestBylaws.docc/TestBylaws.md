@@ -14,3 +14,4 @@ XCTest is a test file, wherever it is.
 
 - <doc:TestsUseSwiftTesting>
 - <doc:TestsDoNotSleep>
+- <doc:RandomTestsAreSeeded>
