@@ -179,6 +179,11 @@
       "GuideExampleTests/examples()"
     ]
   },
+  "fileblanklinesskipped": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/severalFiles()"
+    ]
+  },
   "blanklinesskipped": {
     "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
       "BylawDisagreementTests/agreement()",
@@ -204,6 +209,42 @@
       "BylawExampleTests/agreesWithScan()",
       "BylawExampleTests/markedLines(code:expected:)",
       "GuideExampleTests/examples()"
+    ]
+  },
+  "alwaysonefile": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/manifest()"
+    ]
+  },
+  "headingkept": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/manifest()",
+      "BylawDisagreementTests/otherComments(code:)",
+      "BylawDisagreementTests/severalFiles()"
+    ]
+  },
+  "headingnotcounted": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/manifest()",
+      "BylawDisagreementTests/otherComments(code:)",
+      "BylawDisagreementTests/severalFiles()"
+    ]
+  },
+  "anycomment": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/otherComments(code:)"
+    ]
+  },
+  "linewithinfile": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/manifest()",
+      "BylawDisagreementTests/otherComments(code:)",
+      "BylawDisagreementTests/severalFiles()"
+    ]
+  },
+  "firstfile": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/severalFiles()"
     ]
   },
   "linesignored": {
@@ -235,6 +276,11 @@
   "linestwice": {
     "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
       "BylawDisagreementTests/sameLine()"
+    ]
+  },
+  "fileskept": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/filesRemoved()"
     ]
   },
   "vaguedescription": {

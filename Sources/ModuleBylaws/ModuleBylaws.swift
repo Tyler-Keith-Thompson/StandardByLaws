@@ -2,5 +2,5 @@
 
 extension [Bylaw] {
     /// The bylaws for how code is divided into modules.
-    public static var modules: [Bylaw] { [.noCatchAllModules] }
+    public static var modules: [Bylaw] { [.noCatchAllModules, .declaredDependencies] }
 }

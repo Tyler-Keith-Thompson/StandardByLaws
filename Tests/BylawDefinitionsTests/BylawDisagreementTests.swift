@@ -2,9 +2,11 @@
 // test varies the examples around that.
 
 import BylawDefinitions
+import Foundation
 import Generators
 import Sampling
 import StandardByLawsTestSupport
+import Synchronization
 import Testing
 
 @Suite("Bylaw.Disagreement", .timeLimit(.minutes(1)))
@@ -117,6 +119,131 @@ struct BylawDisagreementTests {
         let actual = try await sut.disagreements().map(\.description)
 
         #expect(actual == expected)
+    }
+
+    @Test("An example of several files is checked as a project, and its lines count from its own start")
+    func severalFiles() async throws {
+        let sut = Bylaw("points-are-values", "Points are values") {
+            Bylaw.Because("Shared points move under their readers.")
+            Bylaw.Precedent("AGENTS.md")
+            Bylaw.Passes("A package") {
+                """
+                // Package.swift
+                // swift-tools-version: 6.2
+                let package = Package(name: "Shapes", targets: [.target(name: "Shapes")])
+                // Sources/Shapes/Point.swift
+                struct Point {}
+                """
+            }
+            Bylaw.Fails("A class in each of two files") {
+                """
+                // Sources/Shapes/Point.swift
+                class Point {} // ← reported
+
+                // Sources/Shapes/Nested/Point.swift
+
+                class Point {} // ← reported
+                """
+            }
+            Bylaw.Fails("The second file's class isn't marked") {
+                """
+                // Point.swift
+                class Point {} // ← reported
+                // Nested/Point.swift
+                class Point {}
+                """
+            }
+            Bylaw.Fix("make it a struct")
+            Bylaw.Check { codebase in try await Violations(matching: .named("Point"), in: codebase.classes) }
+        }
+
+        let actual = try await sut.disagreements()
+
+        #expect(actual.map(\.example.title) == ["The second file's class isn't marked"])
+        #expect(actual.map(\.reportedLines) == [[2, 4]])
+    }
+
+    @Test("A comment that only mentions a file, or comes after other code, starts no file", arguments: [
+        "// See Point.swift\nclass Point {} // ← reported",
+        "// Point.swift holds it\nclass Point {} // ← reported",
+        "class Point {} // ← reported\n// Line.swift\nclass Line {}",
+        "// Shapes.swift\nenum Shapes {\n// See Point.swift\nclass Point {} // ← reported\n}",
+    ])
+    func otherComments(code: String) async throws {
+        let sut = Bylaw("points-are-values", "Points are values") {
+            Bylaw.Because("Shared points move under their readers.")
+            Bylaw.Precedent("AGENTS.md")
+            Bylaw.Passes("A struct") { "struct Point {}" }
+            Bylaw.Fails("A class") { code }
+            Bylaw.Fix("make it a struct")
+            Bylaw.Check { codebase in try await Violations(matching: .named("Point"), in: codebase.classes) }
+        }
+
+        let actual = try await sut.disagreements()
+
+        #expect(actual.isEmpty)
+    }
+
+    @Test("The check can read an example's Package.swift")
+    func manifest() async throws {
+        let sut = Bylaw("one-target", "A package has a target") {
+            Bylaw.Because("An empty package builds nothing.")
+            Bylaw.Precedent("AGENTS.md")
+            Bylaw.Passes("A target") { "// Package.swift\nlet package = Package(name: \"A\", targets: [.target(name: \"A\")])" }
+            Bylaw.Fails("No target") { "// Package.swift\nlet package = Package(name: \"A\", targets: []) // ← reported" }
+            Bylaw.Fix("add one")
+            Bylaw.Check { codebase in
+                let isEmpty = try await codebase.packageManifest.targets.knownValues.isEmpty
+                let empty = Matcher<FunctionCall>("declare an empty package") { $0.name == "Package" && isEmpty }
+                Violations(matching: empty, in: try await codebase.calls)
+            }
+        }
+
+        let actual = try await sut.disagreements()
+
+        #expect(actual.isEmpty)
+    }
+
+    @Test("A violation reported outside the example's files is on line 0")
+    func reportedElsewhere() async throws {
+        let sut = Bylaw("points-are-values", "Points are values") {
+            Bylaw.Because("Shared points move under their readers.")
+            Bylaw.Precedent("AGENTS.md")
+            Bylaw.Passes("A struct") { "struct Point {}" }
+            Bylaw.Fails("A class") { "class Point {} // ← reported" }
+            Bylaw.Fix("make it a struct")
+            Bylaw.Check { _ in
+                let elsewhere = DeclarationLocation(filePath: "Elsewhere.swift", line: 1, column: 1)
+                Violations(rule: "be here", offenders: [Offender(description: "it", location: elsewhere)], checkedCount: 1)
+            }
+        }
+
+        let actual = try await sut.disagreements()
+
+        #expect(actual.map(\.reportedLines) == [[0], [0]])
+    }
+
+    @Test("Checking the examples leaves none of their files behind")
+    func filesRemoved() async throws {
+        let paths = Mutex<[String]>([])
+        let sut = Bylaw("points-are-values", "Points are values") {
+            Bylaw.Because("Shared points move under their readers.")
+            Bylaw.Precedent("AGENTS.md")
+            Bylaw.Passes("A struct") { "struct Point {}" }
+            Bylaw.Fails("A class") { "class Point {} // ← reported" }
+            Bylaw.Fix("make it a struct")
+            Bylaw.Check { codebase in
+                let files = try await codebase.files.map(\.path)
+                let _ = paths.withLock { $0 += files }
+                try await Violations(matching: .named("Point"), in: codebase.classes)
+            }
+        }
+
+        _ = try await sut.disagreements()
+
+        let actual = paths.withLock(\.self)
+        #expect(actual.count == 2)
+        #expect(actual.allSatisfy { !FileManager.default.fileExists(atPath: $0) })
     }
 
     @Test("Two violations on one line are one marked line")

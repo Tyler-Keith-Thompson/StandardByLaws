@@ -21,6 +21,7 @@ C = "BylawClauses.swift"
 D = "BylawBuilder.swift"
 E = "BylawExample.swift"
 A = "BylawDisagreement.swift"
+J = "BylawExampleProject.swift"
 P = "BylawPage.swift"
 K = "BylawBlankParts.swift"
 G = "BylawGroup.swift"
@@ -52,15 +53,24 @@ MUTANTS = [
     Mutant("fixaftermissesdropped", D, "accumulated.followed(by: next) { $0.fix = next.text }", "accumulated.followed(by: next) { _ in }", nth=1),
     # Which lines are marked.
     Mutant("othermarker", E, '"// ← reported"', '"// reported"'),
-    Mutant("blanklinesskipped", E, "false", "true"),
+    Mutant("fileblanklinesskipped", E, "false", "true", nth=1),
+    Mutant("blanklinesskipped", E, "false", "true", nth=0),
     Mutant("markeranywhere", E, "$0.element.hasSuffix(Self.marker)", "$0.element.contains(Self.marker)"),
     Mutant("linesfromzero", E, "$0.offset + 1", "$0.offset"),
+    # The files of an example.
+    Mutant("alwaysonefile", E, "headings.first == lines.startIndex", "false"),
+    Mutant("headingkept", E, "lines[(heading + 1) ..< end]", "lines[heading ..< end]"),
+    Mutant("headingnotcounted", E, "heading + 1", "heading", nth=1),
+    Mutant("anycomment", E, 'path.contains(" ") ? nil : String(path)', "String(path)"),
+    Mutant("linewithinfile", J, "$0.linesBefore + location.line", "location.line"),
+    Mutant("firstfile", J, "$0.path == path", "path.hasSuffix($0.path)"),
     # When an example agrees with the check.
     Mutant("linesignored", A, "expectedLines == reportedLines && marksWhatItShould", "marksWhatItShould"),
     Mutant("markersignored", A, "expectedLines == reportedLines && marksWhatItShould", "expectedLines == reportedLines"),
     Mutant("missesmarked", A, "example.verdict != .fails", "example.verdict == .passes"),
-    Mutant("notparsed", A, "do { try await codebase.prepare() } catch { throw RuleError(rule: id, cause: .codebase(error)) }", "", mode="stmt"),
-    Mutant("linestwice", A, r"Set(offenders.map(\.location.line)).sorted()", r"offenders.map(\.location.line)"),
+    Mutant("notparsed", A, "do { try await project.codebase.prepare() } catch { throw RuleError(rule: id, cause: .codebase(error)) }", "", mode="stmt"),
+    Mutant("linestwice", A, "Set(offenders.map { project.line(of: $0.location) }).sorted()", "offenders.map { project.line(of: $0.location) }"),
+    Mutant("fileskept", J, "try? FileManager.default.removeItem(at: directory)", "", mode="stmt"),
     Mutant("vaguedescription", A, r'"fails, so it must mark a line \(Bylaw.Example.marker)"', '"fails"'),
     # The page.
     Mutant("everyexample", P, "$0.verdict == verdict", "true"),

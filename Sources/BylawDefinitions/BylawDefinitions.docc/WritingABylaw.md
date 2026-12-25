@@ -51,6 +51,27 @@ imports and declarations that don't matter to the reader.
 In a `Fails` example, end each line the check reports with `// ← reported`. The other examples have no
 marked lines.
 
+A bylaw may be about several files, such as a package's manifest and its sources. Start the example with a
+comment that holds only the first file's path, and start each other file the same way:
+
+```swift
+Fails("A module the manifest doesn't declare") {
+    """
+    // Package.swift
+    // swift-tools-version: 6.2
+    import PackageDescription
+
+    let package = Package(name: "App", targets: [.target(name: "Search"), .target(name: "Storage")])
+
+    // Sources/Search/Search.swift
+    import Storage // ← reported
+
+    // Sources/Storage/Storage.swift
+    public struct Storage {}
+    """
+}
+```
+
 ### Test it
 
 ``Bylaw/disagreements()`` runs the check on the bylaw's own examples and returns those whose reported

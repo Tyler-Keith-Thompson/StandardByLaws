@@ -21,7 +21,7 @@ extension Bylaw {
     public struct Passes: Sendable {
         let example: Example
 
-        /// Creates the clause from what the code shows and the code, a Swift file that parses.
+        /// Creates the clause from what the code shows and the code, one or more Swift files that parse.
         public init(_ title: String, code: () -> String) {
             example = Example(verdict: .passes, title: title, code: code())
         }
@@ -33,7 +33,7 @@ extension Bylaw {
     public struct Fails: Sendable {
         let example: Example
 
-        /// Creates the clause from what the code shows and the code, a Swift file that parses.
+        /// Creates the clause from what the code shows and the code, one or more Swift files that parse.
         public init(_ title: String, code: () -> String) {
             example = Example(verdict: .fails, title: title, code: code())
         }
@@ -46,7 +46,7 @@ extension Bylaw {
     public struct Misses: Sendable {
         let example: Example
 
-        /// Creates the clause from what the code shows and the code, a Swift file that parses.
+        /// Creates the clause from what the code shows and the code, one or more Swift files that parse.
         public init(_ title: String, code: () -> String) {
             example = Example(verdict: .misses, title: title, code: code())
         }

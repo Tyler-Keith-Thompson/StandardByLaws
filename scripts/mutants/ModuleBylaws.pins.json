@@ -48,5 +48,83 @@
       "NoCatchAllModulesTests/anyImports()",
       "NoCatchAllModulesTests/reported(statement:)"
     ]
+  },
+  "dependencyid": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "DeclaredDependenciesTests/description()"
+    ]
+  },
+  "dependencyname": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "DeclaredDependenciesTests/description()"
+    ]
+  },
+  "dependencyhint": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "DeclaredDependenciesTests/description()"
+    ]
+  },
+  "undeclaredmissed": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "DeclaredDependenciesTests/anyDependencies()",
+      "DeclaredDependenciesTests/reported()"
+    ]
+  },
+  "runtargetsreported": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "DeclaredDependenciesTests/dependencyKinds(kind:expectedCount:)"
+    ]
+  },
+  "unusedmissed": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "DeclaredDependenciesTests/anyDependencies()",
+      "DeclaredDependenciesTests/dependencyKinds(kind:expectedCount:)",
+      "DeclaredDependenciesTests/reported()"
+    ]
+  },
+  "nomacros": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "DeclaredDependenciesTests/dependencyKinds(kind:expectedCount:)"
+    ]
+  },
+  "noexecutables": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "DeclaredDependenciesTests/dependencyKinds(kind:expectedCount:)"
+    ]
+  },
+  "nowarnings": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "DeclaredDependenciesTests/computedManifest()"
+    ]
+  },
+  "missingthrows": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "DeclaredDependenciesTests/noManifest()"
+    ]
+  },
+  "unreadablesilent": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "DeclaredDependenciesTests/unreadableManifest()"
+    ]
+  },
+  "firstname": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "DeclaredDependenciesTests/reported()"
+    ]
+  },
+  "packagesname": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "DeclaredDependenciesTests/reported()"
+    ]
+  },
+  "anytarget": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "DeclaredDependenciesTests/reported()"
+    ]
+  },
+  "notchecked": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "DeclaredDependenciesTests/reported()"
+    ]
   }
 }

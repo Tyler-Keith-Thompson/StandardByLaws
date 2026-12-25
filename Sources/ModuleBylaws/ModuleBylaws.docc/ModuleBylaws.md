@@ -10,4 +10,5 @@ Bylaws for how code is divided into modules.
 
 ### Bylaws
 
+- <doc:DeclaredDependencies>
 - <doc:NoCatchAllModules>

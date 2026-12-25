@@ -9,7 +9,8 @@ extension Bylaw {
         /// The lines the example marks `// ← reported`, from 1, in order.
         public let expectedLines: [Int]
 
-        /// The lines the check reports, from 1, in order.
+        /// The lines the check reports, from 1, in order. A violation reported outside the example's files is
+        /// on line 0.
         public let reportedLines: [Int]
     }
 
@@ -38,11 +39,13 @@ extension Bylaw {
     }
 
     private func reportedLines(in example: Example) async throws(RuleError) -> [Int] {
-        let codebase = Codebase(root: .sources(["Example.swift": example.code]))
+        let project: Example.Project
+        do { project = try Example.Project(example.files) } catch { throw RuleError(rule: id, cause: .other(error)) }
+        defer { project.remove() }
         // A check that never reads the code would let an example that doesn't parse through.
-        do { try await codebase.prepare() } catch { throw RuleError(rule: id, cause: .codebase(error)) }
-        let offenders = try await rule(for: codebase).violations().offenders
-        return Set(offenders.map(\.location.line)).sorted()
+        do { try await project.codebase.prepare() } catch { throw RuleError(rule: id, cause: .codebase(error)) }
+        let offenders = try await rule(for: project.codebase).violations().offenders
+        return Set(offenders.map { project.line(of: $0.location) }).sorted()
     }
 }
 
