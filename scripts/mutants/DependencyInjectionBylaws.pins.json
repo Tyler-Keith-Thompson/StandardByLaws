@@ -113,5 +113,104 @@
       "NoHandResolvedDependenciesTests/anyMembers()",
       "NoHandResolvedDependenciesTests/storedProperty(member:)"
     ]
+  },
+  "otherfactoryid": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/description()"
+    ]
+  },
+  "otherfactoryname": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/description()"
+    ]
+  },
+  "shortfactoryhint": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/description()"
+    ]
+  },
+  "anytypeconforms": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/leftAlone(member:)"
+    ]
+  },
+  "anyextension": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/place(declaration:isReported:)"
+    ]
+  },
+  "declaredtoo": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/leftAlone(member:)"
+    ]
+  },
+  "underscoremissed": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/anyFactories()",
+      "FactoriesReturnProtocolsTests/place(declaration:isReported:)",
+      "FactoriesReturnProtocolsTests/reported(member:)"
+    ]
+  },
+  "conformermissed": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/anyFactories()",
+      "FactoriesReturnProtocolsTests/reported(member:)"
+    ]
+  },
+  "modulenamemissed": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/place(declaration:isReported:)"
+    ]
+  },
+  "containerprefix": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/place(declaration:isReported:)"
+    ]
+  },
+  "anywherecolon": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/reported(member:)"
+    ]
+  },
+  "anycallasfactory": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/leftAlone(member:)"
+    ]
+  },
+  "casttoo": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/anyFactories()",
+      "FactoriesReturnProtocolsTests/leftAlone(member:)"
+    ]
+  },
+  "returnmissed": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/reported(member:)"
+    ]
+  },
+  "trymissedinfactory": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/reported(member:)"
+    ]
+  },
+  "awaitmissedinfactory": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/reported(member:)"
+    ]
+  },
+  "initmissed": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/reported(member:)"
+    ]
+  },
+  "declaredresulttoo": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/leftAlone(member:)"
+    ]
+  },
+  "anyarrow": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "FactoriesReturnProtocolsTests/reported(member:)"
+    ]
   }
 }

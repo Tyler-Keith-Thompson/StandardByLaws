@@ -13,6 +13,7 @@
 
 TESTS = ["DependencyInjectionBylawsTests"]
 
+F = "FactoriesReturnProtocols.swift"
 H = "NoHandResolvedDependencies.swift"
 
 # A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
@@ -39,4 +40,23 @@ MUTANTS = [
     Mutant("enummissed", H, r'[.actorDeclaration, .classDeclaration, .enumDeclaration, .extensionDeclaration, .structDeclaration]', r'[.actorDeclaration, .classDeclaration, .extensionDeclaration, .structDeclaration]'),
     Mutant("extensionmissed", H, r'[.actorDeclaration, .classDeclaration, .enumDeclaration, .extensionDeclaration, .structDeclaration]', r'[.actorDeclaration, .classDeclaration, .enumDeclaration, .structDeclaration]'),
     Mutant("structmissed", H, r'[.actorDeclaration, .classDeclaration, .enumDeclaration, .extensionDeclaration, .structDeclaration]', r'[.actorDeclaration, .classDeclaration, .enumDeclaration, .extensionDeclaration]'),
+    Mutant("otherfactoryid", F, r'"factories-return-protocols"', r'"factories"'),
+    Mutant("otherfactoryname", F, r'"A factory returns the protocol, not the type that implements it"', r'"Return protocols"'),
+    Mutant("shortfactoryhint", F, r'"return it as the protocol, such as `Factory { _Search() as any Search }`"', r'"cast it"'),
+    Mutant("anytypeconforms", F, r'!protocols.isDisjoint(with: $0.allInheritedTypes)', r'true'),
+    Mutant("anyextension", F, r'property.isInAnExtensionOfContainer', r'true'),
+    Mutant("declaredtoo", F, r'!property.declaresItsType', r'true'),
+    Mutant("underscoremissed", F, r'type.hasPrefix("_") || conformers.contains(type)', r'conformers.contains(type)'),
+    Mutant("conformermissed", F, r'type.hasPrefix("_") || conformers.contains(type)', r'type.hasPrefix("_")'),
+    Mutant("modulenamemissed", F, r'/\bextension (?:\w+\.)?Container\b/', r'/\bextension Container\b/'),
+    Mutant("containerprefix", F, r'/\bextension (?:\w+\.)?Container\b/', r'/\bextension (?:\w+\.)?Container/'),
+    Mutant("anywherecolon", F, r'/[^={]*\b(?:let|var) \w+\s*:/', r'/(?s).*\b(?:let|var) \w+\s*:/'),
+    Mutant("anycallasfactory", F, r'factory.expression?.calledExpression?.text == "Factory"', r'true'),
+    Mutant("casttoo", F, r'closure.text[end...].prefixMatch(of: /\s*as\b/) == nil', r'true'),
+    Mutant("returnmissed", F, r'[.returnStatement, .tryExpression, .awaitExpression]', r'[.tryExpression, .awaitExpression]'),
+    Mutant("trymissedinfactory", F, r'[.returnStatement, .tryExpression, .awaitExpression]', r'[.returnStatement, .awaitExpression]'),
+    Mutant("awaitmissedinfactory", F, r'[.returnStatement, .tryExpression, .awaitExpression]', r'[.returnStatement, .tryExpression]'),
+    Mutant("initmissed", F, r'made.expression?.calledExpression?.text.replacing(/\.init$/, with: "")', r'made.expression?.calledExpression?.text'),
+    Mutant("declaredresulttoo", F, r'!closure.declaresItsResult', r'true'),
+    Mutant("anyarrow", F, r'/\{[^{}]*->[^{}]*\sin\s/', r'/(?s)\{.*->.*\sin\s/'),
 ]

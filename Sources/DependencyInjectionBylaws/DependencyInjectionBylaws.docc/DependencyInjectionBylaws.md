@@ -18,6 +18,7 @@ this module as well as StandardByLaws, and adding the group to the ones it runs:
 ### Bylaws
 
 - <doc:NoHandResolvedDependencies>
+- <doc:FactoriesReturnProtocols>
 
 ### The library's macros
 
