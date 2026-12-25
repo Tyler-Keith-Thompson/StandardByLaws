@@ -1,0 +1,117 @@
+{
+  "membersofittoo": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/leftAlone(member:)"
+    ]
+  },
+  "defaultmissed": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/anyMembers()",
+      "NoHandResolvedDependenciesTests/defaultArgument(member:)"
+    ]
+  },
+  "otherid": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/description()"
+    ]
+  },
+  "othername": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/description()"
+    ]
+  },
+  "shorthint": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/description()"
+    ]
+  },
+  "discardedtoo": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/leftAlone(member:)"
+    ]
+  },
+  "anycallee": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/anyMembers()",
+      "NoHandResolvedDependenciesTests/leftAlone(member:)"
+    ]
+  },
+  "effectsignored": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/assignment(statement:)",
+      "NoHandResolvedDependenciesTests/defaultArgument(member:)",
+      "NoHandResolvedDependenciesTests/storedProperty(member:)"
+    ]
+  },
+  "trymissed": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/assignment(statement:)",
+      "NoHandResolvedDependenciesTests/defaultArgument(member:)",
+      "NoHandResolvedDependenciesTests/storedProperty(member:)"
+    ]
+  },
+  "awaitmissed": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/assignment(statement:)"
+    ]
+  },
+  "getterstoo": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/anyMembers()",
+      "NoHandResolvedDependenciesTests/leftAlone(member:)"
+    ]
+  },
+  "localstoo": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/anyMembers()",
+      "NoHandResolvedDependenciesTests/leftAlone(member:)",
+      "NoHandResolvedDependenciesTests/topLevel()"
+    ]
+  },
+  "anyuseininit": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/leftAlone(member:)"
+    ]
+  },
+  "anyassignment": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/leftAlone(member:)"
+    ]
+  },
+  "conditionalmissed": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/storedProperty(member:)"
+    ]
+  },
+  "closuresininit": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/leftAlone(member:)"
+    ]
+  },
+  "actormissed": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/storedProperty(member:)"
+    ]
+  },
+  "classmissed": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/storedProperty(member:)"
+    ]
+  },
+  "enummissed": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/storedProperty(member:)"
+    ]
+  },
+  "extensionmissed": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/storedProperty(member:)"
+    ]
+  },
+  "structmissed": {
+    "//Tests/DependencyInjectionBylawsTests:DependencyInjectionBylawsTests": [
+      "NoHandResolvedDependenciesTests/anyMembers()",
+      "NoHandResolvedDependenciesTests/storedProperty(member:)"
+    ]
+  }
+}

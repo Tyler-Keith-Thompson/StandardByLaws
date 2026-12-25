@@ -37,13 +37,13 @@ let targets: [Target] = [
     .target(name: "ModuleBylaws", dependencies: ["BylawDefinitions"], exclude: bazelFiles),
     .target(name: "TestBylaws", dependencies: ["BylawDefinitions"], exclude: bazelFiles),
     // Opt-in
-    .target(name: "DependencyInjectionBylaws", exclude: bazelFiles),
+    .target(name: "DependencyInjectionBylaws", dependencies: ["BylawDefinitions"], exclude: bazelFiles),
 
     // Umbrella: `import StandardByLaws` imports every module.
     .target(name: "StandardByLaws", dependencies: ["BylawDefinitions", "SeamBylaws", "StateBylaws", "PublicAPIBylaws", "ModuleBylaws", "TestBylaws"], exclude: bazelFiles),
 
     // Shared fixtures (data only) for every test target.
-    .target(name: "StandardByLawsTestSupport", dependencies: ["BylawDefinitions", "SeamBylaws", "StateBylaws", "PublicAPIBylaws", "ModuleBylaws", "TestBylaws"], path: "Tests/StandardByLawsTestSupport", exclude: bazelFiles),
+    .target(name: "StandardByLawsTestSupport", dependencies: ["BylawDefinitions", "SeamBylaws", "StateBylaws", "PublicAPIBylaws", "ModuleBylaws", "TestBylaws", "DependencyInjectionBylaws"], path: "Tests/StandardByLawsTestSupport", exclude: bazelFiles),
 
     .testTarget(name: "BylawDefinitionsTests", dependencies: ["BylawDefinitions", "StandardByLawsTestSupport", .product(name: "PropertyBased", package: "swift-property-based"), .product(name: "Generators", package: "swiftprng"), .product(name: "Sampling", package: "swiftprng")], exclude: bazelFiles),
     .testTarget(name: "SeamBylawsTests", dependencies: ["SeamBylaws", "StandardByLawsTestSupport", .product(name: "PropertyBased", package: "swift-property-based"), .product(name: "Generators", package: "swiftprng"), .product(name: "Sampling", package: "swiftprng")], exclude: bazelFiles),
@@ -51,7 +51,7 @@ let targets: [Target] = [
     .testTarget(name: "PublicAPIBylawsTests", dependencies: ["PublicAPIBylaws", "StandardByLawsTestSupport", .product(name: "PropertyBased", package: "swift-property-based")], exclude: bazelFiles),
     .testTarget(name: "ModuleBylawsTests", dependencies: ["ModuleBylaws", "StandardByLawsTestSupport", .product(name: "PropertyBased", package: "swift-property-based")], exclude: bazelFiles),
     .testTarget(name: "TestBylawsTests", dependencies: ["TestBylaws", "StandardByLawsTestSupport", .product(name: "PropertyBased", package: "swift-property-based")], exclude: bazelFiles),
-    .testTarget(name: "DependencyInjectionBylawsTests", dependencies: ["DependencyInjectionBylaws"], exclude: bazelFiles),
+    .testTarget(name: "DependencyInjectionBylawsTests", dependencies: ["DependencyInjectionBylaws", "StandardByLawsTestSupport", .product(name: "PropertyBased", package: "swift-property-based")], exclude: bazelFiles),
     .testTarget(name: "StandardByLawsTests", dependencies: ["StandardByLaws", "StandardByLawsTestSupport"], exclude: bazelFiles),
 ]
 

@@ -15,6 +15,7 @@ swift_library(
         "//Sources/PublicAPIBylaws",
         "//Sources/ModuleBylaws",
         "//Sources/TestBylaws",
+        "//Sources/DependencyInjectionBylaws",
     ],
     visibility = ["//visibility:public"],
 )

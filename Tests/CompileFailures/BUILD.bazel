@@ -32,6 +32,18 @@ FAILURES = [
     for name, error, count in FAILURES
 ]
 
+# The umbrella leaves an opt-in module's group out, so a project gets it only by importing that module.
+swift_compile_failure_test(
+    name = "OptInGroupWithoutItsModule",
+    size = "small",
+    src = "OptInGroupWithoutItsModule.swift",
+    always_include_developer_search_paths = True,
+    error_count = 1,
+    expected_errors = ["has no member 'dependencyInjection'"],
+    tags = ["debug-only"],
+    deps = ["//Sources/StandardByLaws"],
+)
+
 # The control: the same definition with every clause compiles, so the failures above come from the
 # clause each one lacks.
 swift_compile_failure_test(

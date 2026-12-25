@@ -3,11 +3,16 @@
 load("//tools:docc.bzl", "docc_archive")
 load("//tools:swift_rules.bzl", "swift_library")
 
-# Bylaws for code that uses DependencyInjection, starting with the macros that hold a dependency.
+# Bylaws for code that uses DependencyInjection, starting with how a type holds a dependency.
 swift_library(
     name = "DependencyInjectionBylaws",
     srcs = glob(["**/*.swift"], exclude = ["*.docc/**"]),
     module_name = "DependencyInjectionBylaws",
+    deps = [
+        "//Sources/BylawDefinitions",
+    ],
+    # Imports Testing, found on the developer search paths (TESTING_MODULES in scripts/modules.py).
+    always_include_developer_search_paths = True,
     visibility = ["//visibility:public"],
 )
 
@@ -16,6 +21,10 @@ docc_archive(
     name = "DependencyInjectionBylawsDocumentation",
     module = ":DependencyInjectionBylaws",
     catalog = glob(["*.docc/**"], allow_empty = True),
+    deps = [
+        "//Sources/BylawDefinitions:BylawDefinitionsDocumentation",
+    ],
+    always_include_developer_search_paths = True,
     tags = ["manual"],
     visibility = ["//visibility:public"],
 )
