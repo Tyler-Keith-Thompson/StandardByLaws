@@ -1,0 +1,56 @@
+{
+  "otherid": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "LabelledFlagsTests/description()"
+    ]
+  },
+  "othername": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "LabelledFlagsTests/description()"
+    ]
+  },
+  "shorthint": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "LabelledFlagsTests/description()"
+    ]
+  },
+  "internalfunctionstoo": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "LabelledFlagsTests/anyFunctions()",
+      "LabelledFlagsTests/leftAlone(declaration:)"
+    ]
+  },
+  "overridestoo": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "LabelledFlagsTests/leftAlone(declaration:)"
+    ]
+  },
+  "internalinitializerstoo": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "LabelledFlagsTests/leftAlone(declaration:)"
+    ]
+  },
+  "requirementsmissed": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "LabelledFlagsTests/reported(declaration:)"
+    ]
+  },
+  "leadingflagtoo": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "LabelledFlagsTests/anyFunctions()",
+      "LabelledFlagsTests/leftAlone(declaration:)"
+    ]
+  },
+  "labelledtoo": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "LabelledFlagsTests/anyFunctions()",
+      "LabelledFlagsTests/leftAlone(declaration:)"
+    ]
+  },
+  "anytype": {
+    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
+      "LabelledFlagsTests/anyFunctions()",
+      "LabelledFlagsTests/leftAlone(declaration:)"
+    ]
+  }
+}

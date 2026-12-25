@@ -9,8 +9,10 @@ swift_library(
     srcs = glob(["**/*.swift"], exclude = ["*.docc/**"]),
     module_name = "StandardByLawsTestSupport",
     deps = [
+        "//Sources/BylawDefinitions",
         "//Sources/SeamBylaws",
         "//Sources/StateBylaws",
+        "//Sources/PublicAPIBylaws",
     ],
     visibility = ["//visibility:public"],
 )

@@ -1,0 +1,31 @@
+# Planted bugs for PublicAPIBylaws; run with `just mutate PublicAPIBylaws`. See scripts/mutate.py.
+#
+# Each mutant is Mutant(name, file, old, new), where `old` occurs once in Sources/PublicAPIBylaws/<file>
+# (or `nth=` picks one), and mode="stmt" replaces whole statements rather than an expression.
+# Every mutant must be caught; one that survives needs a test, or a note here saying why it is
+# equivalent to the original.
+#
+# Known equivalent mutants (they survive by design): none.
+#
+# PublicAPIBylaws.pins.json beside this file names the tests that caught each mutant; `just mutate` writes
+# it, and it is committed. LIMIT, when set, is how many seconds a bundle may run under a mutant
+# before it counts as caught (120 by default).
+
+TESTS = ["PublicAPIBylawsTests"]
+
+F = "LabelledFlags.swift"
+
+# A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
+# mutants of a whole expression come before those of its parts.
+MUTANTS = [
+    Mutant("otherid", F, '"labelled-flags"', '"flags"'),
+    Mutant("othername", F, '"A call says what its Boolean flag means"', '"Flags have labels"'),
+    Mutant("shorthint", F, '"label the flag, or take an enum whose cases name each behavior"', '"label it"'),
+    Mutant("internalfunctionstoo", F, "$0.visibility >= .public && !$0.isOverride", "$0.isOverride == false"),
+    Mutant("overridestoo", F, "!$0.isOverride", "true"),
+    Mutant("internalinitializerstoo", F, "$0.visibility >= .public && $0.parameters.hideAFlag", "$0.parameters.hideAFlag"),
+    Mutant("requirementsmissed", F, "required.filter { flagged($0) }", "[]"),
+    Mutant("leadingflagtoo", F, 'first?.typeName != "Bool"', "true"),
+    Mutant("labelledtoo", F, "$0.label == nil", "true"),
+    Mutant("anytype", F, '$0.typeName == "Bool"', "true"),
+]

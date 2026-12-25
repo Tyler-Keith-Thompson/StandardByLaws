@@ -21,7 +21,7 @@ import Testing
 struct ArchitectureTests {
     static let codebase = Codebase(root: .automatic(), including: ["Sources/**"])
 
-    @Test("The sources follow the bylaws", arguments: ([Bylaw].seams + [Bylaw].state).rules(for: codebase))
+    @Test("The sources follow the bylaws", arguments: ([Bylaw].seams + [Bylaw].state + [Bylaw].publicAPI).rules(for: codebase))
     func followsBylaw(_ bylaw: Rule) async throws {
         try await bylaw.report()
     }
@@ -61,6 +61,7 @@ once.
 
 - ``/SeamBylaws``
 - ``/StateBylaws``
+- ``/PublicAPIBylaws``
 - ``/BylawDefinitions``
 
 ### Opt-in modules

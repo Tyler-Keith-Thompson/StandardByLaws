@@ -1,4 +1,6 @@
-public import SeamBylaws
+public import BylawDefinitions
+import PublicAPIBylaws
+import SeamBylaws
 import StateBylaws
 
 extension [Bylaw] {
@@ -6,5 +8,5 @@ extension [Bylaw] {
     /// and `EveryBylawTests` checks each one and fails when a definition is missing here.
     ///
     /// Add groups up here, never a bylaw by itself: adopters run the groups, so they'd never run it.
-    public static var all: [Bylaw] { seams + state }
+    public static var all: [Bylaw] { seams + state + publicAPI }
 }
