@@ -6,3 +6,4 @@
 @_exported import SeamBylaws
 @_exported import StateBylaws
 @_exported import PublicAPIBylaws
+@_exported import ModuleBylaws

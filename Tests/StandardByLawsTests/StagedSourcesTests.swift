@@ -11,6 +11,7 @@ struct StagedSourcesTests {
         let expected = [
             "BylawDefinitions/Bylaw.swift",
             "DependencyInjectionBylaws/InjectionMacro.swift",
+            "ModuleBylaws/ModuleBylaws.swift",
             "PublicAPIBylaws/PublicAPIBylaws.swift",
             "SeamBylaws/SeamBylaws.swift",
             "StandardByLaws/StandardByLaws.swift",

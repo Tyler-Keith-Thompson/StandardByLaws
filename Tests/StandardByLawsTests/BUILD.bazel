@@ -32,6 +32,7 @@ swift_test(
         "//Sources/SeamBylaws:srcs",
         "//Sources/StateBylaws:srcs",
         "//Sources/PublicAPIBylaws:srcs",
+        "//Sources/ModuleBylaws:srcs",
         "//Sources/DependencyInjectionBylaws:srcs",
         "//Sources/StandardByLaws:srcs",
     ],

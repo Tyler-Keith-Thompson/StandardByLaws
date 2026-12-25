@@ -13,6 +13,7 @@ swift_library(
         "//Sources/SeamBylaws",
         "//Sources/StateBylaws",
         "//Sources/PublicAPIBylaws",
+        "//Sources/ModuleBylaws",
     ],
     visibility = ["//visibility:public"],
 )

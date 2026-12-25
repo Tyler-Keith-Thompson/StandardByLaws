@@ -1,0 +1,52 @@
+{
+  "otherid": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "NoCatchAllModulesTests/description()"
+    ]
+  },
+  "othername": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "NoCatchAllModulesTests/description()"
+    ]
+  },
+  "shorthint": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "NoCatchAllModulesTests/description()"
+    ]
+  },
+  "wholepath": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "NoCatchAllModulesTests/reported(statement:)"
+    ]
+  },
+  "commonmissed": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "NoCatchAllModulesTests/anyImports()",
+      "NoCatchAllModulesTests/reported(statement:)"
+    ]
+  },
+  "coremissed": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "NoCatchAllModulesTests/anyImports()",
+      "NoCatchAllModulesTests/reported(statement:)"
+    ]
+  },
+  "helpersmissed": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "NoCatchAllModulesTests/anyImports()",
+      "NoCatchAllModulesTests/reported(statement:)"
+    ]
+  },
+  "utilitiesmissed": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "NoCatchAllModulesTests/anyImports()",
+      "NoCatchAllModulesTests/reported(statement:)"
+    ]
+  },
+  "utilsmissed": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "NoCatchAllModulesTests/anyImports()",
+      "NoCatchAllModulesTests/reported(statement:)"
+    ]
+  }
+}

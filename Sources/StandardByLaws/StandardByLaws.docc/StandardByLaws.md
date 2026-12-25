@@ -67,6 +67,7 @@ once.
 - ``/SeamBylaws``
 - ``/StateBylaws``
 - ``/PublicAPIBylaws``
+- ``/ModuleBylaws``
 - ``/BylawDefinitions``
 
 ### Opt-in modules
