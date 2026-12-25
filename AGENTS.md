@@ -134,8 +134,8 @@ have.
 3. **A bylaw is a definition**: a `Bylaw` in an extension of `Bylaw`, in a file of its own, copied from
    `Sources/SeamBylaws/NoSharedSingletons.swift`. Keep it short enough to understand at a glance: one
    plain sentence per clause, and the smallest example that shows each case. List it in its group
-   (`[Bylaw].seams`) and in its module's landing page, and a new group in `[Bylaw].all`
-   (`StandardByLawsTestSupport`). Then run `just bylaw-docs`, which writes its DocC page, and commit
+   (`[Bylaw].seams`) and in its module's landing page. A new group goes in `[Bylaw].all`
+   (`StandardByLawsTestSupport`) and, unless its module is opt-in, in `[Bylaw].generic` (`Sources/StandardByLaws`). Then run `just bylaw-docs`, which writes its DocC page, and commit
    the page. `EveryBylawTests` fails when a step is missing or an example disagrees with the check.
 4. **A README example**, if the feature changes how the package is introduced, copied verbatim
    into `Tests/StandardByLawsTests`.

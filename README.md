@@ -43,7 +43,7 @@ import Testing
 struct ArchitectureTests {
     static let codebase = Codebase(root: .automatic(), including: ["Sources/**"])
 
-    @Test("The sources follow the bylaws", arguments: ([Bylaw].seams + [Bylaw].state + [Bylaw].publicAPI).rules(for: codebase))
+    @Test("The sources follow the bylaws", arguments: [Bylaw].generic.rules(for: codebase))
     func followsBylaw(_ bylaw: Rule) async throws {
         try await bylaw.report()
     }
@@ -52,6 +52,10 @@ struct ArchitectureTests {
 
 Pass `root: .automatic()` yourself, as here. It searches upward from the file it's written in, so it
 finds your package.
+
+`[Bylaw].generic` holds every bylaw but the opt-in ones, so an update that adds a bylaw runs it too. To
+choose, name the groups in the table below, or
+[leave bylaws out](https://tyler-keith-thompson.github.io/StandardByLaws/documentation/standardbylaws#Choose-the-bylaws).
 
 The example is also a test in `Tests/StandardByLawsTests`, where it checks this package.
 

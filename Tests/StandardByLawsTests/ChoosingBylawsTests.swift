@@ -24,7 +24,7 @@ extension Bylaw {
 struct ChoosingBylawsTests {
     static let codebase = Codebase(root: .automatic(), including: ["Sources/**"])
 
-    @Test("The sources follow the bylaws", arguments: try ([Bylaw].seams + [.testsUseSwiftTesting])
+    @Test("The sources follow the bylaws", arguments: try ([Bylaw].generic + [.testsUseSwiftTesting])
         .advisory(.noSharedSingletons)
         .rules(for: codebase))
     func followsBylaw(_ bylaw: Rule) async throws {

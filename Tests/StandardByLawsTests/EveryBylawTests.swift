@@ -23,6 +23,19 @@ struct EveryBylawTests {
         #expect(actual == expected, "Add the bylaw to its group, and a new group to [Bylaw].all")
     }
 
+    @Test("[Bylaw].generic holds every bylaw of the modules the umbrella imports, and none of the opt-in ones")
+    func generic() async throws {
+        // The umbrella's imports are generated from the module graph, which leaves the opt-in modules out.
+        let umbrella = Codebase(root: .automatic(), including: ["Sources/StandardByLaws/StandardByLaws.swift"])
+        let catalogs = try await umbrella.imports.map { "Sources/\($0.name)/\($0.name).docc/" }
+        let expected = Set([Bylaw].all.filter { bylaw in catalogs.contains { bylaw.pagePath.hasPrefix($0) } }.map(\.id))
+
+        let actual = Set([Bylaw].generic.map(\.id))
+
+        #expect(!expected.isEmpty)
+        #expect(actual == expected, "Add a generic module's group to [Bylaw].generic, and no opt-in one")
+    }
+
     @Test("No two bylaws share an id or a page")
     func ids() {
         let ids = [Bylaw].all.map(\.id)

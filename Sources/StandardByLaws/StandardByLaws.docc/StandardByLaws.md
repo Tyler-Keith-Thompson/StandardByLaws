@@ -21,7 +21,7 @@ import Testing
 struct ArchitectureTests {
     static let codebase = Codebase(root: .automatic(), including: ["Sources/**"])
 
-    @Test("The sources follow the bylaws", arguments: ([Bylaw].seams + [Bylaw].state + [Bylaw].publicAPI).rules(for: codebase))
+    @Test("The sources follow the bylaws", arguments: [Bylaw].generic.rules(for: codebase))
     func followsBylaw(_ bylaw: Rule) async throws {
         try await bylaw.report()
     }
@@ -40,11 +40,12 @@ Each bylaw has a page with the code it reports and the code it leaves alone, suc
 
 ### Choose the bylaws
 
-A group is an array, so `+` adds another group or bylaws of your own. `advisory` reports a bylaw's
+`[Bylaw].generic` holds every bylaw but the opt-in ones, so an update that adds a bylaw runs it too. Each
+module also has a smaller group, such as `[Bylaw].seams`. A group is an array, so `+` adds another group or bylaws of your own. `advisory` reports a bylaw's
 violations as warnings, which don't fail the run, and `without` leaves a bylaw out:
 
 ```swift
-@Test("The sources follow the bylaws", arguments: try ([Bylaw].seams + [.testsUseSwiftTesting])
+@Test("The sources follow the bylaws", arguments: try ([Bylaw].generic + [.testsUseSwiftTesting])
     .advisory(.noSharedSingletons)
     .rules(for: codebase))
 func followsBylaw(_ bylaw: Rule) async throws {
@@ -56,6 +57,10 @@ Both throw `BylawNotInGroup` when the group doesn't hold the bylaw. One that is 
 once.
 
 ## Topics
+
+### Every generic bylaw
+
+- ``Swift/Array/generic``
 
 ### Modules
 
