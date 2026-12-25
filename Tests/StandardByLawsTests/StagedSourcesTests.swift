@@ -9,6 +9,7 @@ struct StagedSourcesTests {
     func holdsThePackagesModules() async throws {
         let sut = Codebase(root: .automatic(), including: ["Sources/**"])
         let expected = [
+            "BylawDefinitions/Bylaw.swift",
             "DependencyInjectionBylaws/InjectionMacro.swift",
             "SeamBylaws/SeamBylaws.swift",
             "StandardByLaws/StandardByLaws.swift",

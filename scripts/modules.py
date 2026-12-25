@@ -160,8 +160,9 @@ MOCKING = "mockable/Mockable"
 
 # (name, group, description, dependencies)
 MODULES = [
-    # Generic: bylaws that hold in any Swift project.
-    ("SeamBylaws", "Generic", "Bylaws for the seams between a type and what it depends on.", ["swift-bylaws/Bylaws"]),
+    # Generic: bylaws that hold in any Swift project, and the language every bylaw is defined in.
+    ("BylawDefinitions", "Generic", "The language a bylaw is defined in: what it requires, code that passes and fails, and its check.", ["swift-bylaws/Bylaws"]),
+    ("SeamBylaws", "Generic", "Bylaws for the seams between a type and what it depends on.", ["BylawDefinitions"]),
     # Opt-in: bylaws that can only be proven through one library's symbols (NON_UMBRELLA_MODULES).
     ("DependencyInjectionBylaws", "Opt-in", "Bylaws for code that uses DependencyInjection, starting with the macros that hold a dependency.", []),
 ]
@@ -201,9 +202,9 @@ NON_UMBRELLA_MODULES = ["DependencyInjectionBylaws"]
 # so `import StandardByLaws` never needs Testing, unless the umbrella is listed here itself: a
 # package adopters import from test targets alone.
 #
-# The bylaws run in test targets, and swift-bylaws' `Bylaws`, which SeamBylaws re-exports,
-# imports Testing, so every generic module is listed, and so is the umbrella.
-TESTING_MODULES = [PROJECT, "SeamBylaws"]
+# The bylaws run in test targets, and swift-bylaws' `Bylaws`, which BylawDefinitions re-exports,
+# imports Testing, so every module that defines bylaws is listed, and so is the umbrella.
+TESTING_MODULES = [PROJECT, "BylawDefinitions", "SeamBylaws"]
 
 # Resources, by target name: a module from MODULES, a test target from TEST_TARGETS, or the
 # <X>PerformanceTests target of one in PERFORMANCE_TESTS. Each is a list of (rule, path), the path
@@ -276,9 +277,10 @@ EXECUTABLES = [
 # Test targets. SwiftPM rejects a target with no sources, so list a target only once its directory
 # holds tests. (name, dependencies)
 TEST_TARGETS = [
+    ("BylawDefinitionsTests", ["BylawDefinitions", TEST_SUPPORT, "swift-property-based/PropertyBased", "swiftprng/Generators", "swiftprng/Sampling"]),
     ("SeamBylawsTests", ["SeamBylaws", TEST_SUPPORT, "swift-property-based/PropertyBased", "swiftprng/Generators", "swiftprng/Sampling"]),
     ("DependencyInjectionBylawsTests", ["DependencyInjectionBylaws"]),
-    (f"{PROJECT}Tests", [PROJECT]),
+    (f"{PROJECT}Tests", [PROJECT, TEST_SUPPORT]),
 ]
 
 # Executables a test target runs as child processes, by test target name, each by name from
@@ -291,15 +293,16 @@ TEST_TARGETS = [
 TEST_EXECUTABLES = {}
 
 # Test targets that read this repository's own sources, by name: ones that run the bylaws over the
-# package itself, as an adopter's tests do. Bazel runs a test beside its runfiles, not in the
-# checkout, so its swift_test gets Package.swift, which marks the root, and every module's Swift
-# files (`data`), at their paths from the root. SwiftPM runs the tests in the checkout, so
+# package itself, as an adopter's tests do, or compare its DocC pages with what they document. Bazel
+# runs a test beside its runfiles, not in the checkout, so its swift_test gets Package.swift, which
+# marks the root, and every module's Swift files and DocC pages (`data`), at their paths from the root. SwiftPM runs the tests in the checkout, so
 # Package.swift is unchanged. Not for a simulator or speed-reliant target.
 SOURCE_READING_TESTS = [f"{PROJECT}Tests"]
 
 # The modules the test-support target depends on (fixtures are usually written against the
 # vocabulary module). Empty is fine.
-TEST_SUPPORT_DEPENDENCIES = []
+# Here, every module that defines bylaws, the opt-in ones too: the list of every bylaw is kept there.
+TEST_SUPPORT_DEPENDENCIES = ["SeamBylaws"]
 
 # Bazel test sizes above the default "small" (60 s timeout), for suites whose solo run takes more
 # than about 15 s on a laptop or 30 s on a four-core CI runner, and so can pass 60 s when other
@@ -1497,16 +1500,16 @@ def env_inherit_attr(name):
 
 
 def sources_bazel():
-    """A module's or executable's `srcs` filegroup in its BUILD.bazel, its Swift files for the tests that
-    read them (SOURCE_READING_TESTS), or nothing when none does. A plugin's BUILD.bazel already has
+    """A module's or executable's `srcs` filegroup in its BUILD.bazel, its Swift files and DocC pages for the tests
+    that read them (SOURCE_READING_TESTS), or nothing when none does. A plugin's BUILD.bazel already has
     one (MACROS)."""
     if not SOURCE_READING_TESTS:
         return ""
     return (
-        "\n# The Swift files, which tests read as data (SOURCE_READING_TESTS in scripts/modules.py).\n"
+        "\n# The Swift files and DocC pages, which tests read as data (SOURCE_READING_TESTS in scripts/modules.py).\n"
         "filegroup(\n"
         '    name = "srcs",\n'
-        '    srcs = glob(["**/*.swift"], exclude = ["*.docc/**"]),\n'
+        '    srcs = glob(["**/*.swift"], exclude = ["*.docc/**"]) + glob(["*.docc/**/*.md"], allow_empty = True),\n'
         '    visibility = ["//Tests:__subpackages__"],\n'
         ")\n"
     )

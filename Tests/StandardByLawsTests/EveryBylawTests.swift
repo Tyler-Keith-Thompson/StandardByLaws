@@ -1,0 +1,74 @@
+// Every bylaw the package defines, checked against its own examples and its own page. `[Bylaw].all`
+// (StandardByLawsTestSupport) lists them, and the first test fails when it leaves one out. The sources and
+// pages are the checkout's own, which Bazel stages (SOURCE_READING_TESTS in scripts/modules.py).
+
+import Foundation
+import StandardByLaws
+import StandardByLawsTestSupport
+import Testing
+
+@Suite("Every bylaw", .timeLimit(.minutes(1)))
+struct EveryBylawTests {
+    // `Because` opens every definition, so its calls count them however the bylaw itself is created.
+    @Test("Every definition under Sources is in [Bylaw].all")
+    func listed() async throws {
+        let codebase = Codebase(root: .automatic(), including: ["Sources/**"])
+        let actual = Dictionary(grouping: [Bylaw].all, by: \.location.fileName).mapValues(\.count)
+
+        let definitions = try await codebase.calls.filter { $0.calledExpression.split(separator: ".").last == "Because" }
+        let expected = Dictionary(grouping: definitions, by: \.location.fileName).mapValues(\.count)
+
+        #expect(!expected.isEmpty)
+        #expect(actual == expected, "Add the bylaw to its group, and a new group to [Bylaw].all")
+    }
+
+    @Test("No two bylaws share an id or a page")
+    func ids() {
+        let ids = [Bylaw].all.map(\.id)
+        let pages = [Bylaw].all.map(\.pagePath)
+
+        #expect(Set(ids).count == ids.count)
+        #expect(Set(pages).count == pages.count, "Two ids name the same page")
+    }
+
+    @Test("No part of a definition is blank", arguments: [Bylaw].all)
+    func texts(bylaw: Bylaw) {
+        #expect(bylaw.blankParts.isEmpty)
+    }
+
+    @Test("The bylaw reports its failing examples at the marked lines, and nothing in the others", arguments: [Bylaw].all)
+    func examples(bylaw: Bylaw) async throws {
+        let actual = try await bylaw.disagreements()
+
+        #expect(actual.isEmpty)
+    }
+
+    @Test("The bylaw's page is the one its definition renders to, and its module's landing page lists it", arguments: [Bylaw].all)
+    func page(bylaw: Bylaw) throws {
+        let root = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let page = root.appending(path: bylaw.pagePath)
+        let catalog = page.deletingLastPathComponent()
+        let landingPage = catalog.appending(path: catalog.deletingPathExtension().lastPathComponent + ".md")
+
+        let actual = try? String(contentsOf: page, encoding: .utf8)
+        let listing = try String(contentsOf: landingPage, encoding: .utf8)
+
+        #expect(actual == bylaw.page, "\(bylaw.pagePath) is stale or missing: run `just bylaw-docs`")
+        #expect(listing.contains("- <doc:\(bylaw.pageName)>"), "\(landingPage.lastPathComponent) doesn't list it")
+    }
+
+    @Test("Every page written from a definition belongs to a bylaw")
+    func leftoverPages() throws {
+        let sources = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().appending(path: "Sources")
+        let expected = Set([Bylaw].all.map(\.pagePath))
+
+        let pages = try FileManager.default.subpathsOfDirectory(atPath: sources.path).filter { $0.hasSuffix(".md") }
+        let written = try pages.filter {
+            try String(contentsOf: sources.appending(path: $0), encoding: .utf8).hasSuffix(Bylaw.pageNotice + "\n")
+        }
+        let actual = Set(written.map { "Sources/\($0)" })
+
+        #expect(actual == expected, "Run `just bylaw-docs`")
+    }
+}

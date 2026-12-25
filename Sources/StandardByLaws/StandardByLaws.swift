@@ -2,4 +2,5 @@
 //
 // Umbrella: `import StandardByLaws` imports every module.
 
+@_exported import BylawDefinitions
 @_exported import SeamBylaws

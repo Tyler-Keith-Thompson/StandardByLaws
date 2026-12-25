@@ -36,7 +36,7 @@ struct NoSharedSingletonsPropertyTests {
                     && ["= TYPE()", "= TYPE.init()", ": TYPE = .init()", ": TYPE = make()"].contains(value)
             }.map { $0.offset + 1 }
             let codebase = Codebase(root: .sources(["Types.swift": source]))
-            let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+            let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
             let actual = try await sut.violations().offenders.map(\.location.line)
 
@@ -62,7 +62,7 @@ struct NoSharedSingletonsPropertyTests {
             sources[path] = lines.joined(separator: "\n")
         }
         let codebase = Codebase(root: .sources(sources))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.violations().offenders.map { "\($0.location.filePath):\($0.location.line)" }
 

@@ -13,6 +13,7 @@ let bazelFiles = ["BUILD.bazel"]
 // the type checker.
 let products: [Product] = [
     .library(name: "StandardByLaws", targets: ["StandardByLaws"]),
+    .library(name: "BylawDefinitions", targets: ["BylawDefinitions"]),
     .library(name: "SeamBylaws", targets: ["SeamBylaws"]),
     .library(name: "DependencyInjectionBylaws", targets: ["DependencyInjectionBylaws"]),
 ]
@@ -25,19 +26,21 @@ let dependencies: [Package.Dependency] = [
 
 let targets: [Target] = [
     // Generic
-    .target(name: "SeamBylaws", dependencies: [.product(name: "Bylaws", package: "swift-bylaws")], exclude: bazelFiles),
+    .target(name: "BylawDefinitions", dependencies: [.product(name: "Bylaws", package: "swift-bylaws")], exclude: bazelFiles),
+    .target(name: "SeamBylaws", dependencies: ["BylawDefinitions"], exclude: bazelFiles),
     // Opt-in
     .target(name: "DependencyInjectionBylaws", exclude: bazelFiles),
 
     // Umbrella: `import StandardByLaws` imports every module.
-    .target(name: "StandardByLaws", dependencies: ["SeamBylaws"], exclude: bazelFiles),
+    .target(name: "StandardByLaws", dependencies: ["BylawDefinitions", "SeamBylaws"], exclude: bazelFiles),
 
     // Shared fixtures (data only) for every test target.
-    .target(name: "StandardByLawsTestSupport", path: "Tests/StandardByLawsTestSupport", exclude: bazelFiles),
+    .target(name: "StandardByLawsTestSupport", dependencies: ["SeamBylaws"], path: "Tests/StandardByLawsTestSupport", exclude: bazelFiles),
 
+    .testTarget(name: "BylawDefinitionsTests", dependencies: ["BylawDefinitions", "StandardByLawsTestSupport", .product(name: "PropertyBased", package: "swift-property-based"), .product(name: "Generators", package: "swiftprng"), .product(name: "Sampling", package: "swiftprng")], exclude: bazelFiles),
     .testTarget(name: "SeamBylawsTests", dependencies: ["SeamBylaws", "StandardByLawsTestSupport", .product(name: "PropertyBased", package: "swift-property-based"), .product(name: "Generators", package: "swiftprng"), .product(name: "Sampling", package: "swiftprng")], exclude: bazelFiles),
     .testTarget(name: "DependencyInjectionBylawsTests", dependencies: ["DependencyInjectionBylaws"], exclude: bazelFiles),
-    .testTarget(name: "StandardByLawsTests", dependencies: ["StandardByLaws"], exclude: bazelFiles),
+    .testTarget(name: "StandardByLawsTests", dependencies: ["StandardByLaws", "StandardByLawsTestSupport"], exclude: bazelFiles),
 ]
 
 let package = Package(

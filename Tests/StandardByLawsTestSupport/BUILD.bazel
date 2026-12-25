@@ -8,5 +8,8 @@ swift_library(
     testonly = True,
     srcs = glob(["**/*.swift"], exclude = ["*.docc/**"]),
     module_name = "StandardByLawsTestSupport",
+    deps = [
+        "//Sources/SeamBylaws",
+    ],
     visibility = ["//visibility:public"],
 )

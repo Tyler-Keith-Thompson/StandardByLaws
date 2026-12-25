@@ -13,13 +13,13 @@
 
 TESTS = ["SeamBylawsTests"]
 
-B = "SeamBylaws.swift"
+B = "NoSharedSingletons.swift"
 S = "SharedInstances.swift"
 
 # A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
 # mutants of a whole expression come before those of its parts.
 MUTANTS = [
-    # The rule and its matcher.
+    # The definition and its matcher.
     Mutant("otherid", B, '"no-shared-singletons"', '"no-singletons"'),
     Mutant("othername", B, '"Dependencies are injected, not reached through a shared instance"', '"Dependencies are injected"'),
     Mutant("shorthint", B, '"take the value as a dependency, behind a protocol, instead of sharing an instance"', '"inject it"'),

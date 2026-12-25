@@ -1,0 +1,307 @@
+{
+  "reasonlost": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/page()",
+      "BylawPageTests/pageEscapesProse()",
+      "BylawTests/contents()"
+    ]
+  },
+  "precedentslost": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/page()",
+      "BylawPageTests/pageEscapesProse()",
+      "BylawTests/blankParts()",
+      "BylawTests/contents()"
+    ]
+  },
+  "exampleslost": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/anyLines(seed:)",
+      "BylawDisagreementTests/descriptions()",
+      "BylawDisagreementTests/failingExample(code:expectedLines:reportedLines:)",
+      "BylawDisagreementTests/misplacedMarkers()",
+      "BylawDisagreementTests/reportedPassingExample()",
+      "BylawDisagreementTests/syntaxError()",
+      "BylawDisagreementTests/throwingCheck()",
+      "BylawPageTests/page()",
+      "BylawPageTests/pageEscapesProse()",
+      "BylawPageTests/pageFencesBackticks()",
+      "BylawTests/blankParts()",
+      "BylawTests/contents()"
+    ]
+  },
+  "fixlost": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/page()",
+      "BylawPageTests/pageEscapesProse()",
+      "BylawPageTests/pageWithoutMisses()",
+      "BylawTests/contents()",
+      "BylawTests/rule()"
+    ]
+  },
+  "nextline": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawTests/rule()"
+    ]
+  },
+  "reversedrules": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawTests/rules()"
+    ]
+  },
+  "passesfails": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/agreement()",
+      "BylawDisagreementTests/anyLines(seed:)",
+      "BylawDisagreementTests/descriptions()",
+      "BylawDisagreementTests/failingExample(code:expectedLines:reportedLines:)",
+      "BylawDisagreementTests/misplacedMarkers()",
+      "BylawDisagreementTests/sameLine()",
+      "BylawPageTests/page()",
+      "BylawTests/blankParts()",
+      "BylawTests/contents()",
+      "GuideExampleTests/examples()"
+    ]
+  },
+  "failspasses": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/agreement()",
+      "BylawDisagreementTests/anyLines(seed:)",
+      "BylawDisagreementTests/descriptions()",
+      "BylawDisagreementTests/failingExample(code:expectedLines:reportedLines:)",
+      "BylawDisagreementTests/misplacedMarkers()",
+      "BylawDisagreementTests/reportedPassingExample()",
+      "BylawDisagreementTests/sameLine()",
+      "BylawPageTests/page()",
+      "BylawTests/contents()",
+      "GuideExampleTests/examples()"
+    ]
+  },
+  "missespasses": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/misplacedMarkers()",
+      "BylawPageTests/page()",
+      "BylawTests/contents()"
+    ]
+  },
+  "becausedropped": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/page()",
+      "BylawPageTests/pageEscapesProse()",
+      "BylawTests/contents()"
+    ]
+  },
+  "firstprecedentdropped": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/page()",
+      "BylawPageTests/pageEscapesProse()",
+      "BylawTests/contents()"
+    ]
+  },
+  "nextprecedentdropped": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/page()",
+      "BylawTests/blankParts()",
+      "BylawTests/contents()"
+    ]
+  },
+  "firstpassesdropped": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/descriptions()",
+      "BylawDisagreementTests/misplacedMarkers()",
+      "BylawDisagreementTests/reportedPassingExample()",
+      "BylawDisagreementTests/syntaxError()",
+      "BylawPageTests/page()",
+      "BylawPageTests/pageEscapesProse()",
+      "BylawPageTests/pageFencesBackticks()",
+      "BylawTests/blankParts()",
+      "BylawTests/contents()"
+    ]
+  },
+  "nextpassesdropped": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/descriptions()",
+      "BylawPageTests/page()",
+      "BylawTests/contents()"
+    ]
+  },
+  "firstfailsdropped": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/anyLines(seed:)",
+      "BylawDisagreementTests/descriptions()",
+      "BylawDisagreementTests/misplacedMarkers()",
+      "BylawPageTests/page()",
+      "BylawPageTests/pageFencesBackticks()",
+      "BylawTests/blankParts()",
+      "BylawTests/contents()"
+    ]
+  },
+  "nextfailsdropped": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/descriptions()",
+      "BylawDisagreementTests/failingExample(code:expectedLines:reportedLines:)",
+      "BylawTests/contents()"
+    ]
+  },
+  "firstmissesdropped": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/misplacedMarkers()",
+      "BylawDisagreementTests/reportedPassingExample()",
+      "BylawPageTests/page()",
+      "BylawTests/contents()"
+    ]
+  },
+  "nextmissesdropped": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawTests/contents()"
+    ]
+  },
+  "fixafterfailsdropped": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/pageEscapesProse()",
+      "BylawPageTests/pageWithoutMisses()",
+      "BylawTests/rule()"
+    ]
+  },
+  "fixaftermissesdropped": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/page()",
+      "BylawTests/contents()"
+    ]
+  },
+  "othermarker": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/agreement()",
+      "BylawDisagreementTests/anyLines(seed:)",
+      "BylawDisagreementTests/descriptions()",
+      "BylawDisagreementTests/failingExample(code:expectedLines:reportedLines:)",
+      "BylawDisagreementTests/misplacedMarkers()",
+      "BylawDisagreementTests/reportedPassingExample()",
+      "BylawDisagreementTests/sameLine()",
+      "BylawExampleTests/agreesWithScan()",
+      "BylawExampleTests/markedLines(code:expected:)",
+      "BylawPageTests/page()",
+      "GuideExampleTests/examples()"
+    ]
+  },
+  "blanklinesskipped": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/agreement()",
+      "BylawExampleTests/agreesWithScan()",
+      "BylawExampleTests/markedLines(code:expected:)"
+    ]
+  },
+  "markeranywhere": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawExampleTests/agreesWithScan()",
+      "BylawExampleTests/markedLines(code:expected:)"
+    ]
+  },
+  "linesfromzero": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/agreement()",
+      "BylawDisagreementTests/anyLines(seed:)",
+      "BylawDisagreementTests/descriptions()",
+      "BylawDisagreementTests/failingExample(code:expectedLines:reportedLines:)",
+      "BylawDisagreementTests/misplacedMarkers()",
+      "BylawDisagreementTests/reportedPassingExample()",
+      "BylawDisagreementTests/sameLine()",
+      "BylawExampleTests/agreesWithScan()",
+      "BylawExampleTests/markedLines(code:expected:)",
+      "GuideExampleTests/examples()"
+    ]
+  },
+  "linesignored": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/anyLines(seed:)",
+      "BylawDisagreementTests/descriptions()",
+      "BylawDisagreementTests/failingExample(code:expectedLines:reportedLines:)",
+      "BylawDisagreementTests/reportedPassingExample()"
+    ]
+  },
+  "markersignored": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/anyLines(seed:)",
+      "BylawDisagreementTests/descriptions()",
+      "BylawDisagreementTests/misplacedMarkers()"
+    ]
+  },
+  "missesmarked": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/agreement()",
+      "BylawDisagreementTests/misplacedMarkers()"
+    ]
+  },
+  "notparsed": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/syntaxError()"
+    ]
+  },
+  "linestwice": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/sameLine()"
+    ]
+  },
+  "vaguedescription": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawDisagreementTests/descriptions()"
+    ]
+  },
+  "everyexample": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/page()",
+      "BylawPageTests/pageWithoutMisses()"
+    ]
+  },
+  "emptysections": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/pageWithoutMisses()"
+    ]
+  },
+  "wordsnotsplit": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/pagePath(filePath:id:expected:)"
+    ]
+  },
+  "firstsources": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/pagePath(filePath:id:expected:)"
+    ]
+  },
+  "lowercase": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/page()",
+      "BylawPageTests/pagePath(filePath:id:expected:)"
+    ]
+  },
+  "twofullstops": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/pageWithoutMisses()"
+    ]
+  },
+  "shortfence": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/pageFencesBackticks()"
+    ]
+  },
+  "escapedcode": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/pageEscapesProse()"
+    ]
+  },
+  "htmlkept": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/pageEscapesProse()"
+    ]
+  },
+  "directivekept": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawPageTests/pageEscapesProse()"
+    ]
+  },
+  "whitespacekept": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawTests/blankParts()"
+    ]
+  }
+}

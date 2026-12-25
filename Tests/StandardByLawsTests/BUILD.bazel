@@ -19,6 +19,7 @@ swift_library(
     visibility = ["//:__pkg__"],
     deps = [
         "//Sources/StandardByLaws",
+        "//Tests/StandardByLawsTestSupport",
     ],
 )
 
@@ -27,6 +28,7 @@ swift_test(
     name = "StandardByLawsTests",
     data = [
         "//:Package.swift",
+        "//Sources/BylawDefinitions:srcs",
         "//Sources/SeamBylaws:srcs",
         "//Sources/DependencyInjectionBylaws:srcs",
         "//Sources/StandardByLaws:srcs",

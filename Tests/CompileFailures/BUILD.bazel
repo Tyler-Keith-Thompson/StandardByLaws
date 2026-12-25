@@ -1,0 +1,44 @@
+# Sources that must not compile, each with the errors it must report, and a control that must.
+# Hand-written: no Package.swift target holds them (see tools/compile_failure_test.bzl).
+
+load("//tools:compile_failure_test.bzl", "swift_compile_failure_test")
+
+# What the compiler says where a definition's clauses go wrong (Sources/BylawDefinitions/BylawBuilder.swift).
+_ORDER = "a bylaw's clauses are Because, Precedent (one or more), Passes (one or more), Fails (one or more), Misses (any number), Fix and Check, in that order"
+
+# (fixture, its error, how many times): a bylaw's definition with one clause missing, which is one
+# error, or two swapped, which breaks the order before, between and after them.
+FAILURES = [
+    ("BylawWithoutBecause", "a bylaw starts with Because", 1),
+    ("BylawWithoutPrecedent", _ORDER, 1),
+    ("BylawWithoutPasses", _ORDER, 1),
+    ("BylawWithoutFails", _ORDER, 1),
+    ("BylawWithoutFix", _ORDER, 1),
+    ("BylawWithoutCheck", "a bylaw ends with Check", 1),
+    ("BylawWithClausesOutOfOrder", _ORDER, 3),
+]
+
+[
+    swift_compile_failure_test(
+        name = name,
+        size = "small",
+        src = name + ".swift",
+        always_include_developer_search_paths = True,
+        error_count = count,
+        expected_errors = [error],
+        tags = ["debug-only"],
+        deps = ["//Sources/BylawDefinitions"],
+    )
+    for name, error, count in FAILURES
+]
+
+# The control: the same definition with every clause compiles, so the failures above come from the
+# clause each one lacks.
+swift_compile_failure_test(
+    name = "CompleteBylaw",
+    size = "small",
+    src = "CompleteBylaw.swift",
+    always_include_developer_search_paths = True,
+    tags = ["debug-only"],
+    deps = ["//Sources/BylawDefinitions"],
+)

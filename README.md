@@ -43,7 +43,7 @@ import Testing
 struct ArchitectureTests {
     static let codebase = Codebase(root: .automatic(), including: ["Sources/**"])
 
-    @Test("The sources follow the bylaws", arguments: seamBylaws(for: codebase))
+    @Test("The sources follow the bylaws", arguments: [Bylaw].seams.rules(for: codebase))
     func followsBylaw(_ bylaw: Rule) async throws {
         try await bylaw.report()
     }
@@ -55,11 +55,16 @@ finds your package.
 
 The example is also a test in `Tests/StandardByLawsTests`, where it checks this package.
 
+Each bylaw is one short definition: what it requires, code that passes, code that fails, and the check.
+[Writing a bylaw](https://tyler-keith-thompson.github.io/StandardByLaws/documentation/bylawdefinitions/writingabylaw)
+shows how to define your own.
+
 ## Modules
 
 | Module | Holds |
 |---|---|
-| `SeamBylaws` | `seamBylaws(for:)`: bylaws for the seams between a type and what it depends on, starting with "Dependencies are injected, not reached through a shared instance" |
+| `BylawDefinitions` | `Bylaw`: the language each bylaw is defined in, whose examples are its tests and its documentation |
+| `SeamBylaws` | `[Bylaw].seams`: bylaws for the seams between a type and what it depends on, starting with "Dependencies are injected, not reached through a shared instance" |
 | `DependencyInjectionBylaws` | Opt-in, not part of `import StandardByLaws`: bylaws for code that uses [DependencyInjection](https://github.com/Tyler-Keith-Thompson/DependencyInjection), starting with the names of its injection macros |
 
 ## Development
@@ -72,6 +77,7 @@ Bazel is the development build; SwiftPM is the published package. Both are gener
 | `just test` | Build and run every test |
 | `just verify` | The tests under Bazel and under SwiftPM |
 | `just modules` | Regenerate `Package.swift` and every `BUILD.bazel` |
+| `just bylaw-docs` | Rewrite each bylaw's documentation page from its definition |
 | `just docs` | The DocC site into `.build/docs` |
 | `just generate` | An Xcode project from the Bazel graph, in `xcode/` |
 

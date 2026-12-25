@@ -135,9 +135,10 @@ How to add each kind of target or package to `scripts/modules.py`. After any cha
   target passes the variable on, and the child inherits the mutant's switch, so `just mutate`
   reaches the code it runs.
   `check()` refuses a name that isn't a test target or an executable, and a simulator-only target.
-- Let a test read this repository's own sources (one that runs the bylaws over the package itself):
-  the test target's name in `SOURCE_READING_TESTS`, then `just modules`. Its `swift_test` gets
-  `Package.swift` and every module's Swift files in its runfiles (`data`), at their paths from the
+- Let a test read this repository's own sources (one that runs the bylaws over the package itself, or
+  compares a DocC page with what it documents): the test target's name in `SOURCE_READING_TESTS`,
+  then `just modules`. Its `swift_test` gets `Package.swift` and every module's Swift files and DocC
+  pages in its runfiles (`data`), at their paths from the
   root, and Bazel runs a test from the runfiles' root. Bazel's `#filePath` is relative to that root
   too, so `Codebase(root: .automatic())` finds the staged `Package.swift`. SwiftPM needs nothing: its
   `#filePath` is absolute and leads to the checkout. `check()` refuses a name that isn't a test
@@ -158,8 +159,9 @@ How to add each kind of target or package to `scripts/modules.py`. After any cha
   `swift_library` and its docs' symbol graph. A module that depends on it must be listed too, and no
   executable may (`check()` enforces both). The exception to `NON_UMBRELLA_MODULES` is a package
   whose umbrella is itself for test targets, as this one's is: list the umbrella (`PROJECT`) in
-  `TESTING_MODULES`, and it can import the listed modules. A new module of generic bylaws depends on
-  `swift-bylaws/Bylaws`, which imports Testing, so it goes in `TESTING_MODULES`.
+  `TESTING_MODULES`, and it can import the listed modules. A new module of bylaws depends on
+  `BylawDefinitions`, which imports Testing through swift-bylaws, so it goes in `TESTING_MODULES`.
+  It goes in `TEST_SUPPORT_DEPENDENCIES` too, where `[Bylaw].all` lists its group.
 
 ## Packages
 

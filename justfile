@@ -87,6 +87,10 @@ sources:
         done
     done
 
+[doc('Rewrite the DocC page of every bylaw from its definition')]
+bylaw-docs:
+    {{BAZEL}} run //tools/bylaw_docs
+
 [doc('Build the combined DocC site for every library module into .build/docs (what the DocC workflow publishes)')]
 docs:
     {{BAZEL}} build //:docs

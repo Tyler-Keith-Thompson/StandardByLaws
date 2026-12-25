@@ -21,7 +21,7 @@ import Testing
 struct ArchitectureTests {
     static let codebase = Codebase(root: .automatic(), including: ["Sources/**"])
 
-    @Test("The sources follow the bylaws", arguments: seamBylaws(for: codebase))
+    @Test("The sources follow the bylaws", arguments: [Bylaw].seams.rules(for: codebase))
     func followsBylaw(_ bylaw: Rule) async throws {
         try await bylaw.report()
     }
@@ -31,11 +31,16 @@ struct ArchitectureTests {
 Pass `root: .automatic()` yourself, as here. It searches upward from the file it's written in, so it
 finds your package. The import brings in swift-bylaws too, where `Codebase` and `Rule` come from.
 
+Each bylaw has a page with the code it reports and the code it leaves alone, such as
+<doc:/SeamBylaws/NoSharedSingletons>. The page and the bylaw's tests come from one definition.
+<doc:/BylawDefinitions/WritingABylaw> shows how to write one.
+
 ## Topics
 
 ### Modules
 
 - ``/SeamBylaws``
+- ``/BylawDefinitions``
 
 ### Opt-in modules
 

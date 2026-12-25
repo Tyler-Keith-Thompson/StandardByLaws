@@ -1,0 +1,24 @@
+# Writes each bylaw's DocC page from its definition: `just bylaw-docs`. A tool of this repository alone,
+# so it isn't in EXECUTABLES (scripts/modules.py), which would make it a product of the package.
+
+load("//tools:swift_rules.bzl", "swift_binary")
+
+swift_binary(
+    name = "bylaw_docs",
+    testonly = True,
+    srcs = ["BylawDocs.swift"],
+    # The test support links Testing, which only Xcode has: rules_swift adds these for a test, not for a
+    # binary.
+    linkopts = select({
+        "@platforms//os:macos": [
+            "-Wl,-rpath,/var/db/xcode_select_link/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+            "-Wl,-rpath,/var/db/xcode_select_link/Platforms/MacOSX.platform/Developer/usr/lib",
+        ],
+        "//conditions:default": [],
+    }),
+    module_name = "BylawDocs",
+    deps = [
+        "//Sources/BylawDefinitions",
+        "//Tests/StandardByLawsTestSupport",
+    ],
+)

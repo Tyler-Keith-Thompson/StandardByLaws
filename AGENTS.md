@@ -21,7 +21,8 @@ Sources/StandardByLaws/             Umbrella module (@_exported imports) and the
 Plugins/<Plugin>/                SwiftPM command plugins (PLUGINS in scripts/modules.py); Bazel builds none
 Tests/<Module>Tests/             One test target per module; Performance/ holds speed-reliant tests
 Tests/StandardByLawsTests/          The README examples, verbatim
-Tests/StandardByLawsTestSupport/    Shared test fixtures (data only)
+Tests/StandardByLawsTestSupport/    Shared test fixtures (data only), and the list of every bylaw
+Tests/CompileFailures/           Definitions that must not compile, each with its error
 scripts/modules.py               The module graph
 scripts/mutants/<Module>.py      Planted bugs for `just mutate <Module>` (scripts/mutate.py)
 tools/                           Bazel rule wrappers (warnings as errors, Swift 6 mode), DocC rules;
@@ -67,6 +68,7 @@ Every shell command gets a timeout. macOS has no `timeout`; use
 | `just modules` | Regenerate build files from `scripts/modules.py` |
 | `just sources` | Rewrite the checked-in copies of generated sources (`GENERATED_SOURCES`) that SwiftPM compiles |
 | `just resolve` | Re-resolve Bazel's SwiftPM dependencies after editing `PACKAGES` |
+| `just bylaw-docs` | Rewrite each bylaw's DocC page from its definition (`tools/bylaw_docs`); a test fails while one is stale |
 | `just docs` | Combined DocC site into `.build/docs` |
 | `just generate` | Xcode project from the Bazel graph, in `xcode/` |
 | `just buildbuddy-key`, `just ci-secrets` | Store the BuildBuddy key in the Keychain (once per Mac; builds then use the remote cache); set it as this repository's Actions secret with `gh` |
@@ -129,7 +131,13 @@ have.
      tests that caught each mutant: a later run reruns a mutant only when what its tests are
      built from changed, and then only those tests. A subagent never runs `just mutate` or a suite
      of more than a few minutes: it writes the spec and hands back, and the main session runs them.
-3. **A README example**, if the feature changes how the package is introduced, copied verbatim
+3. **A bylaw is a definition**: a `Bylaw` in an extension of `Bylaw`, in a file of its own, copied from
+   `Sources/SeamBylaws/NoSharedSingletons.swift`. Keep it short enough to understand at a glance: one
+   plain sentence per clause, and the smallest example that shows each case. List it in its group
+   (`[Bylaw].seams`) and in its module's landing page, and a new group in `[Bylaw].all`
+   (`StandardByLawsTestSupport`). Then run `just bylaw-docs`, which writes its DocC page, and commit
+   the page. `EveryBylawTests` fails when a step is missing or an example disagrees with the check.
+4. **A README example**, if the feature changes how the package is introduced, copied verbatim
    into `Tests/StandardByLawsTests`.
 
 Watch for these:

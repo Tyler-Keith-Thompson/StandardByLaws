@@ -13,7 +13,7 @@ struct NoSharedSingletonsTests {
         let codebase = Codebase(root: .sources([:]))
         let expectedHint = "take the value as a dependency, behind a protocol, instead of sharing an instance"
 
-        let sut = try #require(seamBylaws(for: codebase).first)
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         #expect(sut.id == "no-shared-singletons")
         #expect(sut.name == "Dependencies are injected, not reached through a shared instance")
@@ -33,7 +33,7 @@ struct NoSharedSingletonsTests {
         }
         """
         let codebase = Codebase(root: .sources(["Sources/App/Client.swift": source]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.violations().offenders
 
@@ -78,7 +78,7 @@ struct NoSharedSingletonsTests {
     ])
     func reported(property: String) async throws {
         let codebase = Codebase(root: .sources(["Client.swift": "class Client {\n    \(property)\n}"]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.violations().offenders
 
@@ -108,7 +108,7 @@ struct NoSharedSingletonsTests {
     ])
     func leftAlone(property: String) async throws {
         let codebase = Codebase(root: .sources(["Client.swift": "class Client {\n    \(property)\n}"]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.violations().offenders
 
@@ -123,7 +123,7 @@ struct NoSharedSingletonsTests {
     ])
     func unknownType(property: String) async throws {
         let codebase = Codebase(root: .sources(["Client.swift": "class Client {\n    \(property)\n}"]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.violations().offenders
 
@@ -139,7 +139,7 @@ struct NoSharedSingletonsTests {
         enum Level { static let standard: Level = .init() }
         """
         let codebase = Codebase(root: .sources(["Kinds.swift": source]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.violations().offenders
 
@@ -157,7 +157,7 @@ struct NoSharedSingletonsTests {
         open class Base {}
         """
         let codebase = Codebase(root: .sources(["Session.swift": source]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.violations().offenders
 
@@ -175,7 +175,7 @@ struct NoSharedSingletonsTests {
         final class Client { static let shared = Client() }
         """
         let codebase = Codebase(root: .sources(["Work.swift": source]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.violations().offenders
 
@@ -191,7 +191,7 @@ struct NoSharedSingletonsTests {
         }
         """
         let codebase = Codebase(root: .sources(["Client.swift": source]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.violations().offenders
 
@@ -205,7 +205,7 @@ struct NoSharedSingletonsTests {
         fileprivate actor Store { static let shared = Store() }
         """
         let codebase = Codebase(root: .sources(["Client.swift": source]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.violations().offenders
 
@@ -220,7 +220,7 @@ struct NoSharedSingletonsTests {
             "Client+Private.swift": "private extension Client { static let hidden = Client() }",
             "Point.swift": "struct Point {}\nextension Point { static let zero = Point() }",
         ]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
         let expected: Set = ["shared /virtual/Client.swift:2", "live /virtual/Client+Live.swift:2"]
 
         let offenders = try await sut.violations().offenders
@@ -234,7 +234,7 @@ struct NoSharedSingletonsTests {
     func undeclaredType() async throws {
         let source = "extension URLSession { static let api = URLSession(configuration: .default) }"
         let codebase = Codebase(root: .sources(["Session.swift": source]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.violations().offenders
 
@@ -254,7 +254,7 @@ struct NoSharedSingletonsTests {
         extension Shop.Client { static let extended = Shop.Client() }
         """
         let codebase = Codebase(root: .sources(["Shop.swift": source]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.violations().offenders
 
@@ -268,7 +268,7 @@ struct NoSharedSingletonsTests {
             "B/Token.swift": "struct Token { static let empty = Token() }",
             "B/Token+Extra.swift": "extension Token { static let extra = Token() }",
         ]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.violations().offenders
 
@@ -285,7 +285,7 @@ struct NoSharedSingletonsTests {
             "A/Client+Live.swift": "extension Client { static let live = Client() }",
             "B/Other.swift": other,
         ]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.violations().offenders
 
@@ -296,7 +296,7 @@ struct NoSharedSingletonsTests {
     func severalBindings() async throws {
         let source = "class Client { static let shared = Client(), count = 1, live = Client() }"
         let codebase = Codebase(root: .sources(["Client.swift": source]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.violations().offenders
 
@@ -308,7 +308,7 @@ struct NoSharedSingletonsTests {
     ])
     func empty(sources: [String: String]) async throws {
         let codebase = Codebase(root: .sources(sources))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = try await sut.findings()
 
@@ -319,7 +319,7 @@ struct NoSharedSingletonsTests {
     @Test("A source that doesn't parse throws RuleError, naming the rule and the file")
     func syntaxError() async throws {
         let codebase = Codebase(root: .sources(["Sources/Client.swift": "class {"]))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = await #expect(throws: RuleError.self) { try await sut.violations() }
 
@@ -334,7 +334,7 @@ struct NoSharedSingletonsTests {
     @Test("A root that isn't a directory throws RuleError")
     func missingRoot() async throws {
         let codebase = Codebase(root: .directory("/no/such/directory"))
-        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+        let sut = Bylaw.noSharedSingletons.rule(for: codebase)
 
         let actual = await #expect(throws: RuleError.self) { try await sut.violations() }
 

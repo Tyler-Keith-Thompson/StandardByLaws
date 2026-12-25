@@ -1,4 +1,4 @@
-import Bylaws
+import BylawDefinitions
 
 /// What a codebase says about the types its properties are declared in and the values they start with,
 /// which a `Property` alone doesn't.
@@ -6,10 +6,10 @@ struct SharedInstances: Sendable {
     private let types: [String: [NominalType]]
     private let initialValues: [DeclarationLocation: SourceExpression]
 
-    init(types: some Sequence<NominalType>, bindings: some Sequence<VariableBinding>) {
-        self.types = Dictionary(grouping: types, by: \.qualifiedName)
+    init(in codebase: Codebase) async throws(CodebaseError) {
+        types = Dictionary(grouping: try await codebase.types, by: \.qualifiedName)
         initialValues = Dictionary(
-            bindings.compactMap { binding in binding.initialValue.map { (binding.location, $0) } },
+            try await codebase.variableBindings.compactMap { binding in binding.initialValue.map { (binding.location, $0) } },
             uniquingKeysWith: { first, _ in first }
         )
     }

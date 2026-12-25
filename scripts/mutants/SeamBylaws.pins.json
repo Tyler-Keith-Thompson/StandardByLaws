@@ -1,27 +1,8 @@
 {
   "otherid": {
     "//Tests/SeamBylawsTests:SeamBylawsTests": [
-      "NoSharedSingletonsPropertyTests/manyFiles(seed:)",
-      "NoSharedSingletonsPropertyTests/oneFile()",
       "NoSharedSingletonsTests/description()",
-      "NoSharedSingletonsTests/empty(sources:)",
-      "NoSharedSingletonsTests/extensions()",
-      "NoSharedSingletonsTests/globalActor()",
-      "NoSharedSingletonsTests/kinds()",
-      "NoSharedSingletonsTests/leftAlone(property:)",
-      "NoSharedSingletonsTests/location()",
-      "NoSharedSingletonsTests/missingRoot()",
-      "NoSharedSingletonsTests/nested()",
-      "NoSharedSingletonsTests/privateNamesake(other:)",
-      "NoSharedSingletonsTests/privateType()",
-      "NoSharedSingletonsTests/publicClass()",
-      "NoSharedSingletonsTests/reported(property:)",
-      "NoSharedSingletonsTests/sameName()",
-      "NoSharedSingletonsTests/severalBindings()",
-      "NoSharedSingletonsTests/syntaxError()",
-      "NoSharedSingletonsTests/taskLocal()",
-      "NoSharedSingletonsTests/undeclaredType()",
-      "NoSharedSingletonsTests/unknownType(property:)"
+      "NoSharedSingletonsTests/syntaxError()"
     ]
   },
   "othername": {

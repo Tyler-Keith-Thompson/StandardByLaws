@@ -9,6 +9,7 @@ swift_library(
     srcs = glob(["**/*.swift"], exclude = ["*.docc/**"]),
     module_name = "StandardByLaws",
     deps = [
+        "//Sources/BylawDefinitions",
         "//Sources/SeamBylaws",
     ],
     # Imports Testing, found on the developer search paths (TESTING_MODULES in scripts/modules.py).
@@ -22,6 +23,7 @@ docc_archive(
     module = ":StandardByLaws",
     catalog = glob(["*.docc/**"], allow_empty = True),
     deps = [
+        "//Sources/BylawDefinitions:BylawDefinitionsDocumentation",
         "//Sources/SeamBylaws:SeamBylawsDocumentation",
         "//Sources/DependencyInjectionBylaws:DependencyInjectionBylawsDocumentation",
     ],
@@ -30,9 +32,9 @@ docc_archive(
     visibility = ["//visibility:public"],
 )
 
-# The Swift files, which tests read as data (SOURCE_READING_TESTS in scripts/modules.py).
+# The Swift files and DocC pages, which tests read as data (SOURCE_READING_TESTS in scripts/modules.py).
 filegroup(
     name = "srcs",
-    srcs = glob(["**/*.swift"], exclude = ["*.docc/**"]),
+    srcs = glob(["**/*.swift"], exclude = ["*.docc/**"]) + glob(["*.docc/**/*.md"], allow_empty = True),
     visibility = ["//Tests:__subpackages__"],
 )
