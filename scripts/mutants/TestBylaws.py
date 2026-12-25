@@ -17,6 +17,7 @@ X = "TestsUseSwiftTesting.swift"
 S = "TestsDoNotSleep.swift"
 F = "TestFiles.swift"
 R = "RandomTestsAreSeeded.swift"
+A = "TestsMakeTheirOwnAssertions.swift"
 
 # A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
 # mutants of a whole expression come before those of its parts.
@@ -56,4 +57,26 @@ MUTANTS = [
     Mutant("shufflemissed", R, r"/(?:^|\.)Bool\.random$|\.(?:randomElement|shuffled|shuffle)$/", r"/(?:^|\.)Bool\.random$|\.(?:randomElement|shuffled)$/"),
     Mutant("anylabels", R, 'labels == ["in"]', "true"),
     Mutant("anyfunction", R, 'function.hasSuffix(".random")', "true"),
+    Mutant("otherassertionid", A, '"tests-make-their-own-assertions"', '"assertions"'),
+    Mutant("otherassertionname", A, '"A test makes its own assertions"', '"No helpers"'),
+    Mutant("shortassertionhint", A, '"make the assertion in the test, and let the helper return what it needs"', '"inline it"'),
+    Mutant("macrosmissed", A, 'try await codebase.syntaxNodes(of: .macroExpansion)', 'try await codebase.syntaxNodes(of: .codeBlock)'),
+    Mutant("issuesmissed", A, 'try await codebase.syntaxNodes(of: .functionCall)', 'try await codebase.syntaxNodes(of: .codeBlock)'),
+    Mutant("anynode", A, 'node.isAnAssertion', 'true'),
+    Mutant("expectmissed", A, '/#(?:expect|require)\\b|Issue\\.record\\(/', '/#(?:require)\\b|Issue\\.record\\(/'),
+    Mutant("requiremissed", A, '/#(?:expect|require)\\b|Issue\\.record\\(/', '/#(?:expect)\\b|Issue\\.record\\(/'),
+    Mutant("longermacro", A, '/#(?:expect|require)\\b|Issue\\.record\\(/', '/#(?:expect|require)|Issue\\.record\\(/'),
+    Mutant("longerfunction", A, '/#(?:expect|require)\\b|Issue\\.record\\(/', '/#(?:expect|require)\\b|Issue\\.record/'),
+    Mutant("sharedchecks", A, '!text.contains("sourceLocation: ")', 'true'),
+    Mutant("anyattribute", A, '$0.text.prefixMatch(of: /@(?:Testing\\.)?Test\\b/) != nil', 'true'),
+    Mutant("longerattribute", A, '/@(?:Testing\\.)?Test\\b/', '/@(?:Testing\\.)?Test/'),
+    Mutant("qualifiedmissed", A, '/@(?:Testing\\.)?Test\\b/', '/@Test\\b/'),
+    Mutant("nearestonly", A, "!functions.contains { $0.isATest || $0.isATraitsScope }", "!(nearest.isATest || nearest.isATraitsScope)"),
+    Mutant("assertionsintests", A, "$0.isATest", "false"),
+    Mutant("traitstoo", A, "$0.isATraitsScope", "false"),
+    Mutant("unwrappingtoo", A, 'node.text.hasPrefix("#require") && nearest.returnsAValue', "false"),
+    Mutant("anyassertionreturning", A, 'node.text.hasPrefix("#require")', "true"),
+    Mutant("anyrequire", A, "nearest.returnsAValue", "true"),
+    Mutant("parametersarrow", A, 'signature.components(separatedBy: parameters).last?.contains("->") == true', 'signature.contains("->")'),
+    Mutant("bodytoo", A, "String(text.dropLast(body.text.count))", "text"),
 ]

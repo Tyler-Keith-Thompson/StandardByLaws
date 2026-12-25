@@ -187,5 +187,124 @@
     "//Tests/TestBylawsTests:TestBylawsTests": [
       "RandomTestsAreSeededTests/leftAlone(statement:)"
     ]
+  },
+  "otherassertionid": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/description()"
+    ]
+  },
+  "otherassertionname": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/description()"
+    ]
+  },
+  "shortassertionhint": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/description()"
+    ]
+  },
+  "macrosmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/anyFunctions()",
+      "TestsMakeTheirOwnAssertionsTests/reported(statement:)",
+      "TestsMakeTheirOwnAssertionsTests/returningAValue()"
+    ]
+  },
+  "issuesmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/anyFunctions()",
+      "TestsMakeTheirOwnAssertionsTests/reported(statement:)"
+    ]
+  },
+  "anynode": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/leftAlone(statement:)",
+      "TestsMakeTheirOwnAssertionsTests/reported(statement:)"
+    ]
+  },
+  "expectmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/anyFunctions()",
+      "TestsMakeTheirOwnAssertionsTests/reported(statement:)",
+      "TestsMakeTheirOwnAssertionsTests/returningAValue()"
+    ]
+  },
+  "requiremissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/reported(statement:)",
+      "TestsMakeTheirOwnAssertionsTests/returningAValue()"
+    ]
+  },
+  "longermacro": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/leftAlone(statement:)"
+    ]
+  },
+  "longerfunction": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/leftAlone(statement:)"
+    ]
+  },
+  "sharedchecks": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/leftAlone(statement:)"
+    ]
+  },
+  "anyattribute": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/reported(statement:)"
+    ]
+  },
+  "longerattribute": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/reported(statement:)"
+    ]
+  },
+  "qualifiedmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/inATest(source:)"
+    ]
+  },
+  "nearestonly": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/inATest(source:)"
+    ]
+  },
+  "assertionsintests": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/anyFunctions()",
+      "TestsMakeTheirOwnAssertionsTests/inATest(source:)"
+    ]
+  },
+  "traitstoo": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/inATest(source:)"
+    ]
+  },
+  "unwrappingtoo": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/returningAValue()"
+    ]
+  },
+  "anyassertionreturning": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/returningAValue()"
+    ]
+  },
+  "anyrequire": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/reported(statement:)",
+      "TestsMakeTheirOwnAssertionsTests/returningAValue()"
+    ]
+  },
+  "parametersarrow": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/returningAValue()"
+    ]
+  },
+  "bodytoo": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsMakeTheirOwnAssertionsTests/returningAValue()"
+    ]
   }
 }
