@@ -16,6 +16,8 @@ TESTS = ["ModuleBylawsTests"]
 N = "NoCatchAllModules.swift"
 D = "DeclaredDependencies.swift"
 M = "DependencyMismatches.swift"
+O = "OneMainTypePerFile.swift"
+Y = "MainTypes.swift"
 
 # A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
 # mutants of a whole expression come before those of its parts.
@@ -45,4 +47,32 @@ MUTANTS = [
     Mutant("packagesname", M, '!labels.contains("targets")', "true"),
     Mutant("anytarget", M, '$0.label == "name" && $0.expression.stringValue == target', '$0.label == "name"'),
     Mutant("notchecked", M, "check.checkedImportCount", "0"),
+    # One main type per file.
+    Mutant("otherfileid", O, '"one-main-type-per-file"', '"files"'),
+    Mutant("otherfilename", O, '"A file holds one main type, and is named for it"', '"Small files"'),
+    Mutant("shortfilehint", O, '"give each type a file of its own, named for it"', '"split it"'),
+    Mutant("typesmissed", O, "types.filter { misplaced.contains($0.location) }", "[]"),
+    Mutant("protocolsmissed", O, "protocols.filter { misplaced.contains($0.location) }", "[]"),
+    Mutant("swifttestingtoo", Y, '["Testing", "XCTest"]', '["XCTest"]'),
+    Mutant("xctesttoo", Y, '["Testing", "XCTest"]', '["Testing"]'),
+    Mutant("nestedtoo", Y, "$0.enclosingTypeName == nil && $0.visibility > .fileprivate", "$0.visibility > .fileprivate"),
+    Mutant("privatetypestoo", Y, "$0.enclosingTypeName == nil && $0.visibility > .fileprivate", "$0.enclosingTypeName == nil"),
+    Mutant("privateprotocolstoo", Y, "try await protocols.filter { $0.visibility > .fileprivate }", "try await protocols.filter { _ in true }"),
+    Mutant("ownextensionscount", Y, "names[$0.location.filePath]?.contains($0.extendedTypeName) != true", "true"),
+    Mutant("extensionsdontcount", Y, "names[$0.location.filePath]?.contains($0.extendedTypeName) != true", "false"),
+    Mutant("functionsdontcount", Y, "functions.filter { $0.enclosingTypeName == nil }", "functions.filter { _ in false }"),
+    Mutant("methodscount", Y, "functions.filter { $0.enclosingTypeName == nil }", "functions.filter { _ in true }"),
+    Mutant("teststoo", Y, "!tests.contains($0.key)", "true"),
+    Mutant("alwaysthefirst", Y, "main.first(where: isNamedForIt) ?? main.first", "main.first"),
+    Mutant("samenametwice", Y, "$0.name != kept.name", "$0.location != kept.location"),
+    Mutant("anyfilename", Y, "[kept]", "[]"),
+    Mutant("mixedtoo", Y, "isOnlyTypes && !contains(where: isNamedForIt)", "!contains(where: isNamedForIt)"),
+    Mutant("plusfilestoo", Y, '!file.contains("+")', "true"),
+    Mutant("maintoo", Y, 'file != "main"', "true"),
+    Mutant("anycase", Y, "$0.lowercased() == type.name.lowercased()", "$0 == type.name"),
+    Mutant("underscoremissed", Y, '[file, "_\\(file)"]', "[file]"),
+    Mutant("unordered", Y, "($0.location.line, $0.location.column) < ($1.location.line, $1.location.column)", "($0.location.line, $0.location.column) > ($1.location.line, $1.location.column)"),
+    Mutant("implementationstoo", Y, "protocols.isDisjoint(with: $0.inherited)", "true"),
+    Mutant("errorstoo", Y, '$0.inherited.contains("Error")', "false"),
+    Mutant("loneerrormissed", Y, "types.count > 1", "true"),
 ]

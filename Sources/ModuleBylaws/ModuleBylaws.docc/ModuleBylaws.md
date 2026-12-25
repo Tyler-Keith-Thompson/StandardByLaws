@@ -1,6 +1,6 @@
 # ``ModuleBylaws``
 
-Bylaws for how code is divided into modules.
+Bylaws for how code is divided into modules and files.
 
 ## Overview
 
@@ -12,3 +12,4 @@ Bylaws for how code is divided into modules.
 
 - <doc:DeclaredDependencies>
 - <doc:NoCatchAllModules>
+- <doc:OneMainTypePerFile>

@@ -72,7 +72,7 @@ shows how to define your own.
 | `SeamBylaws` | `[Bylaw].seams`: bylaws for the seams between a type and what it depends on, starting with "Dependencies are injected, not reached through a shared instance" |
 | `StateBylaws` | `[Bylaw].state`: bylaws for how code keeps its state, starting with "State is one value, not a flag and an error that can disagree" |
 | `PublicAPIBylaws` | `[Bylaw].publicAPI`: bylaws for how public API reads where it is called, starting with "A call says what its Boolean flag means" |
-| `ModuleBylaws` | `[Bylaw].modules`: bylaws for how code is divided into modules, starting with "A module is named for what it holds" |
+| `ModuleBylaws` | `[Bylaw].modules`: bylaws for how code is divided into modules and files, starting with "A module is named for what it holds" |
 | `TestBylaws` | `[Bylaw].tests`: bylaws for how tests are written, starting with "Tests are written with Swift Testing". Run them over a codebase that includes `Tests/**` |
 | `DependencyInjectionBylaws` | Opt-in, not part of `import StandardByLaws`. `[Bylaw].dependencyInjection`: bylaws for code that uses [DependencyInjection](https://github.com/Tyler-Keith-Thompson/DependencyInjection), starting with "A type holds a dependency with an injection macro, never one it resolved by hand" |
 

@@ -126,5 +126,152 @@
     "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
       "DeclaredDependenciesTests/reported()"
     ]
+  },
+  "otherfileid": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/description()"
+    ]
+  },
+  "otherfilename": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/description()"
+    ]
+  },
+  "shortfilehint": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/description()"
+    ]
+  },
+  "typesmissed": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/anyTypes()",
+      "OneMainTypePerFileTests/otherName(source:)",
+      "OneMainTypePerFileTests/severalTypes(source:expected:)"
+    ]
+  },
+  "protocolsmissed": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/anyTypes()",
+      "OneMainTypePerFileTests/otherName(source:)",
+      "OneMainTypePerFileTests/severalTypes(source:expected:)"
+    ]
+  },
+  "swifttestingtoo": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/leftAlone(file:source:)"
+    ]
+  },
+  "xctesttoo": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/leftAlone(file:source:)"
+    ]
+  },
+  "nestedtoo": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/leftAlone(file:source:)"
+    ]
+  },
+  "privatetypestoo": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/anyTypes()",
+      "OneMainTypePerFileTests/leftAlone(file:source:)"
+    ]
+  },
+  "privateprotocolstoo": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/anyTypes()",
+      "OneMainTypePerFileTests/leftAlone(file:source:)"
+    ]
+  },
+  "ownextensionscount": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/otherName(source:)"
+    ]
+  },
+  "extensionsdontcount": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/extensionOfAnotherFile()",
+      "OneMainTypePerFileTests/leftAlone(file:source:)"
+    ]
+  },
+  "functionsdontcount": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/leftAlone(file:source:)"
+    ]
+  },
+  "methodscount": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/otherName(source:)"
+    ]
+  },
+  "teststoo": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/leftAlone(file:source:)"
+    ]
+  },
+  "alwaysthefirst": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/severalTypes(source:expected:)"
+    ]
+  },
+  "samenametwice": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/leftAlone(file:source:)"
+    ]
+  },
+  "anyfilename": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/otherName(source:)"
+    ]
+  },
+  "mixedtoo": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/extensionOfAnotherFile()",
+      "OneMainTypePerFileTests/leftAlone(file:source:)"
+    ]
+  },
+  "plusfilestoo": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/leftAlone(file:source:)"
+    ]
+  },
+  "maintoo": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/leftAlone(file:source:)"
+    ]
+  },
+  "anycase": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/leftAlone(file:source:)"
+    ]
+  },
+  "underscoremissed": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/leftAlone(file:source:)",
+      "OneMainTypePerFileTests/severalTypes(source:expected:)"
+    ]
+  },
+  "unordered": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/severalTypes(source:expected:)"
+    ]
+  },
+  "implementationstoo": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/leftAlone(file:source:)",
+      "OneMainTypePerFileTests/otherName(source:)",
+      "OneMainTypePerFileTests/severalTypes(source:expected:)"
+    ]
+  },
+  "errorstoo": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/leftAlone(file:source:)",
+      "OneMainTypePerFileTests/severalTypes(source:expected:)"
+    ]
+  },
+  "loneerrormissed": {
+    "//Tests/ModuleBylawsTests:ModuleBylawsTests": [
+      "OneMainTypePerFileTests/otherName(source:)"
+    ]
   }
 }
