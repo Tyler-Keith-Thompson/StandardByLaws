@@ -12,3 +12,4 @@ Bylaws for the seams between a type and what it depends on.
 
 - <doc:NoSharedSingletons>
 - <doc:InjectedClocks>
+- <doc:HiddenImplementations>

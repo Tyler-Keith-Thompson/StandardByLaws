@@ -308,5 +308,55 @@
     "//Tests/SeamBylawsTests:SeamBylawsTests": [
       "InjectedClocksTests/reported(statement:)"
     ]
+  },
+  "otherhiddenid": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "HiddenImplementationsTests/description()"
+    ]
+  },
+  "shorthiddenhint": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "HiddenImplementationsTests/description()"
+    ]
+  },
+  "packagetoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "HiddenImplementationsTests/anyTypes()",
+      "HiddenImplementationsTests/leftAlone(type:)"
+    ]
+  },
+  "openmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "HiddenImplementationsTests/reported(type:)"
+    ]
+  },
+  "anyprotocol": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "HiddenImplementationsTests/leftAlone(type:)"
+    ]
+  },
+  "conformanceignored": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "HiddenImplementationsTests/anyTypes()",
+      "HiddenImplementationsTests/leftAlone(type:)"
+    ]
+  },
+  "underscoremissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "HiddenImplementationsTests/anyTypes()",
+      "HiddenImplementationsTests/reported(type:)"
+    ]
+  },
+  "livemissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "HiddenImplementationsTests/anyTypes()",
+      "HiddenImplementationsTests/reported(type:)"
+    ]
+  },
+  "implmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "HiddenImplementationsTests/anyTypes()",
+      "HiddenImplementationsTests/reported(type:)"
+    ]
   }
 }

@@ -16,6 +16,7 @@ TESTS = ["SeamBylawsTests"]
 B = "NoSharedSingletons.swift"
 S = "SharedInstances.swift"
 C = "InjectedClocks.swift"
+H = "HiddenImplementations.swift"
 
 # A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
 # mutants of a whole expression come before those of its parts.
@@ -76,4 +77,14 @@ MUTANTS = [
     Mutant("nowmissed", C, r"/(?:Continuous|Suspending)Clock(?:\(\)\.(?!measure\b)\w+|\.now)/", r"/(?:Continuous|Suspending)Clock(?:\(\)\.(?!measure\b)\w+)/"),
     Mutant("newclockusemissed", C, r"/(?:Continuous|Suspending)Clock(?:\(\)\.(?!measure\b)\w+|\.now)/", r"/(?:Continuous|Suspending)Clock(?:\.now)/"),
     Mutant("clockinitmissed", C, r"/(?:Continuous|Suspending)Clock(?:\.init)?\(\)/", r"/(?:Continuous|Suspending)Clock\(\)/"),
+    # Hidden implementations.
+    Mutant("otherhiddenid", H, '"hidden-implementations"', '"hidden"'),
+    Mutant("shorthiddenhint", H, '"make the type internal, and give callers the protocol"', '"hide it"'),
+    Mutant("packagetoo", H, "type.visibility >= .public", "type.visibility >= .package"),
+    Mutant("openmissed", H, "type.visibility >= .public", "type.visibility == .public"),
+    Mutant("anyprotocol", H, "protocols.contains($0)", "true"),
+    Mutant("conformanceignored", H, "type.conforms(to: $0)", "true"),
+    Mutant("underscoremissed", H, 'hasPrefix("_")', "false"),
+    Mutant("livemissed", H, 'hasPrefix("Live")', "false"),
+    Mutant("implmissed", H, 'hasSuffix("Impl")', "false"),
 ]
