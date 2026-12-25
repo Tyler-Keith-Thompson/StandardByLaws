@@ -57,5 +57,5 @@ macos_unit_test(
     tags = ["manual", "no-sandbox"],
     # Visible so `//:xcodeproj` can name it as a top-level target.
     visibility = ["//visibility:public"],
-    deps = [":StandardByLawsTestsLibrary"],
+    deps = [":StandardByLawsTestsLibrary", "//tools:run_from_workspace"],
 )

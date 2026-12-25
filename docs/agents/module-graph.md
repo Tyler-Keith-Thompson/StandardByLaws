@@ -135,14 +135,16 @@ How to add each kind of target or package to `scripts/modules.py`. After any cha
   target passes the variable on, and the child inherits the mutant's switch, so `just mutate`
   reaches the code it runs.
   `check()` refuses a name that isn't a test target or an executable, and a simulator-only target.
-- Let a test read this repository's own sources (one that runs the bylaws over the package itself, or
-  compares a DocC page with what it documents): the test target's name in `SOURCE_READING_TESTS`,
+- Let a test read this repository's own sources (one that runs the bylaws over the package itself,
+  or compares a DocC page with what it documents): the test target's name in `SOURCE_READING_TESTS`,
   then `just modules`. Its `swift_test` gets `Package.swift` and every module's Swift files and DocC
-  pages in its runfiles (`data`), at their paths from the
-  root, and Bazel runs a test from the runfiles' root. Bazel's `#filePath` is relative to that root
-  too, so `Codebase(root: .automatic())` finds the staged `Package.swift`. SwiftPM needs nothing: its
-  `#filePath` is absolute and leads to the checkout. `check()` refuses a name that isn't a test
-  target, one that runs in a simulator and one in `PERFORMANCE_TESTS`.
+  pages in its runfiles (`data`), at their paths from the root, and Bazel runs a test from the
+  runfiles' root. Bazel's `#filePath` is relative to that root too, so `Codebase(root:
+  .automatic())` finds the staged `Package.swift`. In the generated Xcode project `#filePath` is
+  relative as well, so the target's bundle links `tools/run_from_workspace.c`, which starts it from
+  the checkout's root: there the tests read the checkout itself, `Tests` included. SwiftPM needs
+  nothing: its `#filePath` is absolute and leads to the checkout. `check()` refuses a name that
+  isn't a test target, one that runs in a simulator and one in `PERFORMANCE_TESTS`.
 - Add an example module (a demo app's views, a sample server's routes): a row in `MODULES` and its
   name in `EXAMPLE_MODULES`, then `just modules`. It builds and tests like any module, but has no
   library product, umbrella import or DocC archive, so neither it nor its dependencies ship. Only
