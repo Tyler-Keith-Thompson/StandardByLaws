@@ -5,6 +5,7 @@
 import Foundation
 import StandardByLaws
 import StandardByLawsTestSupport
+import Synchronization
 import Testing
 
 @Suite("Every bylaw", .timeLimit(.minutes(1)))
@@ -41,6 +42,37 @@ struct EveryBylawTests {
         let actual = try await bylaw.disagreements()
 
         #expect(actual.isEmpty)
+    }
+
+    @Test("This package follows the bylaw", arguments: [Bylaw].all)
+    func ownSources(bylaw: Bylaw) async throws {
+        let codebase = Codebase(root: .automatic(), including: ["Sources/**"])
+        // Every bylaw passes on no files at all.
+        try #require(try await !codebase.files.isEmpty)
+
+        try await bylaw.rule(for: codebase).report()
+    }
+
+    // `selection.violations(matching:)` warns when it selects nothing, so a check written that way would warn
+    // in every project that has none of what it looks for. The warning is an issue recorded in the running
+    // test, which passes all the same, so this collects every issue.
+    @Test("The bylaw has nothing to say about a codebase with nothing to check", arguments: [Bylaw].all, [
+        [:], ["Empty.swift": ""],
+    ])
+    func nothingToCheck(bylaw: Bylaw, sources: [String: String]) async throws {
+        let codebase = Codebase(root: .sources(sources))
+        let issues = Mutex<[String]>([])
+
+        try await withKnownIssue(isIntermittent: true) {
+            let findings = try await bylaw.rule(for: codebase).findings()
+            #expect(findings.warnings.isEmpty)
+            #expect(findings.violations.offenders.isEmpty)
+        } matching: { issue in
+            issues.withLock { $0.append("\(issue)") }
+            return true
+        }
+
+        #expect(issues.withLock(\.self).isEmpty)
     }
 
     @Test("The bylaw's page is the one its definition renders to, and its module's landing page lists it", arguments: [Bylaw].all)
