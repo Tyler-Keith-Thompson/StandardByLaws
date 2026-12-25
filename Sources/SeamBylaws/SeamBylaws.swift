@@ -43,7 +43,8 @@
 ///   is reported as long as the codebase holds both.
 ///
 /// Where the codebase declares two types of the same name, an extension in a file with neither is
-/// reported only when both are classes or actors.
+/// reported only when both are classes or actors. A `private` or `fileprivate` type in another file
+/// isn't counted, as the extension can't be of it.
 ///
 /// - Parameter codebase: The sources to check. A rule reads them when it runs, and throws a
 ///   `RuleError` if it can't read or parse one.

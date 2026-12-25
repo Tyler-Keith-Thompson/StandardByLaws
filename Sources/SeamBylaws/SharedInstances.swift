@@ -20,23 +20,27 @@ struct SharedInstances: Sendable {
         let named = property.enclosingTypeName.flatMap { types[$0] } ?? []
         // Two modules may each declare a type of this name: the one in the property's own file wins.
         let nearby = named.filter { $0.location.filePath == property.location.filePath }
-        let candidates = nearby.isEmpty ? named : nearby
+        // A private type in another file can't be the one this property's extension extends.
+        let reachable = named.filter { $0.visibility > .fileprivate }
+        let candidates = nearby.isEmpty ? reachable : nearby
         return !candidates.isEmpty && candidates.allSatisfy { type in
             (type.isClass || type.isActor) && type.visibility > .fileprivate && !type.hasAttribute("globalActor")
         }
     }
 
-    /// Whether `property` keeps its value: it has an initial value, or no accessors.
+    /// Whether `property` keeps its value: it has no accessors, or only observers.
     func isStored(_ property: Property) -> Bool {
-        // `bodySource` is the accessors' source, and throws when there are none.
-        initialValues[property.location] != nil || (try? property.bodySource) == nil
+        // `bodySource` is what the accessors' braces hold, and throws when there are none.
+        guard let accessors = try? property.bodySource.text else { return true }
+        return accessors.prefixMatch(of: .observer) != nil
     }
 
     /// Whether `property`'s annotation, or the initializer its value calls, names the declaring type.
     func holdsItsOwnType(_ property: Property) -> Bool {
         guard let declaringType = property.enclosingTypeName else { return false }
         if let annotation = property.typeName, annotation.names(declaringType) { return true }
-        guard let value = initialValues[property.location]?.text.trimmingPrefix(.effects) else { return false }
+        guard let value = initialValues[property.location]?.text
+            .trimmingPrefix(.effects).trimmingSuffix(["!"]) else { return false }
         // The call that is the whole value, not one inside it: `measure(Client())` holds no client.
         return property.calls.contains { call in
             (try? call.source.text).map { $0 == value } == true && call.calledExpression.names(declaringType)
@@ -63,6 +67,9 @@ extension Substring {
 }
 
 extension RegexComponent where Self == Regex<Substring> {
-    /// The `try` and `await` before an expression.
-    fileprivate static var effects: Regex<Substring> { /(?:(?:try[!?]?|await)\s+)*/ }
+    /// The `try`, `await` and `unsafe` before an expression.
+    fileprivate static var effects: Regex<Substring> { /(?:(?:try[!?]?|await|unsafe)\s+)*/ }
+
+    /// The start of an accessor block that observes a stored property.
+    fileprivate static var observer: Regex<Substring> { /\s*(?:willSet|didSet)\b/ }
 }

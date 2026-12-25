@@ -66,6 +66,10 @@ struct NoSharedSingletonsTests {
         "static let live = Client()",
         "static let `default` = Client()",
         "static var shared = Client() { didSet { print(shared) } }",
+        "static var shared: Client? { didSet { print(1) } }",
+        "static var shared: Client? { willSet { print(1) } }",
+        "static let shared = Client(retries: 3)!",
+        "static let shared = unsafe Client()",
         "public static let shared = Client()",
         "package static let shared = Client()",
         "internal static let shared = Client()",
@@ -269,6 +273,23 @@ struct NoSharedSingletonsTests {
         let actual = try await sut.violations().offenders
 
         #expect(actual.map(\.location.filePath) == ["/virtual/A/Token.swift"])
+    }
+
+    @Test("A private type of the same name in an unrelated file doesn't hide a shared instance", arguments: [
+        "private struct Client {}",
+        "fileprivate final class Client {}",
+    ])
+    func privateNamesake(other: String) async throws {
+        let codebase = Codebase(root: .sources([
+            "A/Client.swift": "public final class Client {}",
+            "A/Client+Live.swift": "extension Client { static let live = Client() }",
+            "B/Other.swift": other,
+        ]))
+        let sut = try #require(seamBylaws(for: codebase).first { $0.id == "no-shared-singletons" })
+
+        let actual = try await sut.violations().offenders
+
+        #expect(actual.map(\.location.filePath) == ["/virtual/A/Client+Live.swift"])
     }
 
     @Test("Each property of one declaration is judged by its own value")
