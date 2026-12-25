@@ -1,5 +1,6 @@
-// The example under "Choose the bylaws" on the landing page (Sources/StandardByLaws/StandardByLaws.docc),
-// verbatim but for its indentation, over this package's own sources.
+// The example under "Choose the bylaws" in the adoption article
+// (Sources/StandardByLaws/StandardByLaws.docc/AdoptingStandardByLaws.md), verbatim but for its
+// indentation, over this package's own sources.
 
 import StandardByLaws
 import Testing

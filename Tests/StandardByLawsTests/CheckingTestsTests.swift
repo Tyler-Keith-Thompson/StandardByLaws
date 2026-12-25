@@ -1,6 +1,7 @@
-// The example under "Check the tests" on the landing page (Sources/StandardByLaws/StandardByLaws.docc),
-// verbatim but for its indentation. `swift test` runs it over this package's own tests; Bazel stages only
-// the sources, so there it checks nothing.
+// The example under "Check the tests" in the adoption article
+// (Sources/StandardByLaws/StandardByLaws.docc/AdoptingStandardByLaws.md), verbatim but for its
+// indentation. `swift test` runs it over this package's own tests; Bazel stages only the sources, so
+// there it checks nothing.
 
 import StandardByLaws
 import Testing

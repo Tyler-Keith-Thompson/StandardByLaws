@@ -52,7 +52,7 @@ let targets: [Target] = [
     .testTarget(name: "ModuleBylawsTests", dependencies: ["ModuleBylaws", "StandardByLawsTestSupport", .product(name: "PropertyBased", package: "swift-property-based")], exclude: bazelFiles),
     .testTarget(name: "TestBylawsTests", dependencies: ["TestBylaws", "StandardByLawsTestSupport", .product(name: "PropertyBased", package: "swift-property-based")], exclude: bazelFiles),
     .testTarget(name: "DependencyInjectionBylawsTests", dependencies: ["DependencyInjectionBylaws", "StandardByLawsTestSupport", .product(name: "PropertyBased", package: "swift-property-based")], exclude: bazelFiles),
-    .testTarget(name: "StandardByLawsTests", dependencies: ["StandardByLaws", "StandardByLawsTestSupport"], exclude: bazelFiles),
+    .testTarget(name: "StandardByLawsTests", dependencies: ["StandardByLaws", "DependencyInjectionBylaws", "StandardByLawsTestSupport"], exclude: bazelFiles),
 ]
 
 let package = Package(

@@ -288,7 +288,7 @@ TEST_TARGETS = [
     ("ModuleBylawsTests", ["ModuleBylaws", TEST_SUPPORT, "swift-property-based/PropertyBased"]),
     ("TestBylawsTests", ["TestBylaws", TEST_SUPPORT, "swift-property-based/PropertyBased"]),
     ("DependencyInjectionBylawsTests", ["DependencyInjectionBylaws", TEST_SUPPORT, "swift-property-based/PropertyBased"]),
-    (f"{PROJECT}Tests", [PROJECT, TEST_SUPPORT]),
+    (f"{PROJECT}Tests", [PROJECT, "DependencyInjectionBylaws", TEST_SUPPORT]),
 ]
 
 # Executables a test target runs as child processes, by test target name, each by name from

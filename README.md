@@ -54,8 +54,9 @@ Pass `root: .automatic()` yourself, as here. It searches upward from the file it
 finds your package.
 
 `[Bylaw].generic` holds every bylaw but the opt-in ones, so an update that adds a bylaw runs it too. To
-choose, name the groups in the table below, or
-[leave bylaws out](https://tyler-keith-thompson.github.io/StandardByLaws/documentation/standardbylaws#Choose-the-bylaws).
+choose, name the groups in the table below.
+[Adopting StandardByLaws](https://tyler-keith-thompson.github.io/StandardByLaws/documentation/standardbylaws/adoptingstandardbylaws)
+covers leaving bylaws out, opting in to a library's, and starting with code that already breaks some.
 
 The example is also a test in `Tests/StandardByLawsTests`, where it checks this package.
 
