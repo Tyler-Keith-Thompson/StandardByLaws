@@ -64,12 +64,9 @@ extension Bylaw {
         Fix("draw with `using:` from a generator that was passed in, or from a `SystemRandomNumberGenerator` when no one may repeat the value")
 
         Check { codebase in
-            let protocols = Set(try await codebase.protocols.map(\.name))
-            let conformers = try await codebase.types.filter { !protocols.isDisjoint(with: $0.allInheritedTypes) }
-            // TestBylaws' `random-tests-are-seeded` covers these.
-            let tests = try await codebase.imports.filter { ["Testing", "XCTest"].contains($0.moduleName) }
+            // TestBylaws' `random-tests-are-seeded` covers the tests.
             Violations(
-                matching: .drawsItsOwnValue(outside: Set(conformers.map(\.name)), and: Set(tests.map(\.location.filePath))),
+                matching: .drawsItsOwnValue(outside: try await codebase.typesATestCanReplace, and: try await codebase.testFiles),
                 in: try await codebase.syntaxNodes(of: .functionCall)
             )
         }
@@ -78,14 +75,14 @@ extension Bylaw {
 
 extension Matcher<SourceNode> {
     /// Matches draws in the body of a function or computed property that name no generator, outside the
-    /// types called `conformers` and the files at `tests`.
-    fileprivate static func drawsItsOwnValue(outside conformers: Set<String>, and tests: Set<String>) -> Matcher {
+    /// types called `replaceable` and the files at `tests`.
+    fileprivate static func drawsItsOwnValue(outside replaceable: Set<String>, and tests: Set<String>) -> Matcher {
         Matcher("draw a random value without a generator") { call in
             call.expression?.drawsWithoutAGenerator == true
                 && !tests.contains(call.location.filePath)
                 && call.isInABody
                 && !call.isSupplied
-                && conformers.isDisjoint(with: call.enclosingTypes)
+                && replaceable.isDisjoint(with: call.enclosingTypes)
         }
     }
 }
@@ -105,26 +102,4 @@ extension SourceExpression {
 extension String {
     /// Whether this is all of an integer type, such as `.min ... .max` or `0 ... UInt64.max`.
     fileprivate var isAWholeRange: Bool { wholeMatch(of: /(?:\w*\.min|0)\s*\.\.\.\s*\(?\w*\.max\)?/) != nil }
-}
-
-extension SourceNode {
-    /// Whether this runs each time a function or a computed property does, and not to give a property its
-    /// first value.
-    fileprivate var isInABody: Bool {
-        ancestors.contains { $0.kind == .codeBlock || $0.isComputedProperty }
-    }
-
-    private var isComputedProperty: Bool {
-        kind == .variableDeclaration && text.prefixMatch(of: /[^={]*\{/) != nil
-    }
-
-    /// Whether this is in a default argument or a `Factory`, which a caller or a test can replace.
-    fileprivate var isSupplied: Bool {
-        ancestors.contains { $0.kind == .functionParameter || $0.expression?.calledExpression?.text == "Factory" }
-    }
-
-    fileprivate var enclosingTypes: [String] {
-        ancestors.filter { [.structDeclaration, .classDeclaration, .actorDeclaration, .enumDeclaration, .extensionDeclaration].contains($0.kind) }
-            .compactMap { $0.text.firstMatch(of: /\b(?:struct|class|actor|enum|extension)\s+(?:\w+\.)*(\w+)/).map { String($0.1) } }
-    }
 }

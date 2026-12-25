@@ -18,6 +18,8 @@ S = "SharedInstances.swift"
 C = "InjectedClocks.swift"
 H = "HiddenImplementations.swift"
 R = "InjectedRandomness.swift"
+M = "Seams.swift"
+N = "NetworkAndSettingsBehindASeam.swift"
 
 # A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
 # mutants of a whole expression come before those of its parts.
@@ -93,12 +95,12 @@ MUTANTS = [
     Mutant("otherrandomname", R, '"Code that draws random values takes its generator as a dependency"', '"Inject randomness"'),
     Mutant("shortrandomhint", R, '"draw with `using:` from a generator that was passed in, or from a `SystemRandomNumberGenerator` when no one may repeat the value"', '"inject it"'),
     Mutant("teststoo", R, '!tests.contains(call.location.filePath)', 'true'),
-    Mutant("swifttestingtoo", R, '["Testing", "XCTest"]', '["XCTest"]'),
-    Mutant("xctesttoo", R, '["Testing", "XCTest"]', '["Testing"]'),
+    Mutant("swifttestingtoo", M, '["Testing", "XCTest"]', '["XCTest"]'),
+    Mutant("xctesttoo", M, '["Testing", "XCTest"]', '["Testing"]'),
     Mutant("firstvaluestoo", R, 'call.isInABody', 'true'),
     Mutant("suppliedtoo", R, '!call.isSupplied', 'true'),
-    Mutant("conformerstoo", R, 'conformers.isDisjoint(with: call.enclosingTypes)', 'true'),
-    Mutant("anyconformance", R, '!protocols.isDisjoint(with: $0.allInheritedTypes)', '!$0.allInheritedTypes.isEmpty'),
+    Mutant("conformerstoo", R, 'replaceable.isDisjoint(with: call.enclosingTypes)', 'true'),
+    Mutant("anyconformance", M, '!protocols.isDisjoint(with: $0.allInheritedTypes)', '!$0.allInheritedTypes.isEmpty'),
     Mutant("anyrandom", R, '/(?:^|\\.)Bool\\.random$|\\.(?:randomElement|shuffled|shuffle)$/', '/\\.random$|\\.(?:randomElement|shuffled|shuffle)$/'),
     Mutant("anybool", R, '/(?:^|\\.)Bool\\.random$|\\.(?:randomElement|shuffled|shuffle)$/', '/Bool\\.random$|\\.(?:randomElement|shuffled|shuffle)$/'),
     Mutant("elementmissed", R, '/(?:^|\\.)Bool\\.random$|\\.(?:randomElement|shuffled|shuffle)$/', '/(?:^|\\.)Bool\\.random$|\\.(?:shuffled|shuffle)$/'),
@@ -111,10 +113,22 @@ MUTANTS = [
     Mutant("zeromissed", R, '/(?:\\w*\\.min|0)\\s*\\.\\.\\.\\s*\\(?\\w*\\.max\\)?/', '/\\w*\\.min\\s*\\.\\.\\.\\s*\\(?\\w*\\.max\\)?/'),
     Mutant("anylowerbound", R, '/(?:\\w*\\.min|0)\\s*\\.\\.\\.\\s*\\(?\\w*\\.max\\)?/', '/.*\\s*\\.\\.\\.\\s*\\(?\\w*\\.max\\)?/'),
     Mutant("parenthesesmissed", R, '/(?:\\w*\\.min|0)\\s*\\.\\.\\.\\s*\\(?\\w*\\.max\\)?/', '/(?:\\w*\\.min|0)\\s*\\.\\.\\.\\s*\\w*\\.max/'),
-    Mutant("functionsmissed", R, '$0.kind == .codeBlock', 'false'),
-    Mutant("computedmissed", R, '$0.isComputedProperty', 'false'),
-    Mutant("storedclosures", R, 'text.prefixMatch(of: /[^={]*\\{/) != nil', 'true'),
-    Mutant("defaultstoo", R, '$0.kind == .functionParameter', 'false'),
-    Mutant("factoriestoo", R, '$0.expression?.calledExpression?.text == "Factory"', 'false'),
-    Mutant("nestednamemissed", R, '/\\b(?:struct|class|actor|enum|extension)\\s+(?:\\w+\\.)*(\\w+)/', '/\\b(?:struct|class|actor|enum|extension)\\s+(\\w+)/'),
+    Mutant("functionsmissed", M, '$0.kind == .codeBlock', 'false'),
+    Mutant("computedmissed", M, '$0.isComputedProperty', 'false'),
+    Mutant("storedclosures", M, 'text.prefixMatch(of: /[^={]*\\{/) != nil', 'true'),
+    Mutant("defaultstoo", M, '$0.kind == .functionParameter', 'false'),
+    Mutant("factoriestoo", M, '$0.expression?.calledExpression?.text == "Factory"', 'false'),
+    Mutant("nestednamemissed", M, '/\\b(?:struct|class|actor|enum|extension)\\s+(?:\\w+\\.)*(\\w+)/', '/\\b(?:struct|class|actor|enum|extension)\\s+(\\w+)/'),
+    Mutant("protocolsmissed", M, "protocols.union(conformers.map(\\.name))", "Set(conformers.map(\\.name))"),
+    # The network and stored settings.
+    Mutant("othernetworkid", N, '"network-and-settings-behind-a-seam"', '"network"'),
+    Mutant("othernetworkname", N, '"The network and stored settings are reached through a seam"', '"No shared session"'),
+    Mutant("shortnetworkhint", N, '"take the `URLSession` or `UserDefaults` as a dependency, or use it only in a type behind a protocol"', '"inject it"'),
+    Mutant("anyservice", N, '["URLSession.shared", "UserDefaults.standard"].contains(access.text)', "true"),
+    Mutant("sessionmissed", N, '["URLSession.shared", "UserDefaults.standard"]', '["UserDefaults.standard"]'),
+    Mutant("settingsmissed", N, '["URLSession.shared", "UserDefaults.standard"]', '["URLSession.shared"]'),
+    Mutant("firstservicestoo", N, "access.isInABody", "true"),
+    Mutant("suppliedservicestoo", N, "!access.isSupplied", "true"),
+    Mutant("seamstoo", N, "replaceable.isDisjoint(with: access.enclosingTypes)", "true"),
+    Mutant("servicesintests", N, "!tests.contains(access.location.filePath)", "true"),
 ]

@@ -98,12 +98,13 @@ struct InjectedRandomnessTests {
         #expect(actual.isEmpty)
     }
 
-    @Test("A type that conforms to a protocol of the codebase may draw, in any kind of declaration", arguments: [
+    @Test("A protocol of the codebase, and a type that conforms to one, may draw", arguments: [
         "struct _Die: Die { func roll() -> Int { .random(in: 1 ... 6) } }",
         "final class _Die: Die { func roll() -> Int { .random(in: 1 ... 6) } }",
         "actor _Die: Die { func roll() -> Int { .random(in: 1 ... 6) } }",
         "enum _Die: Die { func roll() -> Int { .random(in: 1 ... 6) } }",
         "struct _Die: Die {}\nextension _Die { func roll() -> Int { .random(in: 1 ... 6) } }",
+        "extension Die { func roll() -> Int { .random(in: 1 ... 6) } }",
         "enum Dice { struct _Die: Die {} }\nextension Dice._Die { func roll() -> Int { .random(in: 1 ... 6) } }",
     ])
     func behindAProtocol(source: String) async throws {

@@ -509,5 +509,67 @@
     "//Tests/SeamBylawsTests:SeamBylawsTests": [
       "InjectedRandomnessTests/behindAProtocol(source:)"
     ]
+  },
+  "protocolsmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/behindAProtocol(source:)",
+      "NetworkAndSettingsBehindASeamTests/leftAlone(source:)"
+    ]
+  },
+  "othernetworkid": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NetworkAndSettingsBehindASeamTests/description()"
+    ]
+  },
+  "othernetworkname": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NetworkAndSettingsBehindASeamTests/description()"
+    ]
+  },
+  "shortnetworkhint": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NetworkAndSettingsBehindASeamTests/description()"
+    ]
+  },
+  "anyservice": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NetworkAndSettingsBehindASeamTests/anyStatements()",
+      "NetworkAndSettingsBehindASeamTests/inTheTests(library:)",
+      "NetworkAndSettingsBehindASeamTests/leftAlone(source:)",
+      "NetworkAndSettingsBehindASeamTests/reported(service:)"
+    ]
+  },
+  "sessionmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NetworkAndSettingsBehindASeamTests/anyStatements()",
+      "NetworkAndSettingsBehindASeamTests/inTheTests(library:)",
+      "NetworkAndSettingsBehindASeamTests/reported(service:)"
+    ]
+  },
+  "settingsmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NetworkAndSettingsBehindASeamTests/anyStatements()",
+      "NetworkAndSettingsBehindASeamTests/reported(service:)"
+    ]
+  },
+  "firstservicestoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NetworkAndSettingsBehindASeamTests/leftAlone(source:)"
+    ]
+  },
+  "suppliedservicestoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NetworkAndSettingsBehindASeamTests/leftAlone(source:)"
+    ]
+  },
+  "seamstoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NetworkAndSettingsBehindASeamTests/leftAlone(source:)"
+    ]
+  },
+  "servicesintests": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NetworkAndSettingsBehindASeamTests/inTheTests(library:)"
+    ]
   }
 }
