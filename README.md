@@ -72,6 +72,7 @@ shows how to define your own.
 | `StateBylaws` | `[Bylaw].state`: bylaws for how a type keeps its state, starting with "State is one value, not a flag and an error that can disagree" |
 | `PublicAPIBylaws` | `[Bylaw].publicAPI`: bylaws for how public API reads where it is called, starting with "A call says what its Boolean flag means" |
 | `ModuleBylaws` | `[Bylaw].modules`: bylaws for how code is divided into modules, starting with "A module is named for what it holds" |
+| `TestBylaws` | `[Bylaw].tests`: bylaws for how tests are written, starting with "Tests are written with Swift Testing". Run them over a codebase that includes `Tests/**` |
 | `DependencyInjectionBylaws` | Opt-in, not part of `import StandardByLaws`: bylaws for code that uses [DependencyInjection](https://github.com/Tyler-Keith-Thompson/DependencyInjection), starting with the names of its injection macros |
 
 ## Development

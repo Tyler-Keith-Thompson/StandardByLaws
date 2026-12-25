@@ -1,0 +1,126 @@
+{
+  "otherxctestid": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsUseSwiftTestingTests/description()"
+    ]
+  },
+  "otherxctestname": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsUseSwiftTestingTests/description()"
+    ]
+  },
+  "shortxctesthint": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsUseSwiftTestingTests/description()"
+    ]
+  },
+  "anyimport": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsUseSwiftTestingTests/anyFiles()",
+      "TestsUseSwiftTestingTests/leftAlone(source:)",
+      "TestsUseSwiftTestingTests/reported(statement:)"
+    ]
+  },
+  "interfacetoo": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsUseSwiftTestingTests/anyFiles()",
+      "TestsUseSwiftTestingTests/leftAlone(source:)"
+    ]
+  },
+  "anycall": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsUseSwiftTestingTests/reported(statement:)"
+    ]
+  },
+  "othersleepid": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/description()"
+    ]
+  },
+  "othersleepname": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/description()"
+    ]
+  },
+  "shortsleephint": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/description()"
+    ]
+  },
+  "anyfile": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/outsideTheTests()"
+    ]
+  },
+  "swifttestingmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/anyStatements()",
+      "TestsDoNotSleepTests/outsideTheTests()",
+      "TestsDoNotSleepTests/reported(statement:)"
+    ]
+  },
+  "xctestmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/reported(statement:)"
+    ]
+  },
+  "generictaskmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/reported(statement:)"
+    ]
+  },
+  "anyclock": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/anyStatements()",
+      "TestsDoNotSleepTests/leftAlone(statement:)"
+    ]
+  },
+  "anysleeper": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/anyStatements()",
+      "TestsDoNotSleepTests/leftAlone(statement:)"
+    ]
+  },
+  "sleepmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/reported(statement:)"
+    ]
+  },
+  "usleepmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/anyStatements()",
+      "TestsDoNotSleepTests/reported(statement:)"
+    ]
+  },
+  "nanosleepmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/reported(statement:)"
+    ]
+  },
+  "threadmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/anyStatements()",
+      "TestsDoNotSleepTests/reported(statement:)"
+    ]
+  },
+  "continuousmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/reported(statement:)"
+    ]
+  },
+  "suspendingmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/reported(statement:)"
+    ]
+  },
+  "suspendingclockmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/reported(statement:)"
+    ]
+  },
+  "clockinitmissed": {
+    "//Tests/TestBylawsTests:TestBylawsTests": [
+      "TestsDoNotSleepTests/reported(statement:)"
+    ]
+  }
+}

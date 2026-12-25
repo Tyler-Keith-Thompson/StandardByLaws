@@ -16,6 +16,7 @@ struct StagedSourcesTests {
             "SeamBylaws/SeamBylaws.swift",
             "StandardByLaws/StandardByLaws.swift",
             "StateBylaws/StateBylaws.swift",
+            "TestBylaws/TestBylaws.swift",
         ]
 
         let actual = try await sut.files.map(\.path)

@@ -14,6 +14,7 @@ swift_library(
         "//Sources/StateBylaws",
         "//Sources/PublicAPIBylaws",
         "//Sources/ModuleBylaws",
+        "//Sources/TestBylaws",
     ],
     # Imports Testing, found on the developer search paths (TESTING_MODULES in scripts/modules.py).
     always_include_developer_search_paths = True,
@@ -31,6 +32,7 @@ docc_archive(
         "//Sources/StateBylaws:StateBylawsDocumentation",
         "//Sources/PublicAPIBylaws:PublicAPIBylawsDocumentation",
         "//Sources/ModuleBylaws:ModuleBylawsDocumentation",
+        "//Sources/TestBylaws:TestBylawsDocumentation",
         "//Sources/DependencyInjectionBylaws:DependencyInjectionBylawsDocumentation",
     ],
     always_include_developer_search_paths = True,

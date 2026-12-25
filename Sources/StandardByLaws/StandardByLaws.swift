@@ -7,3 +7,4 @@
 @_exported import StateBylaws
 @_exported import PublicAPIBylaws
 @_exported import ModuleBylaws
+@_exported import TestBylaws

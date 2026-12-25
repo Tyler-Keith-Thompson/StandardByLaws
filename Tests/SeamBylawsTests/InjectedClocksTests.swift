@@ -20,6 +20,7 @@ struct InjectedClocksTests {
     @Test("Time taken from anywhere but an injected clock is reported once, at its line", arguments: [
         "try await Task.sleep(for: .seconds(1))",
         "try? await Task.sleep(nanoseconds: 5)",
+        "struct Retry { func wait() async throws { try await Task.sleep(for: .seconds(1)) } }",
         "try await Task<Never, Never>.sleep(for: limit)",
         "try await Task.sleep(until: deadline, clock: .continuous)",
         "try await Task.sleep(for: limit, clock: .suspending)",

@@ -5,38 +5,38 @@ import BylawDefinitions
 import Testing
 
 extension Bylaw {
-    static let testsUseSwiftTesting = Bylaw(
-        "tests-use-swift-testing",
-        "Tests are written with Swift Testing"
+    static let asyncCodeUsesAfluent = Bylaw(
+        "async-code-uses-afluent",
+        "Asynchronous code is written with Afluent"
     ) {
-        Because("With one test library, there is one way to read, run and tag a test.")
-        Precedent("AGENTS.md, Tests: Swift Testing, never XCTest")
+        Because("With one way to write asynchronous work, there is one way to retry, cancel and test it.")
+        Precedent("AGENTS.md, Seams and composition: async work is a pipeline of values")
 
-        Passes("A file that imports Swift Testing") {
-            "import Testing"
+        Passes("A file that imports Afluent") {
+            "import Afluent"
         }
-        Fails("A file that imports XCTest") {
-            "import XCTest // ← reported"
+        Fails("A file that imports Combine") {
+            "import Combine // ← reported"
         }
 
-        Fix("write the test with @Test and #expect")
+        Fix("write the work as a `DeferredTask`")
 
         Check { codebase in
-            Violations(matching: .named("XCTest"), in: try await codebase.imports)
+            Violations(matching: .named("Combine"), in: try await codebase.imports)
         }
     }
 }
 
 @Suite("Writing a bylaw", .timeLimit(.minutes(1)))
 struct GuideExampleTests {
-    static let codebase = Codebase(root: .sources(["Tests/PointTests.swift": "import Testing"]))
+    static let codebase = Codebase(root: .sources(["Sources/Search.swift": "import Afluent"]))
 
     @Test("The bylaw agrees with its examples")
     func examples() async throws {
-        #expect(try await Bylaw.testsUseSwiftTesting.disagreements().isEmpty)
+        #expect(try await Bylaw.asyncCodeUsesAfluent.disagreements().isEmpty)
     }
 
-    @Test("The tests follow the bylaws", arguments: [Bylaw.testsUseSwiftTesting].rules(for: codebase))
+    @Test("The sources follow the bylaws", arguments: [Bylaw.asyncCodeUsesAfluent].rules(for: codebase))
     func followsBylaw(_ bylaw: Rule) async throws {
         try await bylaw.report()
     }

@@ -45,7 +45,7 @@ module also has a smaller group, such as `[Bylaw].seams`. A group is an array, s
 violations as warnings, which don't fail the run, and `without` leaves a bylaw out:
 
 ```swift
-@Test("The sources follow the bylaws", arguments: try ([Bylaw].generic + [.testsUseSwiftTesting])
+@Test("The sources follow the bylaws", arguments: try ([Bylaw].generic + [.asyncCodeUsesAfluent])
     .advisory(.noSharedSingletons)
     .rules(for: codebase))
 func followsBylaw(_ bylaw: Rule) async throws {
@@ -55,6 +55,20 @@ func followsBylaw(_ bylaw: Rule) async throws {
 
 Both throw `BylawNotInGroup` when the group doesn't hold the bylaw. One that is in two of the groups runs
 once.
+
+### Check the tests
+
+`[Bylaw].tests` holds the bylaws for tests, which find nothing in `Sources`. Give them a codebase of your
+tests:
+
+```swift
+static let tests = Codebase(root: .automatic(), including: ["Tests/**"])
+
+@Test("The tests follow the bylaws", arguments: [Bylaw].tests.rules(for: tests))
+func followsBylaw(_ bylaw: Rule) async throws {
+    try await bylaw.report()
+}
+```
 
 ## Topics
 
@@ -68,6 +82,7 @@ once.
 - ``/StateBylaws``
 - ``/PublicAPIBylaws``
 - ``/ModuleBylaws``
+- ``/TestBylaws``
 - ``/BylawDefinitions``
 
 ### Opt-in modules

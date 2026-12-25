@@ -1,0 +1,45 @@
+# Planted bugs for TestBylaws; run with `just mutate TestBylaws`. See scripts/mutate.py.
+#
+# Each mutant is Mutant(name, file, old, new), where `old` occurs once in Sources/TestBylaws/<file>
+# (or `nth=` picks one), and mode="stmt" replaces whole statements rather than an expression.
+# Every mutant must be caught; one that survives needs a test, or a note here saying why it is
+# equivalent to the original.
+#
+# Known equivalent mutants (they survive by design): none.
+#
+# TestBylaws.pins.json beside this file names the tests that caught each mutant; `just mutate` writes
+# it, and it is committed. LIMIT, when set, is how many seconds a bundle may run under a mutant
+# before it counts as caught (120 by default).
+
+TESTS = ["TestBylawsTests"]
+
+X = "TestsUseSwiftTesting.swift"
+S = "TestsDoNotSleep.swift"
+
+# A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
+# mutants of a whole expression come before those of its parts.
+MUTANTS = [
+    Mutant("otherxctestid", X, r'"tests-use-swift-testing"', r'"swift-testing"'),
+    Mutant("otherxctestname", X, r'"Tests are written with Swift Testing"', r'"No XCTest"'),
+    Mutant("shortxctesthint", X, r'"write the test with @Test and #expect"', r'"rewrite it"'),
+    Mutant("anyimport", X, r'$0.moduleName == "XCTest"', r'true'),
+    Mutant("interfacetoo", X, r'!files.contains($0.location.filePath)', r'true'),
+    Mutant("anycall", X, r'calledExpression == "XCUIApplication"', r'true'),
+    Mutant("othersleepid", S, r'"tests-do-not-sleep"', r'"no-sleep"'),
+    Mutant("othersleepname", S, r'"A test never waits in real time"', r'"No sleeping"'),
+    Mutant("shortsleephint", S, r'"advance a clock the test controls, such as a `TestClock`, or await a value the code under test sends"', '"wait less"'),
+    Mutant("anyfile", S, r'files.contains($0.location.filePath)', r'true'),
+    Mutant("swifttestingmissed", S, r'["Testing", "XCTest"]', r'["XCTest"]'),
+    Mutant("xctestmissed", S, r'["Testing", "XCTest"]', r'["Testing", "Nimble"]'),
+    Mutant("generictaskmissed", S, r'/Task(?:<.*>)?\.sleep/', r'/Task\.sleep/'),
+    Mutant("anyclock", S, r'clock.isRealClock', r'true'),
+    Mutant("anysleeper", S, r'String(function.dropLast(".sleep".count)).isRealClock', r'true'),
+    Mutant("sleepmissed", S, r'["sleep", "usleep", "nanosleep"]', r'["usleep", "nanosleep"]'),
+    Mutant("usleepmissed", S, r'["sleep", "usleep", "nanosleep"]', r'["sleep", "nanosleep"]'),
+    Mutant("nanosleepmissed", S, r'["sleep", "usleep", "nanosleep"]', r'["sleep", "usleep"]'),
+    Mutant("threadmissed", S, r'/Thread|\.continuous|\.suspending|(?:Continuous|Suspending)Clock(?:\.init)?\(\)/', r'/\.continuous|\.suspending|(?:Continuous|Suspending)Clock(?:\.init)?\(\)/'),
+    Mutant("continuousmissed", S, r'/Thread|\.continuous|\.suspending|(?:Continuous|Suspending)Clock(?:\.init)?\(\)/', r'/Thread|\.suspending|(?:Continuous|Suspending)Clock(?:\.init)?\(\)/'),
+    Mutant("suspendingmissed", S, r'/Thread|\.continuous|\.suspending|(?:Continuous|Suspending)Clock(?:\.init)?\(\)/', r'/Thread|\.continuous|(?:Continuous|Suspending)Clock(?:\.init)?\(\)/'),
+    Mutant("suspendingclockmissed", S, r'/Thread|\.continuous|\.suspending|(?:Continuous|Suspending)Clock(?:\.init)?\(\)/', r'/Thread|\.continuous|\.suspending|(?:Continuous)Clock(?:\.init)?\(\)/'),
+    Mutant("clockinitmissed", S, r'/Thread|\.continuous|\.suspending|(?:Continuous|Suspending)Clock(?:\.init)?\(\)/', r'/Thread|\.continuous|\.suspending|(?:Continuous|Suspending)Clock\(\)/'),
+]

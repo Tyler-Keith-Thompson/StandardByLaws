@@ -4,28 +4,28 @@ Define a rule of your own, with the examples that test it.
 
 ## Overview
 
-Define a bylaw in an extension of ``Bylaw``. This one keeps a project's tests in one library:
+Define a bylaw in an extension of ``Bylaw``. This one keeps a project's asynchronous code in one library:
 
 ```swift
 extension Bylaw {
-    static let testsUseSwiftTesting = Bylaw(
-        "tests-use-swift-testing",
-        "Tests are written with Swift Testing"
+    static let asyncCodeUsesAfluent = Bylaw(
+        "async-code-uses-afluent",
+        "Asynchronous code is written with Afluent"
     ) {
-        Because("With one test library, there is one way to read, run and tag a test.")
-        Precedent("AGENTS.md, Tests: Swift Testing, never XCTest")
+        Because("With one way to write asynchronous work, there is one way to retry, cancel and test it.")
+        Precedent("AGENTS.md, Seams and composition: async work is a pipeline of values")
 
-        Passes("A file that imports Swift Testing") {
-            "import Testing"
+        Passes("A file that imports Afluent") {
+            "import Afluent"
         }
-        Fails("A file that imports XCTest") {
-            "import XCTest // ← reported"
+        Fails("A file that imports Combine") {
+            "import Combine // ← reported"
         }
 
-        Fix("write the test with @Test and #expect")
+        Fix("write the work as a `DeferredTask`")
 
         Check { codebase in
-            Violations(matching: .named("XCTest"), in: try await codebase.imports)
+            Violations(matching: .named("Combine"), in: try await codebase.imports)
         }
     }
 }
@@ -59,7 +59,7 @@ lines differ from the marked ones:
 ```swift
 @Test("The bylaw agrees with its examples")
 func examples() async throws {
-    #expect(try await Bylaw.testsUseSwiftTesting.disagreements().isEmpty)
+    #expect(try await Bylaw.asyncCodeUsesAfluent.disagreements().isEmpty)
 }
 ```
 
@@ -68,7 +68,7 @@ func examples() async throws {
 A group of bylaws is an array. ``Swift/Array/rules(for:)`` gives a rule for each, to report from a test:
 
 ```swift
-@Test("The tests follow the bylaws", arguments: [Bylaw.testsUseSwiftTesting].rules(for: codebase))
+@Test("The sources follow the bylaws", arguments: [Bylaw.asyncCodeUsesAfluent].rules(for: codebase))
 func followsBylaw(_ bylaw: Rule) async throws {
     try await bylaw.report()
 }

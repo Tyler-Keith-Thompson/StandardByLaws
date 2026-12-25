@@ -63,19 +63,20 @@ extension Bylaw {
         Fix("take a clock as a dependency, such as `any Clock<Duration>`, and wait or tell the time with it")
 
         Check { codebase in
-            Violations(matching: .sleepsWithoutAnInjectedClock, in: try await codebase.calls)
+            // `codebase.calls` leaves out the ones in a type declared inside a function.
+            Violations(matching: .sleepsWithoutAnInjectedClock, in: try await codebase.expressions)
             Violations(matching: .keepsItsOwnClock, in: try await codebase.variableBindings)
             Violations(matching: .usesANewClock, in: try await codebase.expressions)
         }
     }
 }
 
-extension Matcher<FunctionCall> {
+extension Matcher<SourceExpression> {
     /// Matches `Task.sleep`, unless it is given a clock from elsewhere.
     fileprivate static var sleepsWithoutAnInjectedClock: Matcher {
-        Matcher("sleep without an injected clock") { call in
-            guard call.calledExpression.wholeMatch(of: /Task(?:<.*>)?\.sleep/) != nil else { return false }
-            guard let clock = call.arguments.first(where: { $0.label == "clock" })?.text else { return true }
+        Matcher("sleep without an injected clock") { expression in
+            guard expression.calledExpression?.text.wholeMatch(of: /Task(?:<.*>)?\.sleep/) != nil else { return false }
+            guard let clock = expression.arguments?.first(where: { $0.label == "clock" })?.expression.text else { return true }
             return clock.isNewClock || [".continuous", ".suspending"].contains(clock)
         }
     }
