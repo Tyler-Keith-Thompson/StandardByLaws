@@ -118,7 +118,7 @@ SIMULATOR_TEST_MINIMUMS = {}
 # developer starts. `--test_env` in .bazelrc would hand it to every test instead. SwiftPM passes the
 # whole environment already, so Package.swift is unchanged.
 # {"GreetingsTests": ["TEST_DATABASE_URL"]}
-TEST_ENVIRONMENT = {}
+TEST_ENVIRONMENT = {f"{PROJECT}Tests": ["BYLAWS_CHECKOUT"]}
 
 # Test targets that reach a real service over the network, by name: opt-in checks against a live API
 # that read a credential from TEST_ENVIRONMENT and skip themselves without it. Bazel alone builds

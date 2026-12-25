@@ -45,6 +45,16 @@ live-test *args:
     fi
     {{BAZEL}} test $targets --test_output=all {{args}}
 
+# Bazel doesn't know the checkout's files, so it would answer from its cache after they change.
+[doc("List what each bylaw reports in another project's checkout, which it only reads")]
+try-bylaws checkout:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    checkout=$(cd "{{invocation_directory()}}" && cd "{{checkout}}" && pwd)
+    cd {{PROJECT_ROOT}}
+    BYLAWS_CHECKOUT="$checkout" {{BAZEL}} test //Tests/StandardByLawsTests \
+        --nocache_test_results --test_output=all --test_filter=tryBylaws
+
 [doc('Run the speed-reliant tests (the PerformanceTests targets) optimized (-O); the rest run in debug only')]
 test-release:
     {{BAZEL_RELEASE}} test --config=release //...

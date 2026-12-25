@@ -26,6 +26,7 @@ swift_library(
 # `bazel test` / `just test`: a standalone executable, fast to start and run in Bazel's sandbox.
 swift_test(
     name = "StandardByLawsTests",
+    env_inherit = ["BYLAWS_CHECKOUT"],
     data = [
         "//:Package.swift",
         "//Sources/BylawDefinitions:srcs",
