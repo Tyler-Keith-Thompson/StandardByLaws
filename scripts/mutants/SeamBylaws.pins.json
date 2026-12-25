@@ -358,5 +358,156 @@
       "HiddenImplementationsTests/anyTypes()",
       "HiddenImplementationsTests/reported(type:)"
     ]
+  },
+  "otherrandomid": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/description()"
+    ]
+  },
+  "otherrandomname": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/description()"
+    ]
+  },
+  "shortrandomhint": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/description()"
+    ]
+  },
+  "teststoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/inTheTests(library:)"
+    ]
+  },
+  "swifttestingtoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/inTheTests(library:)"
+    ]
+  },
+  "xctesttoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/inTheTests(library:)"
+    ]
+  },
+  "firstvaluestoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/firstValues(source:)"
+    ]
+  },
+  "suppliedtoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/firstValues(source:)",
+      "InjectedRandomnessTests/leftAlone(statement:)"
+    ]
+  },
+  "conformerstoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/behindAProtocol(source:)"
+    ]
+  },
+  "anyconformance": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/bodies(source:)"
+    ]
+  },
+  "anyrandom": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/anyStatements()",
+      "InjectedRandomnessTests/leftAlone(statement:)"
+    ]
+  },
+  "anybool": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/leftAlone(statement:)"
+    ]
+  },
+  "elementmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/anyStatements()",
+      "InjectedRandomnessTests/reported(statement:)"
+    ]
+  },
+  "shuffledmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/anyStatements()",
+      "InjectedRandomnessTests/reported(statement:)"
+    ]
+  },
+  "shufflemissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/reported(statement:)"
+    ]
+  },
+  "anylabels": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/anyStatements()",
+      "InjectedRandomnessTests/leftAlone(statement:)"
+    ]
+  },
+  "anyfunction": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/leftAlone(statement:)"
+    ]
+  },
+  "seedstoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/anyStatements()",
+      "InjectedRandomnessTests/leftAlone(statement:)"
+    ]
+  },
+  "minmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/leftAlone(statement:)"
+    ]
+  },
+  "zeromissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/anyStatements()",
+      "InjectedRandomnessTests/leftAlone(statement:)"
+    ]
+  },
+  "anylowerbound": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/reported(statement:)"
+    ]
+  },
+  "parenthesesmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/leftAlone(statement:)"
+    ]
+  },
+  "functionsmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/anyStatements()",
+      "InjectedRandomnessTests/bodies(source:)",
+      "InjectedRandomnessTests/inTheTests(library:)",
+      "InjectedRandomnessTests/reported(statement:)"
+    ]
+  },
+  "computedmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/bodies(source:)"
+    ]
+  },
+  "storedclosures": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/firstValues(source:)"
+    ]
+  },
+  "defaultstoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/leftAlone(statement:)"
+    ]
+  },
+  "factoriestoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/firstValues(source:)",
+      "InjectedRandomnessTests/leftAlone(statement:)"
+    ]
+  },
+  "nestednamemissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "InjectedRandomnessTests/behindAProtocol(source:)"
+    ]
   }
 }

@@ -2,5 +2,5 @@
 
 extension [Bylaw] {
     /// The bylaws for the seams between a type and what it depends on.
-    public static var seams: [Bylaw] { [.noSharedSingletons, .injectedClocks, .hiddenImplementations] }
+    public static var seams: [Bylaw] { [.noSharedSingletons, .injectedClocks, .injectedRandomness, .hiddenImplementations] }
 }
