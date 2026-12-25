@@ -77,14 +77,6 @@ extension Property {
     /// Whether each value of the type keeps a value here that can change.
     fileprivate var isStoredState: Bool { !isConstant && !isStatic && isStored }
 
-    /// Whether the property has no accessors, or only observers. SeamBylaws' `SharedInstances` asks the
-    /// same: a few lines repeated cost less than one module of bylaws depending on another.
-    private var isStored: Bool {
-        // `bodySource` is what the accessors' braces hold, and throws when there are none.
-        guard let accessors = try? bodySource.text else { return true }
-        return accessors.prefixMatch(of: /\s*(?:willSet|didSet)\b/) != nil
-    }
-
     fileprivate var isLoadingFlag: Bool {
         // `var isLoading = false` has no annotation to read.
         name.wholeMatch(of: /is(?:Loading|Fetching|Refreshing)\w*/) != nil && [nil, "Bool"].contains(typeName)

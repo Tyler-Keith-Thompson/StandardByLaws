@@ -14,6 +14,8 @@
 TESTS = ["StateBylawsTests"]
 
 S = "StateInOneValue.swift"
+P = "PropertyStorage.swift"
+G = "NoGlobalVariables.swift"
 
 # A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
 # mutants of a whole expression come before those of its parts.
@@ -25,9 +27,9 @@ MUTANTS = [
     Mutant("errorignored", S, r"state.contains(where: \.isOptionalError)", "true"),
     Mutant("constantstoo", S, "!isConstant", "true"),
     Mutant("staticstoo", S, "!isStatic", "true"),
-    Mutant("computedtoo", S, r"accessors.prefixMatch(of: /\s*(?:willSet|didSet)\b/) != nil", "true"),
-    Mutant("observedmissed", S, r"accessors.prefixMatch(of: /\s*(?:willSet|didSet)\b/) != nil", "false"),
-    Mutant("willsetmissed", S, r"/\s*(?:willSet|didSet)\b/", r"/\s*(?:didSet)\b/"),
+    Mutant("computedtoo", P, r"accessors.prefixMatch(of: /\s*(?:willSet|didSet)\b/) != nil", "true"),
+    Mutant("observedmissed", P, r"accessors.prefixMatch(of: /\s*(?:willSet|didSet)\b/) != nil", "false"),
+    Mutant("willsetmissed", P, r"/\s*(?:willSet|didSet)\b/", r"/\s*(?:didSet)\b/"),
     Mutant("anyflagname", S, r"name.wholeMatch(of: /is(?:Loading|Fetching|Refreshing)\w*/) != nil", "true"),
     Mutant("fetchingmissed", S, r"/is(?:Loading|Fetching|Refreshing)\w*/", r"/is(?:Loading|Refreshing)\w*/"),
     Mutant("refreshingmissed", S, r"/is(?:Loading|Fetching|Refreshing)\w*/", r"/is(?:Loading|Fetching)\w*/"),
@@ -37,4 +39,25 @@ MUTANTS = [
     Mutant("inferredmissed", S, '[nil, "Bool"].contains(typeName)', 'typeName == "Bool"'),
     Mutant("requirederrortoo", S, "$0.isOptional", "true"),
     Mutant("anyoptional", S, '$0.name.hasSuffix("Error")', "true"),
+    Mutant("otherglobalid", G, '"no-global-variables"', '"no-globals"'),
+    Mutant("otherglobalname", G, '"No variable is global"', '"No globals"'),
+    Mutant("shortglobalhint", G, '"pass the value to the code that needs it, or make it a `@TaskLocal`"', '"pass it"'),
+    Mutant("instancetoo", G, "property.isGlobal", "true"),
+    Mutant("globalconstantstoo", G, "!property.isConstant", "true"),
+    Mutant("privatetoo", G, "property.visibility > .fileprivate", "true"),
+    Mutant("fileprivatetoo", G, "property.visibility > .fileprivate", "property.visibility > .private"),
+    Mutant("tasklocaltoo", G, '!property.hasAttribute("TaskLocal")', "true"),
+    Mutant("computedglobalstoo", G, "property.isStored", "true"),
+    Mutant("privatesettertoo", G, "!property.isSetOnlyInItsFile", "true"),
+    Mutant("hiddentypestoo", G, "!hidden.contains(where: property.isDeclared(in:))", "true"),
+    Mutant("privatetypesonly", G, "$0.visibility <= .fileprivate", "$0.visibility < .fileprivate"),
+    Mutant("toplevelmissed", G, 'location.filePath.split(separator: "/").last != "main.swift"', "false"),
+    Mutant("scriptstoo", G, 'location.filePath.split(separator: "/").last != "main.swift"', "true"),
+    Mutant("anymainsuffix", G, 'location.filePath.split(separator: "/").last != "main.swift"', '!location.filePath.hasSuffix("main.swift")'),
+    Mutant("anyfile", G, "type.location.filePath == location.filePath", "true"),
+    Mutant("nestedmissed", G, '"\\(enclosingTypeName).".hasPrefix("\\(type.qualifiedName).")', "enclosingTypeName == type.qualifiedName"),
+    Mutant("anyprefix", G, '"\\(enclosingTypeName).".hasPrefix("\\(type.qualifiedName).")', "enclosingTypeName.hasPrefix(type.qualifiedName)"),
+    Mutant("macrostoo", G, "property.startsWithAValue", "true"),
+    Mutant("optionalmissed", G, "type?.isOptional == true", "false"),
+    Mutant("annotatedglobalmissed", G, '(try? tokens.contains { $0.text == "=" }) == true', "false"),
 ]

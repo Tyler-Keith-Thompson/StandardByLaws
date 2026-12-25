@@ -3,7 +3,7 @@
 load("//tools:docc.bzl", "docc_archive")
 load("//tools:swift_rules.bzl", "swift_library")
 
-# Bylaws for how a type keeps its state.
+# Bylaws for how code keeps its state.
 swift_library(
     name = "StateBylaws",
     srcs = glob(["**/*.swift"], exclude = ["*.docc/**"]),

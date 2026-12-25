@@ -1,6 +1,6 @@
 # ``StateBylaws``
 
-Bylaws for how a type keeps its state.
+Bylaws for how code keeps its state.
 
 ## Overview
 
@@ -11,3 +11,4 @@ Bylaws for how a type keeps its state.
 ### Bylaws
 
 - <doc:StateInOneValue>
+- <doc:NoGlobalVariables>

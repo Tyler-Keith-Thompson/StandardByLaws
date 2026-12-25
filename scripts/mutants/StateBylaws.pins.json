@@ -101,5 +101,121 @@
     "//Tests/StateBylawsTests:StateBylawsTests": [
       "StateInOneValueTests/leftAlone(source:)"
     ]
+  },
+  "otherglobalid": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/description()"
+    ]
+  },
+  "otherglobalname": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/description()"
+    ]
+  },
+  "shortglobalhint": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/description()"
+    ]
+  },
+  "instancetoo": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/anyMembers()",
+      "NoGlobalVariablesTests/leftAlone(source:)",
+      "NoGlobalVariablesTests/script()"
+    ]
+  },
+  "globalconstantstoo": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/anyMembers()",
+      "NoGlobalVariablesTests/leftAlone(source:)"
+    ]
+  },
+  "privatetoo": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/anyMembers()",
+      "NoGlobalVariablesTests/leftAlone(source:)"
+    ]
+  },
+  "fileprivatetoo": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/leftAlone(source:)"
+    ]
+  },
+  "tasklocaltoo": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/anyMembers()",
+      "NoGlobalVariablesTests/leftAlone(source:)"
+    ]
+  },
+  "computedglobalstoo": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/leftAlone(source:)"
+    ]
+  },
+  "privatesettertoo": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/anyMembers()",
+      "NoGlobalVariablesTests/leftAlone(source:)"
+    ]
+  },
+  "hiddentypestoo": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/leftAlone(source:)"
+    ]
+  },
+  "privatetypesonly": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/leftAlone(source:)"
+    ]
+  },
+  "toplevelmissed": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/otherHiddenTypes(sources:)",
+      "NoGlobalVariablesTests/script()",
+      "NoGlobalVariablesTests/topLevelVariable(declaration:)"
+    ]
+  },
+  "scriptstoo": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/script()"
+    ]
+  },
+  "anymainsuffix": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/script()"
+    ]
+  },
+  "anyfile": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/otherHiddenTypes(sources:)"
+    ]
+  },
+  "nestedmissed": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/leftAlone(source:)"
+    ]
+  },
+  "anyprefix": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/otherHiddenTypes(sources:)"
+    ]
+  },
+  "macrostoo": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/leftAlone(source:)"
+    ]
+  },
+  "optionalmissed": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/anyMembers()",
+      "NoGlobalVariablesTests/staticVariable(declaration:)",
+      "NoGlobalVariablesTests/topLevelVariable(declaration:)"
+    ]
+  },
+  "annotatedglobalmissed": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "NoGlobalVariablesTests/anyMembers()",
+      "NoGlobalVariablesTests/staticVariable(declaration:)"
+    ]
   }
 }

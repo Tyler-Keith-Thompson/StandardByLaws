@@ -163,7 +163,7 @@ MODULES = [
     # Generic: bylaws that hold in any Swift project, and the language every bylaw is defined in.
     ("BylawDefinitions", "Generic", "The language a bylaw is defined in: what it requires, code that passes and fails, and its check.", ["swift-bylaws/Bylaws"]),
     ("SeamBylaws", "Generic", "Bylaws for the seams between a type and what it depends on.", ["BylawDefinitions"]),
-    ("StateBylaws", "Generic", "Bylaws for how a type keeps its state.", ["BylawDefinitions"]),
+    ("StateBylaws", "Generic", "Bylaws for how code keeps its state.", ["BylawDefinitions"]),
     ("PublicAPIBylaws", "Generic", "Bylaws for how public API reads where it is called.", ["BylawDefinitions"]),
     ("ModuleBylaws", "Generic", "Bylaws for how code is divided into modules.", ["BylawDefinitions"]),
     ("TestBylaws", "Generic", "Bylaws for how tests are written.", ["BylawDefinitions"]),
