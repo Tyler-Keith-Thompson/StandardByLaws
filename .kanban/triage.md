@@ -27,6 +27,7 @@ bylaws: ones that hold in any Swift project, whatever libraries it uses.
   between runs on the same source.
 - N4. Rules with no pattern or precedent of the owner's behind them, such as a general style guide's
   or another team's conventions.
+- N5. What a linter does: formatting, letter case, and limits on length or complexity.
 
 ## Rules a request must fit
 - A new bylaw names its precedent: the ProjectTemplate rule, or the file in Afluent or similar work
@@ -67,14 +68,24 @@ D1 to D3 were made when the project was set up, from the owner's words; the owne
   `Greetings` example. Rejected by the owner: reporting public classes ("Public types are value
   types"), since a public reference type is right when you want reference semantics.
 
+D4 to D9 were made on 2026-12-25 by the agent working the backlog; the owner may change them. D7 follows
+the owner's own answer.
+- D4. A library gets an opt-in group when a bylaw with a precedent can't be proven without its symbols,
+  and not before. SBL-26 looks for such patterns; Afluent and Mockable are the likeliest. Rejected:
+  a group for each of the owner's libraries up front, which would be modules with nothing in them.
+- D5. Each library's bylaws are a module of their own, as `DependencyInjectionBylaws` is, so a project
+  opts in only to the libraries it uses. Rejected: one module for every library-specific bylaw.
+- D6. The bylaws run from a test target with Swift Testing, under SwiftPM or Bazel. Rejected:
+  swift-bylaws' command line and plugins too, whose rules files take only a subset of Swift, while a
+  bylaw is defined with a result builder and helpers of its own.
+- D7. No bylaw has a numeric limit, such as a function's or a file's length. Asked about
+  them, the owner said "We aren't building a linter. Those already exist." N5 follows from it too.
+- D8. ProjectTemplate should offer StandardByLaws as an option for new projects, and existing projects
+  adopt it one at a time, when the owner chooses. Rejected: adding it to every project, since a new
+  bylaw arrives with an update and could fail the build of a project that never chose it.
+- D9. A bylaw only reports, with a hint that says how to fix it. The fixes so far are design changes,
+  such as adding a protocol or taking a dependency, which no rewrite can make. Rejected: automatic
+  corrections, until a bylaw has a fix that is the same edit every time.
+
 ## Open questions
-- Which libraries besides DependencyInjection should get an opt-in group (Afluent, Mockable, others)?
-- Should each library have an opt-in module of its own, or should one module hold every
-  library-specific bylaw? The skeleton has one per library so far.
-- Should the bylaws only run from a test target with Swift Testing, or also from swift-bylaws' command
-  line and SwiftPM plugins, which accept only a subset of Swift in rules files?
-- Should bylaws with a numeric limit, such as the length of a function or file, exist at all, and if
-  so what are the owner's limits?
-- Should ProjectTemplate add StandardByLaws to every new project, and should existing projects adopt
-  it?
-- Should a bylaw offer an automatic correction where swift-bylaws can apply one, or only report?
+None.
