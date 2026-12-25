@@ -43,7 +43,7 @@ import Testing
 struct ArchitectureTests {
     static let codebase = Codebase(root: .automatic(), including: ["Sources/**"])
 
-    @Test("The sources follow the bylaws", arguments: [Bylaw].seams.rules(for: codebase))
+    @Test("The sources follow the bylaws", arguments: ([Bylaw].seams + [Bylaw].state).rules(for: codebase))
     func followsBylaw(_ bylaw: Rule) async throws {
         try await bylaw.report()
     }
@@ -65,6 +65,7 @@ shows how to define your own.
 |---|---|
 | `BylawDefinitions` | `Bylaw`: the language each bylaw is defined in, whose examples are its tests and its documentation |
 | `SeamBylaws` | `[Bylaw].seams`: bylaws for the seams between a type and what it depends on, starting with "Dependencies are injected, not reached through a shared instance" |
+| `StateBylaws` | `[Bylaw].state`: bylaws for how a type keeps its state, starting with "State is one value, not a flag and an error that can disagree" |
 | `DependencyInjectionBylaws` | Opt-in, not part of `import StandardByLaws`: bylaws for code that uses [DependencyInjection](https://github.com/Tyler-Keith-Thompson/DependencyInjection), starting with the names of its injection macros |
 
 ## Development

@@ -1,0 +1,105 @@
+{
+  "otherid": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/description()"
+    ]
+  },
+  "othername": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/description()"
+    ]
+  },
+  "shorthint": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/description()"
+    ]
+  },
+  "flagignored": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/anyTypes()",
+      "StateInOneValueTests/leftAlone(source:)"
+    ]
+  },
+  "errorignored": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/anyTypes()",
+      "StateInOneValueTests/leftAlone(source:)"
+    ]
+  },
+  "constantstoo": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/anyTypes()",
+      "StateInOneValueTests/leftAlone(source:)"
+    ]
+  },
+  "staticstoo": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/leftAlone(source:)"
+    ]
+  },
+  "computedtoo": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/anyTypes()",
+      "StateInOneValueTests/leftAlone(source:)"
+    ]
+  },
+  "observedmissed": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/reported(properties:)"
+    ]
+  },
+  "willsetmissed": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/reported(properties:)"
+    ]
+  },
+  "anyflagname": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/anyTypes()",
+      "StateInOneValueTests/leftAlone(source:)"
+    ]
+  },
+  "fetchingmissed": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/anyTypes()",
+      "StateInOneValueTests/reported(properties:)"
+    ]
+  },
+  "refreshingmissed": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/reported(properties:)"
+    ]
+  },
+  "longernamemissed": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/reported(properties:)"
+    ]
+  },
+  "anyflagtype": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/leftAlone(source:)"
+    ]
+  },
+  "annotatedmissed": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/anyTypes()",
+      "StateInOneValueTests/reported(properties:)"
+    ]
+  },
+  "inferredmissed": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/anyTypes()",
+      "StateInOneValueTests/reported(properties:)"
+    ]
+  },
+  "requirederrortoo": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/leftAlone(source:)"
+    ]
+  },
+  "anyoptional": {
+    "//Tests/StateBylawsTests:StateBylawsTests": [
+      "StateInOneValueTests/leftAlone(source:)"
+    ]
+  }
+}

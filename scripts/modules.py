@@ -163,6 +163,7 @@ MODULES = [
     # Generic: bylaws that hold in any Swift project, and the language every bylaw is defined in.
     ("BylawDefinitions", "Generic", "The language a bylaw is defined in: what it requires, code that passes and fails, and its check.", ["swift-bylaws/Bylaws"]),
     ("SeamBylaws", "Generic", "Bylaws for the seams between a type and what it depends on.", ["BylawDefinitions"]),
+    ("StateBylaws", "Generic", "Bylaws for how a type keeps its state.", ["BylawDefinitions"]),
     # Opt-in: bylaws that can only be proven through one library's symbols (NON_UMBRELLA_MODULES).
     ("DependencyInjectionBylaws", "Opt-in", "Bylaws for code that uses DependencyInjection, starting with the macros that hold a dependency.", []),
 ]
@@ -204,7 +205,7 @@ NON_UMBRELLA_MODULES = ["DependencyInjectionBylaws"]
 #
 # The bylaws run in test targets, and swift-bylaws' `Bylaws`, which BylawDefinitions re-exports,
 # imports Testing, so every module that defines bylaws is listed, and so is the umbrella.
-TESTING_MODULES = [PROJECT, "BylawDefinitions", "SeamBylaws"]
+TESTING_MODULES = [PROJECT, "BylawDefinitions", "SeamBylaws", "StateBylaws"]
 
 # Resources, by target name: a module from MODULES, a test target from TEST_TARGETS, or the
 # <X>PerformanceTests target of one in PERFORMANCE_TESTS. Each is a list of (rule, path), the path
@@ -279,6 +280,7 @@ EXECUTABLES = [
 TEST_TARGETS = [
     ("BylawDefinitionsTests", ["BylawDefinitions", TEST_SUPPORT, "swift-property-based/PropertyBased", "swiftprng/Generators", "swiftprng/Sampling"]),
     ("SeamBylawsTests", ["SeamBylaws", TEST_SUPPORT, "swift-property-based/PropertyBased", "swiftprng/Generators", "swiftprng/Sampling"]),
+    ("StateBylawsTests", ["StateBylaws", TEST_SUPPORT, "swift-property-based/PropertyBased"]),
     ("DependencyInjectionBylawsTests", ["DependencyInjectionBylaws"]),
     (f"{PROJECT}Tests", [PROJECT, TEST_SUPPORT]),
 ]
@@ -302,7 +304,7 @@ SOURCE_READING_TESTS = [f"{PROJECT}Tests"]
 # The modules the test-support target depends on (fixtures are usually written against the
 # vocabulary module). Empty is fine.
 # Here, every module that defines bylaws, the opt-in ones too: the list of every bylaw is kept there.
-TEST_SUPPORT_DEPENDENCIES = ["SeamBylaws"]
+TEST_SUPPORT_DEPENDENCIES = ["SeamBylaws", "StateBylaws"]
 
 # Bazel test sizes above the default "small" (60 s timeout), for suites whose solo run takes more
 # than about 15 s on a laptop or 30 s on a four-core CI runner, and so can pass 60 s when other

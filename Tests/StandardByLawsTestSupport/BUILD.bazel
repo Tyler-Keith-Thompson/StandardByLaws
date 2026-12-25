@@ -10,6 +10,7 @@ swift_library(
     module_name = "StandardByLawsTestSupport",
     deps = [
         "//Sources/SeamBylaws",
+        "//Sources/StateBylaws",
     ],
     visibility = ["//visibility:public"],
 )

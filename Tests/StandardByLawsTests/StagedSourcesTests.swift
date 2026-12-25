@@ -13,6 +13,7 @@ struct StagedSourcesTests {
             "DependencyInjectionBylaws/InjectionMacro.swift",
             "SeamBylaws/SeamBylaws.swift",
             "StandardByLaws/StandardByLaws.swift",
+            "StateBylaws/StateBylaws.swift",
         ]
 
         let actual = try await sut.files.map(\.path)

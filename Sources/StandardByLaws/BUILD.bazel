@@ -11,6 +11,7 @@ swift_library(
     deps = [
         "//Sources/BylawDefinitions",
         "//Sources/SeamBylaws",
+        "//Sources/StateBylaws",
     ],
     # Imports Testing, found on the developer search paths (TESTING_MODULES in scripts/modules.py).
     always_include_developer_search_paths = True,
@@ -25,6 +26,7 @@ docc_archive(
     deps = [
         "//Sources/BylawDefinitions:BylawDefinitionsDocumentation",
         "//Sources/SeamBylaws:SeamBylawsDocumentation",
+        "//Sources/StateBylaws:StateBylawsDocumentation",
         "//Sources/DependencyInjectionBylaws:DependencyInjectionBylawsDocumentation",
     ],
     always_include_developer_search_paths = True,

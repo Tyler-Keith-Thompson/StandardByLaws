@@ -30,6 +30,7 @@ swift_test(
         "//:Package.swift",
         "//Sources/BylawDefinitions:srcs",
         "//Sources/SeamBylaws:srcs",
+        "//Sources/StateBylaws:srcs",
         "//Sources/DependencyInjectionBylaws:srcs",
         "//Sources/StandardByLaws:srcs",
     ],
