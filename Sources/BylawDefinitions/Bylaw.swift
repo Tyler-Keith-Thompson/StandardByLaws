@@ -31,6 +31,9 @@ public struct Bylaw: Identifiable, Sendable {
     /// Where the bylaw is defined.
     public let location: DeclarationLocation
 
+    /// Whether a violation fails the run, as it does unless a group makes the bylaw advisory.
+    public internal(set) var enforcement = Enforcement.enforced
+
     private let check: Check
 
     /// Creates a bylaw from its definition.
@@ -62,10 +65,10 @@ public struct Bylaw: Identifiable, Sendable {
     /// The rule that checks `codebase`, to report from a test.
     ///
     /// The rule takes the bylaw's id, its requirement as its name, its fix as its hint, and the place it
-    /// is defined as its location. It reads the codebase when it runs, and throws a `RuleError` if it
-    /// can't read or parse a source.
+    /// is defined as its location. It is enforced as ``enforcement`` says. It reads the codebase when it
+    /// runs, and throws a `RuleError` if it can't read or parse a source.
     public func rule(for codebase: Codebase) -> Rule {
-        Rule(id, requirement, hint: fix, location: location) {
+        Rule(id, requirement, enforcement: enforcement, hint: fix, location: location) {
             try await check.findings(codebase, location)
         }
     }
@@ -74,11 +77,4 @@ public struct Bylaw: Identifiable, Sendable {
 extension Bylaw: CustomStringConvertible {
     /// What the bylaw requires.
     public var description: String { requirement }
-}
-
-extension [Bylaw] {
-    /// The rules that check `codebase`, one for each bylaw, in order.
-    public func rules(for codebase: Codebase) -> [Rule] {
-        map { $0.rule(for: codebase) }
-    }
 }

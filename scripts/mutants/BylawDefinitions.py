@@ -23,6 +23,7 @@ E = "BylawExample.swift"
 A = "BylawDisagreement.swift"
 P = "BylawPage.swift"
 K = "BylawBlankParts.swift"
+G = "BylawGroup.swift"
 
 # A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
 # mutants of a whole expression come before those of its parts.
@@ -33,7 +34,6 @@ MUTANTS = [
     Mutant("exampleslost", B, "clauses.contents.examples", "[]"),
     Mutant("fixlost", B, "clauses.contents.fix", '""'),
     Mutant("nextline", B, "DeclarationLocation(filePath: filePath, line: line, column: 1)", "DeclarationLocation(filePath: filePath, line: line + 1, column: 1)"),
-    Mutant("reversedrules", B, "map { $0.rule(for: codebase) }", "reversed().map { $0.rule(for: codebase) }"),
     # Which verdict each clause gives its example. `.init`, so no new text matches a later mutant's old.
     Mutant("passesfails", C, "Example(verdict: .passes, title: title, code: code())", ".init(verdict: .fails, title: title, code: code())"),
     Mutant("failspasses", C, "Example(verdict: .fails, title: title, code: code())", ".init(verdict: .passes, title: title, code: code())"),
@@ -73,6 +73,14 @@ MUTANTS = [
     Mutant("escapedcode", P, "index.isMultiple(of: 2)", "index >= 0"),
     Mutant("htmlkept", P, r'"\\<"', '"<"'),
     Mutant("directivekept", P, r'"\\@"', '"@"'),
+    # Groups.
+    Mutant("reversedrules", G, "filter { ids.insert($0.id).inserted }", "reversed().filter { _ in true }"),
+    Mutant("ruletwice", G, "ids.insert($0.id).inserted", "ids.insert($0.id).inserted || true"),
+    Mutant("onlyleftout", G, "$0.id != bylaw.id", "$0.id == bylaw.id"),
+    Mutant("alladvisory", G, "$0.id == bylaw.id ? $0.enforced(as: .advisory) : $0", "$0.enforced(as: .advisory)"),
+    Mutant("neveradvisory", G, "bylaw.enforcement = enforcement", "", mode="stmt"),
+    Mutant("notheld", G, "guard contains(where: { $0.id == bylaw.id }) else { throw BylawNotInGroup() }", "", mode="stmt"),
+    Mutant("enforcedrule", B, "enforcement", ".enforced", nth=3),
     # Blank parts.
     Mutant("whitespacekept", K, r"text.allSatisfy(\.isWhitespace)", "text.isEmpty"),
 ]

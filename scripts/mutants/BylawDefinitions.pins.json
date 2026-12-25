@@ -44,11 +44,6 @@
       "BylawTests/rule()"
     ]
   },
-  "reversedrules": {
-    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
-      "BylawTests/rules()"
-    ]
-  },
   "passesfails": {
     "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
       "BylawDisagreementTests/agreement()",
@@ -297,6 +292,49 @@
   "directivekept": {
     "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
       "BylawPageTests/pageEscapesProse()"
+    ]
+  },
+  "reversedrules": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawTests/rules()"
+    ]
+  },
+  "ruletwice": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawGroupTests/agreesWithEditedList()",
+      "BylawGroupTests/combined()"
+    ]
+  },
+  "onlyleftout": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawGroupTests/agreesWithEditedList()",
+      "BylawGroupTests/without()"
+    ]
+  },
+  "alladvisory": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawGroupTests/advisory()",
+      "BylawGroupTests/agreesWithEditedList()"
+    ]
+  },
+  "neveradvisory": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawGroupTests/advisory()",
+      "BylawGroupTests/advisoryReport()",
+      "BylawGroupTests/agreesWithEditedList()"
+    ]
+  },
+  "notheld": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawGroupTests/agreesWithEditedList()",
+      "BylawGroupTests/notInGroup(count:)"
+    ]
+  },
+  "enforcedrule": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "BylawGroupTests/advisory()",
+      "BylawGroupTests/advisoryReport()",
+      "BylawGroupTests/agreesWithEditedList()"
     ]
   },
   "whitespacekept": {

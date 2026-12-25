@@ -15,3 +15,10 @@ Importing a module of bylaws, or `StandardByLaws`, brings this module with it.
 
 - <doc:WritingABylaw>
 - ``Bylaw``
+
+### Choosing bylaws
+
+- ``Swift/Array/without(_:)``
+- ``Swift/Array/advisory(_:)``
+- ``Swift/Array/rules(for:)``
+- ``BylawNotInGroup``
