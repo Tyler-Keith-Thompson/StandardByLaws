@@ -20,6 +20,7 @@ H = "HiddenImplementations.swift"
 R = "InjectedRandomness.swift"
 M = "Seams.swift"
 N = "NetworkAndSettingsBehindASeam.swift"
+K = "NoCompletionHandlers.swift"
 
 # A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
 # mutants of a whole expression come before those of its parts.
@@ -131,4 +132,22 @@ MUTANTS = [
     Mutant("suppliedservicestoo", N, "!access.isSupplied", "true"),
     Mutant("seamstoo", N, "replaceable.isDisjoint(with: access.enclosingTypes)", "true"),
     Mutant("servicesintests", N, "!tests.contains(access.location.filePath)", "true"),
+    # Completion handlers.
+    Mutant("othercompletionid", K, '"no-completion-handlers"', '"completions"'),
+    Mutant("othercompletionname", K, '"Asynchronous work returns its result"', '"No callbacks"'),
+    Mutant("shortcompletionhint", K, '"make the function `async` and return the result, or return a unit of work"', '"use async"'),
+    Mutant("requiredcompletionsmissed", K, "required.filter { handsOff($0) }", "[]"),
+    Mutant("asynctoo", K, "!function.isAsync", "true"),
+    Mutant("overridingcompletionstoo", K, "!function.isOverride", "true"),
+    Mutant("resultstoo", K, '["Void", "()"].contains(function.returnTypeName ?? "Void")', "true"),
+    Mutant("writtenvoidmissed", K, '["Void", "()"]', '["()"]'),
+    Mutant("emptytuplemissed", K, '["Void", "()"]', '["Void"]'),
+    Mutant("delegatestoo", K, '!bound.contains(function.enclosingTypeName?.unqualifiedTypeName ?? "")', "true"),
+    Mutant("labelonly", K, "[label, name]", "[label]"),
+    Mutant("nameonly", K, "[label, name]", "[name]"),
+    Mutant("completionmissed", K, '["completion", "completionHandler"]', '["completionHandler"]'),
+    Mutant("handlermissed", K, '["completion", "completionHandler"]', '["completion"]'),
+    Mutant("anyclosure", K, '(typeName.contains("@escaping") || type.isOptional)', "true"),
+    Mutant("optionalmissedcompletion", K, "type.isOptional", "false"),
+    Mutant("escapingmissed", K, 'typeName.contains("@escaping")', "false"),
 ]

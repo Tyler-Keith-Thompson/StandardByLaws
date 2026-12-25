@@ -571,5 +571,95 @@
     "//Tests/SeamBylawsTests:SeamBylawsTests": [
       "NetworkAndSettingsBehindASeamTests/inTheTests(library:)"
     ]
+  },
+  "othercompletionid": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/description()"
+    ]
+  },
+  "othercompletionname": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/description()"
+    ]
+  },
+  "shortcompletionhint": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/description()"
+    ]
+  },
+  "requiredcompletionsmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/reported(declaration:)"
+    ]
+  },
+  "asynctoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/anyFunctions()",
+      "NoCompletionHandlersTests/leftAlone(declaration:)"
+    ]
+  },
+  "overridingcompletionstoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/leftAlone(declaration:)"
+    ]
+  },
+  "resultstoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/anyFunctions()",
+      "NoCompletionHandlersTests/leftAlone(declaration:)"
+    ]
+  },
+  "writtenvoidmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/anyFunctions()",
+      "NoCompletionHandlersTests/reported(declaration:)"
+    ]
+  },
+  "emptytuplemissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/reported(declaration:)"
+    ]
+  },
+  "delegatestoo": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/leftAlone(declaration:)"
+    ]
+  },
+  "labelonly": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/reported(declaration:)"
+    ]
+  },
+  "nameonly": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/reported(declaration:)"
+    ]
+  },
+  "completionmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/anyFunctions()",
+      "NoCompletionHandlersTests/reported(declaration:)"
+    ]
+  },
+  "handlermissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/reported(declaration:)"
+    ]
+  },
+  "anyclosure": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/leftAlone(declaration:)"
+    ]
+  },
+  "optionalmissedcompletion": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/reported(declaration:)"
+    ]
+  },
+  "escapingmissed": {
+    "//Tests/SeamBylawsTests:SeamBylawsTests": [
+      "NoCompletionHandlersTests/anyFunctions()",
+      "NoCompletionHandlersTests/reported(declaration:)"
+    ]
   }
 }

@@ -64,33 +64,6 @@ extension Bylaw {
     }
 }
 
-extension Codebase {
-    /// The names of the types that inherit from a type or protocol the codebase doesn't declare, which
-    /// may be what gave their functions a bare `throws`.
-    fileprivate var typesALibraryShapes: Set<String> {
-        get async throws(CodebaseError) {
-            let types = try await types
-            let protocols = try await protocols
-            // The standard library's own, whose requirements don't throw, or are told by their parameters.
-            let known = ["Sendable", "Equatable", "Hashable", "Comparable", "Identifiable", "CaseIterable", "RawRepresentable",
-                         "CustomStringConvertible", "CustomDebugStringConvertible", "Error", "Codable", "Encodable", "Decodable",
-                         "Copyable", "Escapable"]
-            let familiar = Set(known + types.map(\.name) + protocols.map(\.name))
-            let declared = types.map { (name: $0.name, inherited: $0.allInheritedTypes) }
-            let refined = protocols.map { (name: $0.name, inherited: $0.allInheritedTypes) }
-            let extended = try await extensions.map { (name: $0.extendedTypeName.unqualified, inherited: $0.allInheritedTypes) }
-            return Set((declared + refined + extended).filter { type in
-                type.inherited.contains { !familiar.contains($0.unqualified) }
-            }.map(\.name))
-        }
-    }
-}
-
-extension String {
-    /// The last name in a type as written: `Message` in `SwiftProtobuf.Message`, `Sendable` in `@unchecked Sendable`.
-    fileprivate var unqualified: String { firstMatch(of: /(\w+)(?:<.*>)?$/).map { String($0.1) } ?? self }
-}
-
 extension Matcher<Function> {
     /// Matches public functions with a bare `throws` outside the types called `bound`.
     fileprivate static func throwAnUntypedError(outside bound: Set<String>) -> Matcher {
@@ -98,7 +71,7 @@ extension Matcher<Function> {
             function.visibility >= .public
                 && function.isThrowing
                 && !function.isOverride
-                && !bound.contains(function.enclosingTypeName?.unqualified ?? "")
+                && !bound.contains(function.enclosingTypeName?.unqualifiedTypeName ?? "")
                 && !function.parameters.leaveTheErrorOpen
                 && function.hasABareThrows
         }
@@ -110,7 +83,7 @@ extension Matcher<Initializer> {
         Matcher("throw an untyped error") { initializer in
             initializer.visibility >= .public
                 && initializer.isThrowing
-                && !bound.contains(initializer.enclosingTypeName?.unqualified ?? "")
+                && !bound.contains(initializer.enclosingTypeName?.unqualifiedTypeName ?? "")
                 && !initializer.parameters.leaveTheErrorOpen
                 && initializer.hasABareThrows
         }

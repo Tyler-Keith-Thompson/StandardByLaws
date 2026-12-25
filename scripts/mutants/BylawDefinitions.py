@@ -25,6 +25,7 @@ J = "BylawExampleProject.swift"
 P = "BylawPage.swift"
 K = "BylawBlankParts.swift"
 G = "BylawGroup.swift"
+L = "LibraryShapes.swift"
 
 # A mutant leaves its `old` in the else branch, where a later mutant of the same text finds it, so
 # mutants of a whole expression come before those of its parts.
@@ -93,4 +94,13 @@ MUTANTS = [
     Mutant("enforcedrule", B, "enforcement", ".enforced", nth=3),
     # Blank parts.
     Mutant("whitespacekept", K, r"text.allSatisfy(\.isWhitespace)", "text.isEmpty"),
+    # The types a library shapes.
+    Mutant("extensionsmissed", L, "(declared + refined + extended)", "(declared + refined)"),
+    Mutant("declarationsmissed", L, "(declared + refined + extended)", "(refined + extended)"),
+    Mutant("refinedmissed", L, "(declared + refined + extended)", "(declared + extended)"),
+    Mutant("anyinheritance", L, "!familiar.contains($0.unqualifiedTypeName)", "true"),
+    Mutant("protocolsunfamiliar", L, "known + types.map(\\.name) + protocols.map(\\.name)", "types.map(\\.name) + known"),
+    Mutant("typesunfamiliar", L, "known + types.map(\\.name)", "known"),
+    Mutant("qualifiedextensions", L, "$0.extendedTypeName.unqualifiedTypeName", "$0.extendedTypeName"),
+    Mutant("genericskept", L, r"/(\w+)(?:<.*>)?$/", r"/(\w+)$/"),
 ]

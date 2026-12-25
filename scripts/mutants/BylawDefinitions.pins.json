@@ -387,5 +387,45 @@
     "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
       "BylawTests/blankParts()"
     ]
+  },
+  "extensionsmissed": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "LibraryShapesTests/shaped(source:expected:)"
+    ]
+  },
+  "declarationsmissed": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "LibraryShapesTests/shaped(source:expected:)"
+    ]
+  },
+  "refinedmissed": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "LibraryShapesTests/shaped(source:expected:)"
+    ]
+  },
+  "anyinheritance": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "LibraryShapesTests/unshaped(source:)"
+    ]
+  },
+  "protocolsunfamiliar": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "LibraryShapesTests/unshaped(source:)"
+    ]
+  },
+  "typesunfamiliar": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "LibraryShapesTests/unshaped(source:)"
+    ]
+  },
+  "qualifiedextensions": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "LibraryShapesTests/shaped(source:expected:)"
+    ]
+  },
+  "genericskept": {
+    "//Tests/BylawDefinitionsTests:BylawDefinitionsTests": [
+      "LibraryShapesTests/unqualified(written:expected:)"
+    ]
   }
 }

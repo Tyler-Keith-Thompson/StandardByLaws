@@ -94,41 +94,6 @@
       "TypedErrorsTests/leftAlone(declaration:)"
     ]
   },
-  "extensionsmissed": {
-    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
-      "TypedErrorsTests/leftAlone(declaration:)"
-    ]
-  },
-  "declarationsmissed": {
-    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
-      "TypedErrorsTests/leftAlone(declaration:)"
-    ]
-  },
-  "refinedmissed": {
-    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
-      "TypedErrorsTests/leftAlone(declaration:)"
-    ]
-  },
-  "anyinheritance": {
-    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
-      "TypedErrorsTests/reported(declaration:)"
-    ]
-  },
-  "protocolsunfamiliar": {
-    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
-      "TypedErrorsTests/reported(declaration:)"
-    ]
-  },
-  "typesunfamiliar": {
-    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
-      "TypedErrorsTests/reported(declaration:)"
-    ]
-  },
-  "qualifiedextensions": {
-    "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
-      "TypedErrorsTests/leftAlone(declaration:)"
-    ]
-  },
   "closurefunctionstoo": {
     "//Tests/PublicAPIBylawsTests:PublicAPIBylawsTests": [
       "TypedErrorsTests/anyFunctions()",

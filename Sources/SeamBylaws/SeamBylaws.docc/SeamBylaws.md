@@ -15,3 +15,4 @@ Bylaws for the seams between a type and what it depends on.
 - <doc:InjectedRandomness>
 - <doc:NetworkAndSettingsBehindASeam>
 - <doc:HiddenImplementations>
+- <doc:NoCompletionHandlers>
